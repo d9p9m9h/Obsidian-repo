@@ -26,8 +26,6 @@ Chat အသစ်တိုင်း teaching/review/debugging မစမီ အ�
 - **Basic Memory — GitHub Learning Progress Archive 2026-11-10:** GitHub ရှိ pre-migration history ကို read-only archive အဖြစ် ထိန်းသိမ်းထားသည်။ Historical reference သာဖြစ်ပြီး Workspace State ကို override မလုပ်နိုင်ပါ။
 - **GitHub repository `d9p9m9h/nextjs-dashboard-learning`:** learner-owned implementation code, commits, branches နှင့် remote code inspection အတွက်သာ။ `docs/LEARNING_PROGRESS.md` ကို future progress recording အတွက် မသုံးပါနှင့်; မူရင်း file ကို read-only archive အဖြစ် မပြင်ဘဲထားပါ။
 
-Project Sources ထဲတွင် အဟောင်း `WORKSPACE_STATE.md` ဆက်ရှိနေပါက ၎င်းကို 2026-11-10 migration မတိုင်မီ snapshot အဖြစ်သာ သတ်မှတ်ပါ။ Current checkpoint အဖြစ် မဖတ်ပါနှင့်၊ Basic Memory မရသည့်အခါ fallback မလုပ်ပါနှင့်။
-
 ## GitHub learning-history inspection and recording
 
 - New-chat bootstrap တိုင်း GitHub `docs/LEARNING_PROGRESS.md` ကို ဖတ်ရန် မလိုပါ။ Pre-migration history ကို ပြန်လည်စစ်ဆေးရန် တကယ်လိုအပ်မှသာ Basic Memory archive note ကို targeted search/read လုပ်ပါ။
