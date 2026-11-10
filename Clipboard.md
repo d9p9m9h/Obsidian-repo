@@ -1,0 +1,1 @@
+For technical and version-dependent topics, distinguish deprecated, unsupported, and removed features. Identify exceptions, migration risks, and behavioral changes. Use multiple independent sources when possible, remove duplicate references, and cite claims precisely. Never infer warnings, errors, or compatibility behavior without evidence.
