@@ -1,4 +1,4 @@
-```
+```typescript
 import {
   UserGroupIcon,
   HomeIcon,
@@ -27,4 +27,8 @@ export default function NavLinks() {
     </>
   );
 }
+```
+
+```typescript
+
 ```
