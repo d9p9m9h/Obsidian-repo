@@ -832,3 +832,369 @@ Answer 2. `data[0][0].count`, `data[1][0].count`, `data[2][0].paid` တို့
 Answer 3. `totalPaidInvoices` နဲ့ `numberOfInvoices` ဟာ ဘယ်လိုကွာခြားသလဲ။ ဘာကြောင့် တစ်ခုကို `formatCurrency()` နဲ့ တစ်ခုကို `Number()` သုံးထားတာလဲ။
 
 ကိုယ့်စကားနဲ့ အဆင့်လိုက်ရှင်းပြပါ။ မသေချာတဲ့အပိုင်းရှိရင်လည်း ရိုးရိုးသားသား ပြောနိုင်ပါတယ်။ သင့်အဖြေကို review လုပ်ပြီးမှ Dashboard Page နဲ့ data loaders ချိတ်ဆက်တဲ့ နောက်အဆင့်ကို ဆက်ပါမယ်။
+
+2m 47s ကြာ စဉ်းစားခဲ့သည်
+
+### Phase 3 — Chapter 7: Fetching Data
+
+### Section 2 — Connecting Data Loaders to Dashboard Components
+
+Previous concepts demonstratedCurrent objective: In progress
+
+ဒီနေ့လေ့လာမယ့်အပိုင်း
+
+`app/lib/data.ts` ထဲမှာရှိပြီးသား data loaders သုံးခုကနေ `app/dashboard/page.tsx` ကို data ရောက်လာပုံ၊ အဲဒီ data တွေကို UI Components ဆီ `props` အဖြစ် ဘယ်လိုပေးပို့သလဲဆိုတာ နားလည်ရပါမယ်။
+
+### 1\. Why — ဘာကြောင့် ဒီလိုချိတ်ဆက်ဖို့လိုတာလဲ။
+
+ပြီးခဲ့တဲ့အပိုင်းမှာ သင်နားလည်ထားတာက—
+
+* `fetchRevenue()` က revenue records တွေကို fetch လုပ်တယ်။
+
+* `fetchLatestInvoices()` က latest invoices တွေကို fetch လုပ်ပြီး format ပြောင်းပေးတယ်။
+
+* `fetchCardData()` က Dashboard cards အတွက် summary data တွေကို ရယူတယ်။
+
+ဒါပေမဲ့ Database က data ရလာတာတစ်ခုတည်းနဲ့ UI ပေါ်မှာ အလိုအလျောက်ပေါ်မလာပါဘူး။
+
+အဲဒီ data ကို လိုအပ်တဲ့ component ဆီ ပေးပို့ရပါမယ်။
+
+ဒီနေရာမှာ `app/dashboard/page.tsx` က အရေးကြီးလာပါတယ်။
+
+Dashboard Page ရဲ့တာဝန်က data ရယူခြင်းနဲ့ UI components တွေကို ပေါင်းစပ်ဖွဲ့စည်းခြင်းဖြစ်ပါတယ်။
+
+ဥပမာ—
+
+* Revenue data ကို `RevenueChart` ဆီ ပေးမယ်။
+
+* Latest invoice data ကို `LatestInvoices` ဆီ ပေးမယ်။
+
+* Summary data တွေကို `Card` component တစ်ခုချင်းစီဆီ ပေးမယ်။
+
+ဒီလိုခွဲထားခြင်းအားဖြင့် Database query logic နဲ့ UI rendering logic ကို သီးခြားစီ ထိန်းသိမ်းနိုင်ပါတယ်။
+
+### 2\. How — Data Flow ကို နားလည်ကြည့်မယ်
+
+### Dashboard Data Flow
+
+PostgreSQL Database
+
+Revenue, Invoices, Customers
+
+SQL queries
+
+app/lib/data.ts
+
+fetchRevenue()
+
+fetchLatestInvoices()
+
+fetchCardData()
+
+Returned data
+
+app/dashboard/page.tsx
+
+Async Server ComponentData loaders ကိုခေါ်ပြီး JSX နဲ့ components တွေကို ချိတ်ဆက်ပေးတယ်
+
+Props
+
+RevenueChart
+
+revenue
+
+LatestInvoices
+
+latestInvoices
+
+Cards
+
+4 values
+
+Conceptual data flow based on the official Chapter 7 lesson.
+
+ဒီ architecture မှာ `data.ts` က Database နဲ့ဆက်သွယ်တဲ့အပိုင်းဖြစ်ပြီး `page.tsx` က data ကို လက်ခံပြီး UI components တွေကို ချိတ်ဆက်ပေးတဲ့အပိုင်းဖြစ်ပါတယ်။
+
+Next.js မှာ Server Components က Server ပေါ်မှာ Database ကို တိုက်ရိုက် query လုပ်နိုင်တာကြောင့် ဒီ flow အတွက် API Route Handler တစ်ခု ထပ်မလိုအပ်ပါဘူး။ Next.js +1
+
+### 3\. RevenueChart ဆီ Data ပို့ခြင်း
+
+ပထမဆုံး `fetchRevenue()` ကို ကြည့်ပါ။
+
+`app/lib/data.ts`
+
+```tsx
+export async function fetchRevenue() {
+  // ...
+  const data = await sql<Revenue[]>`
+    SELECT * FROM revenue
+  `;
+
+  return data;
+}
+```
+
+ဒီ function က `Revenue[]` ကို return ပြန်ပေးပါတယ်။
+
+Dashboard Page က ဒီ function ကို ခေါ်တဲ့အခါ—
+
+```tsx
+const revenue = await fetchRevenue();
+```
+
+အခုဆိုရင် `revenue` variable ထဲမှာ Database ကရလာတဲ့ Revenue records တွေရှိနေပါပြီ။
+
+နောက်တစ်ဆင့်က ဒီ data ကို component ဆီပို့ဖို့ပါ။
+
+```tsx
+<RevenueChart revenue={revenue} />
+```
+
+ဒီနေရာမှာ အရေးကြီးတဲ့အချက်နှစ်ခုရှိပါတယ်။
+
+| Syntax           | အဓိပ္ပာယ်                  |
+| ---------------- | -------------------------- |
+| revenue (ဘယ်ဘက်) | Component ရဲ့ prop name    |
+| revenue (ညာဘက်)  | ပို့ပေးမယ့် variable value |
+
+`RevenueChart` ထဲမှာ အဲဒီ prop ကို လက်ခံပါတယ်။
+
+`app/ui/dashboard/revenue-chart.tsx`
+
+```tsx
+export default async function RevenueChart({
+  revenue,
+}: {
+  revenue: Revenue[];
+}) {
+  // ...
+}
+```
+
+ဒီမှာ `revenue` က `Revenue[]` ဖြစ်ရမယ်ဆိုတာ TypeScript က သတ်မှတ်ထားပါတယ်။
+
+ထို့ကြောင့် data flow က—
+
+`fetchRevenue()` → `revenue` variable → `revenue` prop → `RevenueChart`
+
+ဖြစ်ပါတယ်။
+
+Component ထဲမှာ data ကိုအသုံးပြုပြီး chart ရဲ့ bar တွေကို render လုပ်နိုင်ပါတယ်။ သင့်ရဲ့ remote project မှာ အဲဒီ rendering code အချို့ကို comment လုပ်ထားဆဲပါ။
+
+### 4\. LatestInvoices ဆီ Data ပို့ခြင်း
+
+ဒီအပိုင်းက အရင် data transformation concept နဲ့ ဆက်စပ်နေပါတယ်။
+
+`fetchLatestInvoices()` က latest invoices ငါးခုကို ပြန်ပေးပါတယ်။
+
+အဲဒီအခါ Page ထဲမှာ—
+
+```tsx
+const latestInvoices = await fetchLatestInvoices();
+```
+
+ပြီးတော့—
+
+```tsx
+<LatestInvoices latestInvoices={latestInvoices} />
+```
+
+ဒီမှာလည်း prop name နဲ့ variable name ကို တူညီအောင် သုံးထားတာပါ။
+
+`app/ui/dashboard/latest-invoices.tsx` မှာ—
+
+```tsx
+export default async function LatestInvoices({
+  latestInvoices,
+}: {
+  latestInvoices: LatestInvoice[];
+}) {
+  // ...
+}
+```
+
+Component က `LatestInvoice[]` ကို လက်ခံပါတယ်။
+
+UI rendering လုပ်တဲ့အခါ invoice တစ်ခုချင်းစီကို `map()` နဲ့ iterate လုပ်ပါတယ်။
+
+```tsx
+latestInvoices.map((invoice, i) => {
+  // ...
+})
+```
+
+ဒီလိုလုပ်လို့ရတာက `data.ts` မှာ raw SQL records တွေကို ပြန်လည်ပြင်ဆင်ပြီးသားဖြစ်လို့ပါ။
+
+ဥပမာ—
+
+Raw Database Record
+
+```js
+{
+  name: "Evil Rabbit",
+  amount: 666,
+  email: "rabbit@example.com"
+}
+```
+
+fetchLatestInvoices() transformation
+
+`amount` ကို `formatCurrency()` ဖြင့် format ပြောင်းတယ်။
+
+UI-ready record
+
+```js
+{
+  name: "Evil Rabbit",
+  amount: "$6.66",
+  email: "rabbit@example.com"
+}
+```
+
+Illustrative example — currency formatting ကို project ရဲ့ formatCurrency() function က ဆုံးဖြတ်ပါတယ်။
+
+ဒီအတွက် UI component ထဲမှာ SQL query ရေးစရာမလိုပါဘူး။ Data ကို လိုအပ်သည့်ပုံစံအဖြစ် ပြင်ဆင်ထားပြီးမှ props အဖြစ်ပေးပို့တာဖြစ်ပါတယ်။
+
+### 5\. Card Components ဆီ Data ပို့ခြင်း
+
+ဒီအပိုင်းက နည်းနည်းကွဲပြားပါတယ်။
+
+`fetchCardData()` က invoice summary object တစ်ခုကို ပြန်ပေးပါတယ်။
+
+```tsx
+{
+  numberOfCustomers,
+  numberOfInvoices,
+  totalPaidInvoices,
+  totalPendingInvoices
+}
+```
+
+ဒါကို Page ထဲမှာ destructuring လုပ်ပြီး လက်ခံနိုင်ပါတယ်။
+
+```tsx
+const {
+  numberOfInvoices,
+  numberOfCustomers,
+  totalPaidInvoices,
+  totalPendingInvoices,
+} = await fetchCardData();
+```
+
+အခု variable လေးခု ရရှိလာပါပြီ။
+
+ဒီတစ်ကြိမ်မှာ object တစ်ခုလုံးကို component တစ်ခုဆီ ပို့တာမဟုတ်ဘဲ Card တစ်ခုချင်းစီအတွက် လိုအပ်တဲ့ value ကို ပို့ပါတယ်။
+
+| Card | Title           | Value                | Type      |
+| ---- | --------------- | -------------------- | --------- |
+| 1    | Collected       | totalPaidInvoices    | collected |
+| 2    | Pending         | totalPendingInvoices | pending   |
+| 3    | Total Invoices  | numberOfInvoices     | invoices  |
+| 4    | Total Customers | numberOfCustomers    | customers |
+
+Project ရဲ့ `Card` component က ဒီ props contract ကို သတ်မှတ်ထားပါတယ်။
+
+`app/ui/dashboard/cards.tsx`
+
+```tsx
+export function Card({
+  title,
+  value,
+  type,
+}: {
+  title: string;
+  value: number | string;
+  type: 'invoices' | 'customers' |
+        'pending' | 'collected';
+}) {
+  // ...
+}
+```
+
+ဒီမှာ သတိထားရမှာက—
+
+`value: number | string`
+
+ဆိုတဲ့ Union Type ဖြစ်ပါတယ်။
+
+အကြောင်းက—
+
+* Invoice count → `number`
+
+* Customer count → `number`
+
+* Collected amount → formatted `string`
+
+* Pending amount → formatted `string`
+
+ဖြစ်နေလို့ပါ။
+
+`type` ကတော့ icon ရွေးချယ်ဖို့အသုံးပြုပါတယ်။
+
+ဥပမာ `type="collected"` ဆိုရင် `iconMap` ထဲက `BanknotesIcon` ကို ရွေးပါတယ်။
+
+### 6\. Project Review — လက်ရှိ Repository မှာ ဘယ်လိုရှိနေသလဲ။
+
+2026-11-13 မှာ GitHub remote `master` branch၊ commit `bc8be2c2` ကို read-only စစ်ဆေးထားတဲ့အချက်တွေအရ—
+
+| File                                 | လက်ရှိအခြေအနေ                                                          |
+| ------------------------------------ | ---------------------------------------------------------------------- |
+| app/dashboard/page.tsx               | Dashboard Page placeholder သာရှိသေး                                    |
+| app/lib/data.ts                      | Loaders သုံးခုရှိပြီးသား                                               |
+| app/ui/dashboard/revenue-chart.tsx   | revenue prop လက်ခံထားပြီး rendering code အချို့ comment လုပ်ထား        |
+| app/ui/dashboard/latest-invoices.tsx | latestInvoices prop လက်ခံထားပြီး rendering code အချို့ comment လုပ်ထား |
+| app/ui/dashboard/cards.tsx           | Named Card component ရှိပြီးသား                                        |
+
+Remote source files — [Dashboard Page](https://github.com/d9p9m9h/nextjs-dashboard-learning/blob/bc8be2c2ddc5acc8ea65e089c6db24238977414c/app/dashboard/page.tsx?utm_source=chatgpt.com) · [Data loaders](https://github.com/d9p9m9h/nextjs-dashboard-learning/blob/bc8be2c2ddc5acc8ea65e089c6db24238977414c/app/lib/data.ts?utm_source=chatgpt.com) · [Cards](https://github.com/d9p9m9h/nextjs-dashboard-learning/blob/bc8be2c2ddc5acc8ea65e089c6db24238977414c/app/ui/dashboard/cards.tsx?utm_source=chatgpt.com)
+
+အရေးကြီးတဲ့အချက်: `cards.tsx` ထဲက default export `CardWrapper` မှာ Chapter 9 အတွက် comment လုပ်ထားတဲ့ code ရှိပါတယ်။ အခု Chapter 7 မှာတော့ official lesson ရဲ့ named `Card` component ကို Dashboard Page မှာ အသုံးပြုတဲ့ pattern ကိုပဲ လေ့လာရပါမယ်။ Chapter 9 ပုံစံကို ကြိုတင်မပြောင်းသေးပါဘူး။ Next.js +1
+
+### 7\. Key Concepts Recap
+
+| Concept       | မှတ်ထားရမယ့်အချက်                                         |
+| ------------- | --------------------------------------------------------- |
+| Data Loader   | Database မှ data ရယူပြီး return လုပ်ပေးတယ်                |
+| Async Page    | Data loaders တွေကို await နဲ့ ခေါ်တယ်                     |
+| Destructuring | Returned object ထဲက values တွေကို ခွဲယူတယ်                |
+| Props         | Parent က Child Component ဆီ data ပို့ပေးတယ်               |
+| Type Contract | Component က လက်ခံမယ့် data shape ကို သတ်မှတ်တယ်           |
+| Rendering     | Component က props ထဲက data ကို အသုံးပြုပြီး UI ထုတ်ပေးတယ် |
+
+### 8\. Learner Exercise — ကိုယ်တိုင် Reasoning လုပ်ကြည့်ပါ
+
+Conceptual Assessment
+
+ဒီတစ်ခါ code အပြည့်အစုံရေးစရာမလိုသေးပါဘူး။ သင်ကိုယ်တိုင် data flow ကို နားလည်ထားသလား စစ်ကြည့်ပါမယ်။
+
+Question 1 — Data Flow
+
+`fetchRevenue()` က data ပြန်ပေးပြီးတဲ့အခါ `RevenueChart` ဆီ ရောက်သွားတဲ့အထိ အဆင့်တွေကို ကိုယ့်စကားနဲ့ ရှင်းပြပါ။
+
+Question 2 — Props Contract
+
+`RevenueChart` က `revenue: Revenue[]` ကို လက်ခံထားတယ်။
+
+အောက်က code မှာ `latestInvoices` ကို prop name အဖြစ် သုံးထားရင် ဘာပြဿနာရှိနိုင်သလဲ။
+
+```tsx
+<RevenueChart latestInvoices={revenue} />
+```
+
+Question 3 — Card Data
+
+`fetchCardData()` က object ပြန်ပေးတာကို ဘာကြောင့် variable လေးခုအဖြစ် destructuring လုပ်ပြီး Card တစ်ခုချင်းစီဆီ ပို့တာလဲ။ `number | string` ကို ဘာကြောင့်သုံးထားတာလဲ။
+
+Question 4 — Architecture
+
+Dashboard Page က Server Component ဖြစ်တဲ့အတွက် Database ကနေ data ရယူပြီး Child Components တွေဆီ props ပေးပို့နိုင်ပါတယ်။
+
+ဒီနေရာမှာ Database ကို သီးခြား API Route Handler တစ်ခုကနေ ပြန်ခေါ်ဖို့ ဘာကြောင့်မလိုတာလဲ။
+
+Submit Answers
+
+သင့်အဖြေတွေကို စစ်ဆေးပြီး Conceptual evidence အဖြစ် သတ်မှတ်နိုင်၊ မနိုင် ဆုံးဖြတ်ပါမယ်။ ဒီအပိုင်းမှာ Practical implementation ပြီးပြီလို့ မသတ်မှတ်သေးပါဘူး။
+
+နောက်ထပ်သင်ခန်းစာ: သင့်ရဲ့ reasoning ကို အတည်ပြုပြီးမှ Chapter 7 ရဲ့ Sequential Request Waterfalls vs Parallel Data Fetching ကို ဆက်သွားပါမယ်။
+
+Workspace State ကိုတော့ အခုအချိန်မှာ မပြင်သေးပါဘူး။
+
