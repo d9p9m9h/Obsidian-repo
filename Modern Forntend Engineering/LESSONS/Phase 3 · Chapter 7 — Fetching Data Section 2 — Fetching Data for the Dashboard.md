@@ -546,3 +546,289 @@ Submit for review
 နောက်ဆုံး ရည်မှန်းချက်: `fetchRevenue()`, `fetchLatestInvoices()`, `fetchCardData()` တို့ရဲ့ data flow ကို နားလည်ပြီး Dashboard Page မှာ ဘယ်လိုစုပေါင်းအသုံးပြုသလဲဆိုတာ ကိုယ်တိုင်ရှင်းပြနိုင်ဖို့ပါ။
 
 Application implementation ကိုတော့ သင်ကိုယ်တိုင်ပဲ ဆက်လက်ပိုင်ဆိုင်မှာဖြစ်ပါတယ်။
+
+5m 29s ကြာ စဉ်းစားခဲ့သည်
+
+### Phase 3 — Chapter 7: Fetching Data
+
+### Section 2 ဆက်လက်လေ့လာခြင်း — `fetchCardData()`
+
+လက်ရှိလေ့လာမည့် objective
+
+ဒီအပိုင်းရဲ့ ရည်ရွယ်ချက် က `fetchCardData()` ထဲက SQL query သုံးခု၊ `Promise.all()` နဲ့ Dashboard Card အတွက် summary values လေးခု ဘယ်လိုရလာသလဲဆိုတာကို နားလည်ဖို့ပါ။
+
+အရင်လေ့လာထားတဲ့ `fetchRevenue()` နဲ့ `fetchLatestInvoices()` နှစ်ခုလုံးမှာ data query တစ်ခုချင်းစီကို `await` လုပ်ခဲ့ပါတယ်။ ဒီတစ်ခါတော့ မတူညီတဲ့ နည်းလမ်းတစ်ခုကို တွေ့ရပါမယ်။
+
+### 1\. Why — ဘာကြောင့် query သုံးခုကို parallel လုပ်တာလဲ?
+
+Dashboard မှာ summary card လေးခုအတွက် data လိုပါတယ်။
+
+Collected
+
+### $ —
+
+Total paid invoice amount
+
+Pending
+
+### $ —
+
+Total pending invoice amount
+
+Total Invoices
+
+### —
+
+Invoice count
+
+Total Customers
+
+### —
+
+Customer count
+
+Dashboard cards ရဲ့ data shape ကိုပြထားတာပါ။ Actual database values မဟုတ်ပါ။
+
+ဒီ data လေးမျိုးရဖို့ database ကို query သုံးခါလုပ်ထားပါတယ်။
+
+ဒါပေမဲ့ query တစ်ခုနဲ့တစ်ခုကြားမှာ dependency မရှိပါဘူး။ Invoice count ကို သိပြီးမှ Customer count ကို query လုပ်ရမယ်ဆိုတဲ့ အခြေအနေမျိုး မဟုတ်ပါဘူး။
+
+ဒါကြောင့် query တစ်ခု ပြီးမှ နောက်တစ်ခုစမယ့်အစား query သုံးခုလုံးကို စတင်ပြီး `Promise.all()` နဲ့ ရလဒ်အားလုံးကို စောင့်ယူနိုင်ပါတယ်။
+
+Next.js official lesson ကလည်း ဒီ function ကို parallel data fetching ကို သင်ကြားဖို့ ရည်ရွယ်ချက်နဲ့ SQL query သုံးခု ခွဲထားတာလို့ ရှင်းပြထားပါတယ်။ Next.js
+
+### 2\. How — Query သုံးခုကို ခွဲကြည့်မယ်
+
+Remote GitHub မှာ `master` branch ကို 2026-11-13 ရက်နေ့ ပြန်စစ်ထားပါတယ်။ လက်ရှိတွေ့ရှိတဲ့ HEAD က `bc8be2c2ddc5acc8ea65e089c6db24238977414c` ဖြစ်ပြီး `app/lib/data.ts` ရဲ့ `fetchCardData()` implementation က အရင်စစ်ထားတဲ့ code အတိုင်း မပြောင်းသေးပါဘူး။
+
+Source: [`app/lib/data.ts`](https://github.com/d9p9m9h/nextjs-dashboard-learning/blob/master/app/lib/data.ts?utm_source=chatgpt.com)
+
+### 2.1 Invoice count
+
+```ts
+const invoiceCountPromise = sql`
+  SELECT COUNT(*) FROM invoices
+`;
+```
+
+* `COUNT(*)` က `invoices` table ထဲက row အရေအတွက်ကိုတွက်ပေးတယ်။
+
+* ရလာတဲ့ result က invoice အားလုံးရဲ့ count ဖြစ်တယ်။
+
+* ဒီ query က ချက်ချင်း `await` မလုပ်ဘဲ `invoiceCountPromise` ဆိုတဲ့ variable ထဲမှာ သိမ်းထားတယ်။
+
+### 2.2 Customer count
+
+```ts
+const customerCountPromise = sql`
+  SELECT COUNT(*) FROM customers
+`;
+```
+
+ဒီ query ကလည်း ပထမ query နဲ့ သဘောတရားတူပါတယ်။
+
+ကွာခြားတာက `customers` table ထဲက row အရေအတွက်ကို ရယူတာပါ။
+
+### 2.3 Invoice status totals
+
+ဒီ query က အရေးကြီးပါတယ်။ `paid` နဲ့ `pending` ဆိုတဲ့ amount နှစ်မျိုးကို SQL တစ်ခုတည်းနဲ့ ရယူထားတာပါ။
+
+```ts
+const invoiceStatusPromise = sql`
+  SELECT
+    SUM(
+      CASE
+        WHEN status = 'paid' THEN amount
+        ELSE 0
+      END
+    ) AS "paid",
+
+    SUM(
+      CASE
+        WHEN status = 'pending' THEN amount
+        ELSE 0
+      END
+    ) AS "pending"
+
+  FROM invoices
+`;
+```
+
+ဒီမှာ SQL expression နှစ်ခုကို ခွဲကြည့်ပါ။
+
+ပထမ expression — Paid amount
+
+```sql
+CASE
+  WHEN status = 'paid' THEN amount
+  ELSE 0
+END
+```
+
+Invoice တစ်ခုချင်းစီကို စစ်ပါတယ်။
+
+* `status` က `paid` ဖြစ်ရင် `amount` ကိုယူမယ်။
+
+* `paid` မဟုတ်ရင် `0` ကိုယူမယ်။
+
+ပြီးရင် `SUM()` က ရလာတဲ့ amount တွေကို စုပေါင်းပေးပါတယ်။
+
+`AS "paid"` က result column ကို `paid` လို့ အမည်ပေးထားတာပါ။
+
+ဒုတိယ expression — Pending amount
+
+အတူတူပဲ၊ ဒါပေမဲ့ `status = 'pending'` ဖြစ်တဲ့ invoice တွေရဲ့ amount ကိုပဲ စုပေါင်းပါတယ်။
+
+ဒါကြောင့် ဒီ query တစ်ခုက result column နှစ်ခု ပြန်ပေးနိုင်ပါတယ်။
+
+| Result property | အဓိပ္ပာယ်                                    |
+| --------------- | -------------------------------------------- |
+| paid            | Paid invoice အားလုံးရဲ့ amount စုစုပေါင်း    |
+| pending         | Pending invoice အားလုံးရဲ့ amount စုစုပေါင်း |
+
+သတိထားရမှာက ဒီနှစ်ခုဟာ invoice အရေအတွက် မဟုတ်ပါဘူး။ Amount စုစုပေါင်း ဖြစ်ပါတယ်။
+
+### 3\. `Promise.all()` — Query result သုံးခုကို စုပေါင်းစောင့်မယ်
+
+အခု query သုံးခုလုံးကို စတင်ထားပြီးပြီ။ နောက်တစ်ဆင့်မှာ—
+
+```ts
+const data = await Promise.all([
+  invoiceCountPromise,
+  customerCountPromise,
+  invoiceStatusPromise,
+]);
+```
+
+ဒီ code ကို အဆင့်လိုက်စဉ်းစားပါ။
+
+Query execution flow
+
+fetchCardData()
+
+query promise သုံးခုကို စတင်တယ်
+
+Invoices
+
+COUNT(\*)
+
+Customers
+
+COUNT(\*)
+
+Invoice Status
+
+SUM(paid/pending)
+
+`await Promise.all([...])`
+
+Promise သုံးခုလုံး fulfilled ဖြစ်သည်အထိ စောင့်တယ်
+
+`data`
+
+Result သုံးခုကို array တစ်ခုအဖြစ် ရရှိတယ်
+
+အဓိကနားလည်ရမှာ—
+
+* `Promise.all()` က Promise သုံးခုကို array တစ်ခုထဲ လက်ခံတယ်။
+
+* Query တစ်ခုစီက တခြား query ပြီးမှ စတင်ရတာ မဟုတ်ဘူး။ အချင်းချင်း မစောင့်ဘဲ အလုပ်လုပ်နိုင်တယ်။
+
+* `await` က Promise သုံးခုလုံး fulfilled ဖြစ်တဲ့အထိ `fetchCardData()` ရဲ့ execution ကို စောင့်စေတယ်။
+
+* Result တွေကို `data` array ထဲမှာ input order အတိုင်း ပြန်ရတယ်။ ဘယ် query က အရင်ပြီးသလဲဆိုတာပေါ် မမူတည်ပါဘူး။ MDN +1
+
+ဒါကြောင့် ဒီ code မှာ—
+
+```ts
+const data = await Promise.all([
+  invoiceCountPromise,   // data[0]
+  customerCountPromise,  // data[1]
+  invoiceStatusPromise,  // data[2]
+]);
+```
+
+`data[0]` ဟာ invoice count query ရဲ့ result၊ `data[1]` ဟာ customer count query ရဲ့ result၊ `data[2]` ဟာ status totals query ရဲ့ result ဖြစ်ပါတယ်။
+
+### 4\. Database result ကနေ Dashboard values ဖြစ်လာပုံ
+
+Database query result က row array တွေဖြစ်တာကြောင့် `[0][0]` ကို အသုံးပြုထားပါတယ်။
+
+```ts
+const numberOfInvoices =
+  Number(data[0][0].count ?? '0');
+
+const numberOfCustomers =
+  Number(data[1][0].count ?? '0');
+
+const totalPaidInvoices =
+  formatCurrency(data[2][0].paid ?? '0');
+
+const totalPendingInvoices =
+  formatCurrency(data[2][0].pending ?? '0');
+```
+
+| Expression         | ဘာကိုရယူတာလဲ         | ပြောင်းလဲမှု     |
+| ------------------ | -------------------- | ---------------- |
+| data[0][0].count   | Invoice count        | Number()         |
+| data[1][0].count   | Customer count       | Number()         |
+| data[2][0].paid    | Paid amount total    | formatCurrency() |
+| data[2][0].pending | Pending amount total | formatCurrency() |
+
+`?? '0'` က ဘာကြောင့်လဲ?
+
+ဘယ်ဘက်က value ဟာ `null` သို့မဟုတ် `undefined` ဖြစ်နေရင် `'0'` ကို fallback အဖြစ် သုံးဖို့ပါ။
+
+`formatCurrency()` ကတော့ အရင်လေ့လာခဲ့တဲ့ utility ဖြစ်ပြီး database ထဲက cents amount ကို dollars အဖြစ်ပြောင်းကာ formatted currency string ပြန်ပေးပါတယ်။
+
+### 5\. နောက်ဆုံး return လုပ်တဲ့ object
+
+```ts
+return {
+  numberOfCustomers,
+  numberOfInvoices,
+  totalPaidInvoices,
+  totalPendingInvoices,
+};
+```
+
+ဒီမှာ `fetchCardData()` က value လေးခုပါတဲ့ object တစ်ခု ပြန်ပေးပါတယ်။
+
+Returned object — conceptual shape
+
+```ts
+{
+  numberOfCustomers: number,
+  numberOfInvoices: number,
+  totalPaidInvoices: string,
+  totalPendingInvoices: string
+}
+```
+
+အထက်ပါ type တွေက value transformation ကို နားလည်ဖို့ ဖော်ပြထားတဲ့ shape ဖြစ်ပါတယ်။ `fetchCardData()` ရဲ့ explicit return type declaration လို့ မဆိုလိုပါ။
+
+ဒီ object ကို နောက်ပိုင်း Dashboard Card components တွေဆီ ပို့ပြီး UI မှာ အသုံးပြုနိုင်ပါတယ်။ လက်ရှိ remote `master` မှာတော့ `app/dashboard/page.tsx` က placeholder ဖြစ်နေသေးပြီး ဒီ function ကို မခေါ်သေးပါဘူး။ ဒါက remote repository အခြေအနေသာ ဖြစ်ပြီး local working tree ကို မစစ်ဆေးထားပါဘူး။
+
+### 6\. Key concepts recap
+
+| Concept           | မှတ်ထားရမယ့်အချက်                                                     |
+| ----------------- | --------------------------------------------------------------------- |
+| COUNT(*)          | Table row အရေအတွက်                                                    |
+| SUM(CASE WHEN...) | Condition အလိုက် amount စုပေါင်းခြင်း                                 |
+| Promise variables | Query တစ်ခုစီရဲ့ asynchronous result ကို ကိုယ်စားပြုတယ်               |
+| Promise.all()     | Independent queries များကို parallel လုပ်ပြီး result အားလုံးစောင့်တယ် |
+| data[index][0]    | သက်ဆိုင်ရာ query result ရဲ့ ပထမ row                                   |
+| Number()          | Count ကို JavaScript number ပြောင်းတယ်                                |
+| formatCurrency()  | Amount ကို formatted currency string ပြောင်းတယ်                       |
+
+### 7\. Learner exercise — သင့်ကိုယ်ပိုင် reasoning နဲ့ ဖြေပါ
+
+ဒီတစ်ပိုင်းမှာ code မရေးရသေးပါဘူး။ Data flow ကို ကိုယ်တိုင်ရှင်းပြနိုင်ဖို့ စစ်ဆေးမှာပါ။
+
+Answer 1. `invoiceCountPromise`, `customerCountPromise`, `invoiceStatusPromise` သုံးခုကို ဘာကြောင့် `Promise.all()` ထဲမှာ ထည့်ထားတာလဲ။ တစ်ခုချင်း `await` လုပ်ရင် ဘာကွာသွားမလဲ။
+
+Answer 2. `data[0][0].count`, `data[1][0].count`, `data[2][0].paid` တို့ထဲမှာ `[0][0]` ကို ဘာကြောင့် သုံးရတာလဲ။ `data[2]` က ဘယ် query ရဲ့ result လဲ။
+
+Answer 3. `totalPaidInvoices` နဲ့ `numberOfInvoices` ဟာ ဘယ်လိုကွာခြားသလဲ။ ဘာကြောင့် တစ်ခုကို `formatCurrency()` နဲ့ တစ်ခုကို `Number()` သုံးထားတာလဲ။
+
+ကိုယ့်စကားနဲ့ အဆင့်လိုက်ရှင်းပြပါ။ မသေချာတဲ့အပိုင်းရှိရင်လည်း ရိုးရိုးသားသား ပြောနိုင်ပါတယ်။ သင့်အဖြေကို review လုပ်ပြီးမှ Dashboard Page နဲ့ data loaders ချိတ်ဆက်တဲ့ နောက်အဆင့်ကို ဆက်ပါမယ်။
