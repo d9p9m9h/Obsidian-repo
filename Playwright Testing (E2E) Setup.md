@@ -154,3 +154,86 @@ Playwright က ထုတ်ပေးမယ့် test artifacts တွေကိ�
 မှတ်ချက်: GitHub Actions, Vercel နဲ့ Neon configuration တွေကို ဒီအဆင့်မှာ မပြောင်းပါဘူး။
 
 ---
+
+Stage 1 · Step 4 — First Smoke Test ကို စတင်ကြမယ်။
+
+ဒီ Test ရဲ့ ရည်ရွယ်ချက်က Playwright က Chromium Browser ကို ဖွင့်နိုင်သလား၊ Next.js application ကို ဝင်ရောက်နိုင်သလား၊ Customers page ရဲ့ content ကို မြင်ရသလားဆိုတာ စစ်ဆေးဖို့ပါ။
+
+### 1\. Test file ဖန်တီးပါ
+
+Project root မှာ `tests` directory မရှိသေးရင် PowerShell မှာ အောက်ပါ command ကို run ပါ။
+
+```powershell
+New-Item -ItemType Directory -Path tests -Force
+```
+
+ပြီးရင် အောက်ပါဖိုင်အသစ်ကို ဖန်တီးပါ။
+
+`tests/smoke.spec.ts`
+
+ဒီ Code ကို ထည့်ပါ။
+
+```typescript
+
+import { test, expect } from '@playwright/test';
+
+test('customers page should load successfully', async ({ page }) => {
+  // Navigate to the Customers page
+  await page.goto('/dashboard/customers');
+
+  // Verify that the page content is visible
+  await expect(
+    page.getByText('Customers Page', { exact: true })
+  ).toBeVisible();
+});
+```
+
+### 2\. Code ကို နားလည်ကြည့်ရအောင်
+
+ဒီ Test ထဲမှာ အရေးကြီးတဲ့ concept ၄ ခု ရှိပါတယ်။
+
+| Code                   | ရည်ရွယ်ချက်                              |
+| ---------------------- | ---------------------------------------- |
+| test()                 | Test case တစ်ခု သတ်မှတ်ခြင်း             |
+| page                   | Playwright က ပေးတဲ့ Browser Page fixture |
+| page.goto()            | သတ်မှတ်ထားတဲ့ URL ကို သွားခြင်း          |
+| expect().toBeVisible() | Element ကို မြင်ရကြောင်း စစ်ဆေးခြင်း     |
+
+သတိထားရမှာက `page.goto()` မှာ full URL မရေးဘဲ relative URL ပဲ ရေးထားတာပါ။ ဘာကြောင့်လဲဆိုတော့ `playwright.config.ts` ထဲမှာ `baseURL` သတ်မှတ်ထားပြီးသားဖြစ်လို့ပါ။
+
+`toBeVisible()` က content ပေါ်လာတဲ့အထိ အလိုအလျောက် စောင့်ပေးတဲ့ Assertion ဖြစ်ပါတယ်။ `waitForTimeout()` ထည့်ဖို့ မလိုပါဘူး။ Playwright +1
+
+### 3\. First Smoke Test ကို Run ပါ
+
+Terminal မှာ အောက်ပါ command ကို အသုံးပြုပါ။
+
+```powershell
+pnpm exec playwright test tests/smoke.spec.ts
+```
+
+သတိပြုရန်: `pnpm dev` ကို သီးခြား run ဖို့ မလိုပါဘူး။ `playwright.config.ts` ရဲ့ `webServer` က Next.js server ကို အလိုအလျောက် စတင်ပေးပါလိမ့်မယ်။
+
+မျှော်လင့်ထားတဲ့ Test Result
+
+Expected: 1 passed
+
+```text
+Running 1 test using 1 worker
+
+  ✓ customers page should load successfully
+
+  1 passed
+```
+
+အထက်ပါစာသားဟာ မျှော်လင့်ထားတဲ့ ဥပမာသာဖြစ်ပြီး သင့်စက်မှာ အမှန်တကယ် run ရလဒ် မဟုတ်သေးပါဘူး။
+
+### 4\. အခုလုပ်ဆောင်ရန်
+
+Test file ဖန်တီးပြီး Command run လုပ်ပါ။ ပြီးရင် Terminal Output ကို ပို့ပေးပါ။
+
+ဒီတစ်ကြိမ်မှာ အထူးသဖြင့် PASS ဖြစ်သလား၊ FAIL ဖြစ်သလား၊ Next.js server startup error ရှိသလား ဆိုတာကို အတူတကွ စစ်ဆေးကြမယ်။
+
+Stage 1 ကို ပြီးဆုံးကြောင်း မသတ်မှတ်သေးပါဘူး။ ပထမဆုံး Real Browser Test အောင်မြင်မှသာ သတ်မှတ်ပါမယ်။
+
+---
+
