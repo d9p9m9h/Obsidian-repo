@@ -1,5 +1,3 @@
-း။
-
 ### Stage 1 · Step 1 — Install Playwright
 
 စတင်ရန် အသင့်ဖြစ်ပြီ
@@ -43,3 +41,5 @@ Playwright version နဲ့ `@playwright/test` package ကို project ထဲ
 ဒီအဆင့်မှာ ရပ်ထားပါ။ Browser (Chromium) ကို မထည့်သွင်းသေးပါနဲ့။
 
 Command တွေ run ပြီးရလာတဲ့ Terminal Output ကို ပြန်ပို့ပေးပါ။ အဲဒီရလဒ်ကို စစ်ဆေးပြီးမှ နောက်တစ်ဆင့်ဖြစ်တဲ့ Chromium Installation ကို ဆက်လုပ်ကြမယ်။
+
+---
