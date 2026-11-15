@@ -1,5 +1,3 @@
-Worked for 4m 16s
-
 ### Stage 5.1 — CI/CD Fundamentals
 
 Learning authorizedImplementation not authorized
