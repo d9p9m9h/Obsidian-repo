@@ -235,3 +235,54 @@ Customers page ကို ပြင်ဆင်ပြီး Feature Branch တစ
 ဒီ Lesson ကို နားလည်ပြီးသွားရင် နောက်သင်ခန်းစာမှာ Git, GitHub, Feature Branch, Pull Request နဲ့ Integration Workflow တွေရဲ့ ဆက်စပ်ပုံကို ပိုပြီးနက်နက်ရှိုင်းရှိုင်း လေ့လာပါမယ်။
 
 ကိုးကားထားတဲ့ Project Sources နဲ့ လက်ရှိအတည်ပြုထားတဲ့ handoff ကို [Stage 5 Canonical Notion Memory](https://app.notion.com/p/41997883198481608e1cf5bd5393157b?utm_source=chatgpt.com) မှာ ဆက်လက်ထိန်းသိမ်းထားပါတယ်။
+
+---
+
+အလွန်ကောင်းပါတယ်။ မင်းရဲ့အဖြေက မှန်ကန်ပါတယ်။ အထူးသဖြင့် CI ရဲ့ အောင်မြင်မှုနဲ့ Application ရဲ့ Runtime Behavior အောင်မြင်မှုကို သီးခြားခွဲခြားစဉ်းစားနိုင်တာက ဒီသင်ခန်းစာရဲ့ အဓိက Learning Outcome ပါပဲ။
+
+မင်းပြောခဲ့တဲ့ အချက်နှစ်ခုကို ခွဲကြည့်ရအောင်။
+
+* TypeScript Validation: `pnpm typecheck` က TypeScript ရဲ့ type-related errors တွေကို စစ်ဆေးပေးတယ်။ ဒါပေမဲ့ Database တကယ်ချိတ်ဆက်နိုင်သလား၊ API response မှန်သလားဆိုတာ မစစ်ဆေးပေးပါဘူး။
+
+* Runtime Behavior: Customers page ရဲ့ UI components တွေ၊ Data Fetching၊ Database connection နဲ့ User interactions တွေ အမှန်တကယ် အလုပ်လုပ်ဖို့ လိုအပ်တယ်။
+
+ဒီအချက်ကြောင့် CI အောင်မြင်ခြင်းဟာ Application တစ်ခုလုံး အဆင်ပြေကြောင်း သက်သေမဟုတ်ဘူးဆိုတာ မင်းနားလည်သွားပါပြီ။
+
+### နည်းနည်းပိုတိကျအောင် ဖြည့်စွက်မယ်
+
+ဒီ Project ရဲ့ GitHub Actions workflow မှာ လက်ရှိမှတ်တမ်းအရ အောက်ပါအဆင့်တွေ ပါဝင်ပါတယ်။
+
+* Dependency installation
+
+* `pnpm exec next typegen`
+
+* `pnpm typecheck`
+
+ဒါပေမဲ့ `next build` နဲ့ Playwright E2E မပါသေးပါဘူး။
+
+စစ်ဆေးမှုတစ်ခုချင်းစီက ဖြေရှင်းပေးတဲ့ မေးခွန်းတွေကို ကြည့်ပါ။
+
+| Verification                 | ဘာကို စစ်ဆေးသလဲ                                                   |
+| ---------------------------- | ----------------------------------------------------------------- |
+| Typecheck                    | TypeScript types မှန်ကန်သလား                                      |
+| Unit Tests                   | သီးခြား logic တွေ မှန်ကန်သလား                                     |
+| Integration Tests            | Database, API စတဲ့ အစိတ်အပိုင်းတွေ အတူအလုပ်လုပ်သလား               |
+| Production Build             | Deployable application output ထုတ်နိုင်သလား                       |
+| Playwright E2E               | Browser မှာ User Flow အမှန်တကယ် အလုပ်လုပ်သလား                     |
+| Post-deployment Verification | Deploy ပြီးတဲ့ Application က Target Environment မှာ အလုပ်လုပ်သလား |
+
+အရေးကြီးတာက စစ်ဆေးမှုအားလုံး အောင်မြင်ရင်တောင် စမ်းသပ်ထားတဲ့ Scenario နဲ့ Environment အတွင်းမှာသာ ယုံကြည်စိတ်ချရတဲ့ Evidence ရတာပါ။ User အားလုံးအတွက် အမှားလုံးဝမရှိဘူးလို့ အာမမခံနိုင်ပါဘူး။
+
+### Lesson 1 — Review Result
+
+Learning Outcome Achieved
+
+မင်းနားလည်သွားတဲ့ အဓိက Concept က—
+
+Code correctness ≠ Application correctness ≠ Deployment correctness
+
+ဒါဟာ CI/CD ကို နားလည်ဖို့ အရေးကြီးဆုံး Foundation တစ်ခုပါ။
+
+### Next: Lesson 2 — Git & GitHub Delivery Workflow
+
+နောက်တစ်ဆင့်မှာ Git, GitHub, Feature Branch, Pull Request တို့ရဲ့ တာဝန်နဲ့ ဆက်စပ်ပုံကို လေ့လာပြီး ဘာကြောင့် `master` ကို တိုက်ရိုက်မပြင်ဘဲ Short-lived Feature Branch + PR ကို ရွေးချယ်ထားသလဲဆိုတာ နားလည်အောင် ဆက်သွားပါမယ်။
