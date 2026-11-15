@@ -1,4 +1,4 @@
-```text
+```markdown
 
 # Gemini Deep Research — Stage 5.2–5.6
 
