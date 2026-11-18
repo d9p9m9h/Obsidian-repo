@@ -129,3 +129,50 @@ Chat ဆက်မလုပ်တော့ဘဲ နောက်တစ်ခေ�
 Stage 5.2 ကို မစတင်ရသေးပါ။ ဒီအဖြေမှာလည်း Stage 5.2 ကို မစတင်ထားပါဘူး။
 
 ကျွန်တော့်အကြံပြုချက်ကတော့ Learning Flow ကို သင်ယူမှုအတွက် အမြဲတမ်းတူညီတဲ့ ၇ ဆင့်အဖြစ်ထားပြီး Task Commands တွေကိုတော့ လိုအပ်တဲ့ Control Gate တွေမှာသာ သုံးသွားတာပါ။ ဒီလိုဆိုရင် သင်ယူမှုနဲ့ Project Execution ကို မရောထွေးစေဘဲ အဆင့်တိုင်းမှာ ဘာလုပ်နေတယ်၊ ဘာကိုစစ်ပြီးပြီ၊ နောက်ဘာဆက်လုပ်မယ်ဆိုတာ ရှင်းလင်းနေပါလိမ့်မယ်။
+
+---
+1m 48s ကြာ စဉ်းစားခဲ့သည်
+
+[Stage 5 Control Center](https://app.notion.com/p/41997883198481608e1cf5bd5393157b?utm_source=chatgpt.com) ရဲ့ `Task command registry` ကို ပြင်ဆင်ပြီး Read-back နဲ့ အတည်ပြုပြီးပါပြီ။
+
+### အတည်ပြုချက်အတိုင်း ပြင်ဆင်ထားသည်များ
+
+1\. `@START` — Full Audit ကို ထိန်းသိမ်းထားသည်။
+
+* `@AUDIT NOTION` ကို အပြည့်အစုံ အရင်လုပ်မယ်။
+
+* ထို့နောက် `@START STAGE` နဲ့ `@PREPARE STEP` ကို ဆက်လုပ်မယ်။
+
+* Context သက်သာစေရန် Full Audit ကို ကျော်ခြင်း၊ Lightweight Audit အဖြစ် လျှော့ချခြင်း မလုပ်ရပါ။
+
+2\. `@MIDDLE` — Action / Review / Debug
+
+Evidence ရရှိမှုနဲ့ အခြေအနေအပေါ်မူတည်ပြီး လုပ်ဆောင်မယ်။ Approval လိုအပ်တဲ့ Project Change တွေကို သီးခြား Approval မရဘဲ မလုပ်ရပါ။
+
+3\. `@END` — Notion Record / Handoff
+
+* `@END STEP` — Learning Progress နဲ့ Evidence ကို Canonical Notion မှာ Update လုပ်မယ်။
+
+* `@END CHAT` — `@HANDOFF` ကို အသုံးပြုပြီး Section 7 ရှိ လက်ရှိ Active Handoff ကို Notion မှာပဲ အစားထိုးမယ်။
+
+HANDOFF အသစ်အတွက် အတည်ပြုထားသော စည်းမျဉ်း
+
+Notion Only
+
+* Chat ထဲမှာ Handoff အကြောင်းအရာအပြည့်အစုံ ပြန်မပို့ရ။
+
+* Notion ရှိ Active Handoff ကိုသာ အစားထိုးရမယ်။
+
+* Page အသစ်ဖန်တီးခြင်း၊ Duplicate Handoff ထပ်တင်ခြင်း မလုပ်ရ။
+
+* Chat မှာ Save / Verification အောင်မြင်မှုနဲ့ Notion Link ကိုသာ ပြန်ပေးရမယ်။
+
+* မအောင်မြင်ပါက အောင်မြင်တယ်လို့ မပြောရ။
+
+ထိန်းသိမ်းထားသည့်အချက်များ
+
+လက်ရှိ Commands ၁၀ ခုကို မဖျက်ထားပါ။ Human-in-the-Loop၊ User Approval၊ Evidence Verification နဲ့ Project Implementation Guardrails တွေကိုလည်း ဆက်လက်ထိန်းသိမ်းထားပါတယ်။
+
+မှတ်ချက် — လက်ရှိ Active Handoff အကြောင်းအရာကို ယခုချက်ချင်း အစားထိုးထားခြင်းမဟုတ်ပါ။ နောက်တစ်ကြိမ် `@END CHAT` သို့မဟုတ် `@HANDOFF` အသုံးပြုချိန်တွင် အတည်ပြုထားသည့်ပုံစံအတိုင်း အစားထိုးပါမယ်။
+
+---
