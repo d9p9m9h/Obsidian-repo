@@ -24,7 +24,7 @@
 
 ### 1\. Learning Flow နဲ့ Task Commands ချိတ်ဆက်ပုံ
 
-START
+**==START==**
 
 စတင်ချိန် — Context နဲ့ Task ကို သတ်မှတ်ခြင်း
 
@@ -34,7 +34,7 @@ START
 
 * `@PREPARE STEP <ID>` — လုပ်မယ့် Step တစ်ခုကို Goal, Why, Implementation, Action, Verification စသဖြင့် ပြင်ဆင်မယ်။
 
-MIDDLE
+**==MIDDLE==**
 
 လုပ်ဆောင်ချိန် — Action, Verification နဲ့ Review
 
@@ -46,7 +46,7 @@ MIDDLE
 
 * `@PROPOSE CHANGE <ID>` → `@APPROVE CHANGE <EXACT SCOPE>` — အမှန်တကယ် Project ပြောင်းလဲမှု လိုအပ်လာမှ Proposal ပြုလုပ်ပြီး သင့်ရဲ့သီးခြား Approval ကို စောင့်မယ်။
 
-END
+**==END==**
 
 ပြီးဆုံးချိန် — Record နဲ့ Handoff
 
