@@ -46,6 +46,31 @@ Vercel — Production Deployment
       ▼
 Neon — Production Database
 ```
+---
+```mermaid
+flowchart TD
+    A["Local Development"] --> B["Git Feature Branch"]
+    B --> C["GitHub Pull Request"]
+
+    C --> CI["GitHub Actions — CI"]
+    CI --> CI1["ESLint"]
+    CI --> CI2["TypeScript Type Check"]
+    CI --> CI3["Vitest Unit Tests"]
+    CI --> CI4["Dependency Audit"]
+    CI --> CI5["Next.js Production Build"]
+    CI --> CI6["Playwright E2E Tests"]
+
+    C --> PV["Vercel — Preview Deployment"]
+    PV --> NDB["Neon — Isolated Preview Database Branch"]
+
+    CI1 & CI2 & CI3 & CI4 & CI5 & CI6 --> G["Required Checks Passed + PR Review"]
+    PV & NDB -. "Preview Ready" .-> G
+
+    G --> M["Merge into main"]
+    M --> PROD["Vercel — Production Deployment"]
+    PROD --> PNDB["Neon — Production Database"]
+```
+---
 
 ### ဘယ် Tool က ဘာတာဝန်ယူမလဲ?
 
