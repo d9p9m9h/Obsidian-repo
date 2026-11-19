@@ -90,3 +90,61 @@ Assistant က—
 လက်ရှိ next learning action က Chapter 7 Section 2 — `Sequential Request Waterfalls vs Parallel Data Fetching` ဖြစ်ပါတယ်။
 
 နောက် Chat အသစ်မှာ `@START` တစ်ခုတည်းနဲ့ စတင်နိုင်ပါပြီ။
+
+---
+
+2m 59s ကြာ စဉ်းစားခဲ့သည်
+
+Implementation Workflow updated
+
+အခု Implementation အတွက် အရင်သုံးခဲ့တဲ့ collaboration process ကို Default Workflow အဖြစ် သတ်မှတ်ပြီး Notion မှာ ပြင်ဆင်ပြီးပါပြီ။
+
+### 1\. သတ်မှတ်လိုက်တဲ့ Workflow
+
+* Understand the task
+
+    ဘာလုပ်ရမလဲ၊ ဘာကြောင့်လုပ်ရမလဲ၊ ပြီးမြောက်မှုကို ဘယ်လိုသတ်မှတ်မလဲ။
+
+* Inspect the baseline
+
+    သက်ဆိုင်ရာ files, code နဲ့ လက်ရှိအခြေအနေကို စစ်ဆေးမယ်။
+
+* Explain and plan
+
+    Assistant က implementation approach နဲ့ data flow ကို ရှင်းပြမယ်။
+
+* Learner implements
+
+    မင်းကိုယ်တိုင် code ရေး၊ ပြင်ဆင်မယ်။
+
+* Assistant reviews
+
+    မင်းပေးတဲ့ code, diff ကို စစ်ဆေးပြီး feedback ပေးမယ်။
+
+* Learner verifies
+
+    မင်းကိုယ်တိုင် local commands/tests run လုပ်ပြီး output ပေးမယ်။
+
+* Debug iteratively
+
+    Error ဖြစ်ရင် root cause ရှာပြီး fix လုပ်၊ ပြန်စစ်မယ်။
+
+* Review and close
+
+    Acceptance criteria နဲ့ တိုက်စစ်ပြီး meaningful progress ကို မှတ်တမ်းတင်မယ်။
+
+### 2\. အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်
+
+မင်းကိုယ်တိုင် သတ်မှတ်ထားတဲ့ task အတွင်း implementation လုပ်ဖို့ approval ထပ်ခါထပ်ခါ တောင်းစရာမလိုပါဘူး။
+
+ဒါပေမဲ့ Assistant က project files ကို တိုက်ရိုက်ပြင်မယ်ဆိုရင် explicit authorization လိုပါတယ်။ Dependency, environment, database, CI/CD, deployment နဲ့ destructive operations တွေမှာလည်း သီးခြား approval လိုနေဆဲပါ။
+
+### 3\. Notion မှာ ပြင်ဆင်ထားတဲ့နေရာ
+
+* [Start Here](https://app.notion.com/p/41d9788319848161b74ff6e24e76057c?utm_source=chatgpt.com) — Implementation collaboration workflow နဲ့ `@IMPLEMENT`, `@REVIEW CODE`, `@VERIFY` commands ထည့်ပြီးပါပြီ။
+
+* [Learning Control Center](https://app.notion.com/p/41d978831984817aa54af662d224bb73?utm_source=chatgpt.com) — Active Handoff ထဲမှာ Implementation workflow ကို ညွှန်းထားပြီးပါပြီ။
+
+နှစ်နေရာစလုံးကို ပြန်ဖတ်စစ်ပြီး သိမ်းဆည်းထားတာ အတည်ပြုပြီးပါပြီ။
+
+အခုစနစ်မှာ Learning နဲ့ Implementation ဟာ သီးခြား workflow နှစ်ခု ဖြစ်သွားပါပြီ။ Chat အသစ်မှာ `@START` နဲ့ စပြီး Implementation task ရောက်လာတဲ့အခါ `@IMPLEMENT <TASK_ID>` ကို အသုံးပြုနိုင်ပါတယ်။
