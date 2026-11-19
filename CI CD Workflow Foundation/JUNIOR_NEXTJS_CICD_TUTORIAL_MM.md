@@ -24,12 +24,12 @@ Git Feature Branch
 GitHub Pull Request
       │
       ├── GitHub Actions — CI
-      │      ├── ESLint
-      │      ├── TypeScript Type Check
-      │      ├── Vitest Unit Tests
-      │      ├── Dependency Audit
-      │      ├── Next.js Production Build
-      │      └── Playwright E2E Tests
+      │     ├── ESLint
+      │     ├── TypeScript Type Check
+      │     ├── Vitest Unit Tests
+      │     ├── Dependency Audit
+      │     ├── Next.js Production Build
+      │     └── Playwright E2E Tests
       │
       ├── Vercel — Preview Deployment
       │      └── Neon — Isolated Preview Database Branch
@@ -46,7 +46,9 @@ Vercel — Production Deployment
       ▼
 Neon — Production Database
 ```
+
 ---
+
 ```mermaid
 flowchart TD
     A["Local Development"] --> B["Git Feature Branch"]
