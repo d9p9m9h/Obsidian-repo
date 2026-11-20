@@ -9,22 +9,22 @@
 - **Previously reported local path:** `C:\__d9p__\nextjs-dashboard-learning` (historical only; not freshly verified).
 - **Primary learning goal:** Learn PowerShell by designing, writing, running, debugging, testing, and maintaining the automation independently.
 - **Assistant:** DevFlow PowerShell AI — Google AI Studio Playground version.
-- **Host limitation:** The assistant cannot directly inspect local files, run local PowerShell, access the local Git repository, or access GitHub. The user supplies relevant files and command output manually.
 
 ## 2. Current environment — reconfirm before relying on it
 
 | Item | Current verified value | Evidence / date |
 |---|---|---|
-| OS | Not yet confirmed in this session | |
-| PowerShell edition/version | Not yet confirmed | |
-| Node.js | Not yet confirmed | |
-| Package manager/version | Not yet confirmed | |
+| OS | Windows 11 Version 26H2 | |
+| PowerShell edition/version | 7.7.0 | |
+| Node.js | v26.13.1 | |
+| Package manager/version | npm/v11.20.0, pnpm/v12.21.0 | |
 | Git version | Not yet confirmed | |
-| Gitleaks version | Not yet confirmed | |
-| Playwright version/browser | Not yet confirmed | |
-| Current repository path | Not yet confirmed | |
+| Gitleaks version | git version 2.56.1.windows.1 | |
+| Playwright version/browser | 1.65.0 | |
+| Current repository path |  https://github.com/d9p9m9h/nextjs-dashboard-learning.git | |
+| Current branch | origin/build-pwsh-workflow | |
 
-**Historical values from the handoff (do not assume current):** Windows; PowerShell 7.7.0; Node.js v26.13.0; pnpm 12.16.1; Git and Gitleaks installed; `@playwright/test` 1.65.0; Chromium installed; branch previously reported as `master` tracking `origin/master`.
+**Historical values from the handoff (do not assume current):** Windows; PowerShell 7.7.0; Node.js v26.13.1; pnpm 12.21.0; Git and Gitleaks installed; `@playwright/test` 1.65.0; Chromium installed; branch previously reported as `build-pwsh-workflow` tracking `origin/build-pwsh-workflow`.
 
 ## 3. Project evidence supplied for the current session
 
