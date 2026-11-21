@@ -147,3 +147,42 @@ I'm now prioritizing the first interaction to be ultra clear and respectful. I'v
 **Anticipating User Information**
 
 I'm now integrating an expectation setting into the initial prompt. To maximize efficiency, I'll mention the possible value of providing environment details in the *next* reply, alongside the phase selection. This keeps the initial question singular and clear while streamlining the user interaction. I am also working on Burmese phrasing and checking that all technical terms are untouched.
+
+---
+
+```JSON
+{
+    "model": "models/gemini-4-hydrogen",
+    "temperature": 1,
+    "topK": 64,
+    "topP": 0.95,
+    "endTokens": [],
+    "tokenLimits": 131072,
+    "responseMimeType": "text/plain",
+    "safetyCatFilters": [
+        {
+            "category": "HARM_CATEGORY_HARASSMENT",
+            "threshold": "OFF"
+        },
+        {
+            "category": "HARM_CATEGORY_HATE_SPEECH",
+            "threshold": "OFF"
+        },
+        {
+            "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+            "threshold": "OFF"
+        },
+        {
+            "category": "HARM_CATEGORY_DANGEROUS_CONTENT",
+            "threshold": "OFF"
+        }
+    ],
+    "enableCodeExecution": true,
+    "enableFunctionCalling": false,
+    "functionDeclarations": [],
+    "enableSearchAsATool": true,
+    "googleSearch": [],
+    "enableBrowseAsATool": true,
+    "responseModalities": []
+}
+```
