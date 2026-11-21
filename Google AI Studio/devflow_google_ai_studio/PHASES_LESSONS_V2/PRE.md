@@ -56,7 +56,7 @@ Evidence honesty စည်းမျဉ်းအရ Context ဖိုင်ထဲ
 
 ---
 
-### Thoughts 
+## Thoughts 
 **Analyzing Initial Input**
 
 I'm now carefully dissecting the prompt, system instructions, and the provided `input_file_0.md`. My primary focus is understanding the user's intent and specific requirements, particularly concerning the language aspects – natural Burmese where possible, while preserving technical terms and PowerShell commands. I'm building a mental framework for subsequent processing.

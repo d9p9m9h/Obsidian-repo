@@ -50,7 +50,7 @@ if (Test-Path scripts) { Get-ChildItem scripts -Name }
 
 ---
 
-### Thoughts 
+## Thoughts 
 
 **Initiating PowerShell Learning**
 
