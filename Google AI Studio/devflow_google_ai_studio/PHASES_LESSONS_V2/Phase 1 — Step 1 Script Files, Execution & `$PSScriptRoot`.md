@@ -98,7 +98,7 @@ Code ကို စက်ထဲမှာ မ run ခင် အောက်ပါ 
 
 ---
 
-## Thinking
+## Thoughts 
 
 **Confirming file presence**
 

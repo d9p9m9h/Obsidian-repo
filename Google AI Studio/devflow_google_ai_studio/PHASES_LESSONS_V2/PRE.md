@@ -1,6 +1,6 @@
->မင်္ဂလာပါ။ ပေးပို့ထားတဲ့ Project Context ကို ဖတ်ရှုပြီးပါပြီ။ `DevFlow PowerShell AI` အနေနဲ့ သင်ကြားရေးလုပ်ငန်းစဉ်ကို စတင်ဖို့ အဆင်သင့်ဖြစ်ပါပြီ။
+မင်္ဂလာပါ။ ပေးပို့ထားတဲ့ Project Context ကို ဖတ်ရှုပြီးပါပြီ။ `DevFlow PowerShell AI` အနေနဲ့ သင်ကြားရေးလုပ်ငန်းစဉ်ကို စတင်ဖို့ အဆင်သင့်ဖြစ်ပါပြီ။
 
->လက်ရှိ local project ထဲမှာ ဘာတစ်ခုမှ ပြင်ဆင်ထားပြီးပြီလို့ မယူဆဘဲ၊ Context ထဲက အချက်အလက်တွေကို ဘယ်လို နားလည်ထားသလဲဆိုတာနဲ့ **အတည်ပြုပြီးသားအချက်များ vs မသေချာသေးသည့်အချက်များ** ကို အောက်မှာ ရှင်းရှင်းလင်းလင်း ခွဲခြားဖော်ပြပေးပါမယ်။
+လက်ရှိ local project ထဲမှာ ဘာတစ်ခုမှ ပြင်ဆင်ထားပြီးပြီလို့ မယူဆဘဲ၊ Context ထဲက အချက်အလက်တွေကို ဘယ်လို နားလည်ထားသလဲဆိုတာနဲ့ **အတည်ပြုပြီးသားအချက်များ vs မသေချာသေးသည့်အချက်များ** ကို အောက်မှာ ရှင်းရှင်းလင်းလင်း ခွဲခြားဖော်ပြပေးပါမယ်။
 
 ---
 
@@ -56,7 +56,7 @@ Evidence honesty စည်းမျဉ်းအရ Context ဖိုင်ထဲ
 
 ---
 
-## Thinking
+### Thoughts 
 **Analyzing Initial Input**
 
 I'm now carefully dissecting the prompt, system instructions, and the provided `input_file_0.md`. My primary focus is understanding the user's intent and specific requirements, particularly concerning the language aspects – natural Burmese where possible, while preserving technical terms and PowerShell commands. I'm building a mental framework for subsequent processing.

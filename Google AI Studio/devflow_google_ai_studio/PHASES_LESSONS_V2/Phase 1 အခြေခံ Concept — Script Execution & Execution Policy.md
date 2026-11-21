@@ -47,7 +47,7 @@ Get-Content -Path .\scripts\verify.ps1
 
 ---
 
-## Thinking
+## Thoughts 
 
 **Inspecting User Output**
 
