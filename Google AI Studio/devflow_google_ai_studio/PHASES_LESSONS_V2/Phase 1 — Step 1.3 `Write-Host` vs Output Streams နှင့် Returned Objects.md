@@ -111,11 +111,13 @@ param (
 )
 
 if (-not $ProjectRoot) {
-  $ProjectRoot = Split-Path -Path $PSScriptRoot -Parent
+  $ProjectRoot = Split-Path 
+  -Path $PSScriptRoot -Parent
 }
 
 $PackageJsonPath = Join-Path -Path $ProjectRoot -ChildPath 'package.json'
-$PackageJsonExists = Test-Path -Path $PackageJsonPath
+$PackageJsonExists = 
+Test-Path -Path $PackageJsonPath
 
 Write-Host "Inspecting project root: $ProjectRoot" -ForegroundColor DarkGray
 
@@ -123,7 +125,8 @@ if ($ShowDetail) {
   $ScriptDir = $PSScriptRoot
   $CurrentDir = (Get-Location).Path
 
-  Write-Host "---=== Detail ===---" -ForegroundColor DarkMagenta
+  Write-Host "---=== Detail ===---" 
+  -ForegroundColor DarkMagenta
   Write-Host "Script directory  : $ScriptDir" -ForegroundColor DarkGray
   Write-Host "Current directory : $CurrentDir" -ForegroundColor DarkGray
 }
