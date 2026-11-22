@@ -867,3 +867,405 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
    တကယ်လို့ `Write-Output $Result` မထည့်ဘဲ အရင် Step 1.2 တုန်းကလို `Write-Host` တွေချည်း သုံးထားတဲ့ script ကို `.\scripts\verify.ps1 | ConvertTo-Json` လို့ pipe ဆက် run လိုက်မယ်ဆိုရင် `ConvertTo-Json` က ဘာရရှိမယ်လို့ ထင်ပါသလဲ?
 
 *(ဒီမေးခွန်း ၂ ခုကို အရင်ဖြေကြည့်ပေးပါ။ နားလည်မှု စစ်ဆေးပြီးတာနဲ့ လက်တွေ့ run စမ်းသပ်ရမယ့် **Action** အဆင့်ကို ဆက်ပေးပါမယ်။)*
+
+---
+
+## You
+
+**Variable Capture ခန့်မှန်းချက်:**
+- Screen ပေါ်မှာ `Inspecting project root: ...` ဆိုတဲ့ Write-Host စာသား ပေါ်လာပါမယ်
+- `Write-Host` စာသား‌‌တွေဟာ steam 1 ထဲသို့ မဝင်နိုင်ပါ၊ ထို့ကြောင့် `$Result` object ပဲ ပါသွားပါမယ်
+**Pipeline Design Reasoning:**
+- output က  Json format နဲ့ပြန်ရပါမယ်
+
+---
+
+## AI Studio
+
+မေးခွန်း (၁) ရဲ့ အဖြေက **လုံးဝ မှန်ကန်ပါတယ်။** `Write-Host` စာသားတွေက screen ပေါ်ပဲ ပေါ်ပြီး Stream 1 ထဲ မဝင်နိုင်တဲ့အတွက် `$check` ထဲကို `$Result` object ပဲ ရောက်သွားမှာ ဖြစ်ပါတယ်။
+
+မေးခွန်း (၂) ကိုတော့ တစ်ချက်လောက် ပြန်စဉ်းစားကြည့်စေချင်ပါတယ် — *(မေးခွန်းထဲက အခြေအနေကို မတော်တဆ ဖတ်လွဲသွားတာလည်း ဖြစ်နိုင်ပါတယ်။)*
+
+---
+
+### မေးခွန်း (၂) အတွက် Hint & Reconsideration
+
+မေးခွန်း (၂) မှာ မေးထားတဲ့ အခြေအနေက —
+> **`Write-Output $Result` မပါဘဲ** (အရင် Step 1.2 တုန်းကလို) **`Write-Host` တွေချည်းပဲ သုံးထားတဲ့ script** ကို `.\scripts\verify.ps1 | ConvertTo-Json` လို့ pipe ဆက် run လိုက်ရင် ဘာဖြစ်မလဲဆိုတာ ဖြစ်ပါတယ်။
+
+ဒါကို မေးခွန်း (၁) မှာ User ကိုယ်တိုင် မှန်မှန်ကန်ကန် ဖြေခဲ့တဲ့ အချက်နဲ့ ပြန်ချိတ်ဆက် စဉ်းစားကြည့်ပါ —
+
+* `|` (Pipe operator) ဟာ `$check = ...` နဲ့ အတူတူပဲ **Stream 1 (Success Output Stream)** ထဲက objects တွေကိုပဲ နောက်က command (`ConvertTo-Json`) ဆီ ပို့ပေးနိုင်ပါတယ်။
+* `Write-Host` စာသားတွေက Stream 1 ထဲ **မဝင်ဘူး** ဆိုရင် —
+  1. `Write-Host` တွေချည်းပဲ ရှိတဲ့ script ကို `| ConvertTo-Json` လို့ pipe ဆက်လိုက်တဲ့အခါ `ConvertTo-Json` ဆီကို data တစ်ခုခု ရောက်သွားပါ့မလား?
+  2. Output မှာ JSON format ထွက်လာနိုင်ပါ့မလား၊ ဒါမှမဟုတ် ဘယ်လို မြင်ရမယ် ထင်ပါသလဲ?
+
+*(ပြန်စဉ်းစားပြီး ဖြေကြည့်ပေးပါ။ အတည်ပြုပြီးတာနဲ့ `scripts\verify.ps1` မှာ နှစ်မျိုးလုံး စမ်းကြည့်ရမယ့် **Action** အဆင့်ကို တန်းဆက်ပေးပါမယ်!)*
+
+---
+
+## You
+
+- **data တစ်ခုခု မ‌ရောက်သွာနိုင်ပါ**
+
+- **Output မှာ null ဗလာ ဖြစ်နေပါမယ်**
+
+---
+
+## AI Studio
+
+အခုတော့ **လုံးဝ မှန်ကန်သွားပါပြီ!**
+
+`Write-Host` တွေချည်းပဲ ရှိတဲ့ script ကို `| ConvertTo-Json` နဲ့ pipe ဆက်လိုက်ရင် `ConvertTo-Json` ဆီကို data ဘာမှ မရောက်တဲ့အတွက် **JSON output ဘာမှ မထွက်ဘဲ (ဗလာ)** ဖြစ်နေမှာ ဖြစ်ပြီး၊ `Write-Host` စာသားတွေကတော့ screen ပေါ်မှာသာ ပုံမှန်အတိုင်း ပေါ်နေပါလိမ့်မယ်။ *(အခု ကျွန်တော်တို့ ထည့်မယ့် `Write-Output $Result` ပါလာမှသာ `ConvertTo-Json` က Stream 1 ထဲက `$Result` object ကို လက်ခံပြီး JSON အဖြစ် ပြောင်းပေးနိုင်မှာပါ။)*
+
+---
+
+### 7. Action (လက်တွေ့ စမ်းသပ်လုပ်ဆောင်ရန်)
+
+#### အဆင့် (၁) — `scripts\verify.ps1` ကို ပြင်ဆင်သိမ်းဆည်းခြင်း (**State-changing:** local file ကို ပြင်ဆင်ခြင်း)
+1. `C:\__d9p__\nextjs-dashboard-learning\scripts\verify.ps1` ဖိုင်ကို editor မှာ ဖွင့်ပါ။
+2. အောက်ပါ Step 1.3 code ကို အစားထိုးထည့်သွင်းပြီး Save (`Ctrl+S`) လုပ်ပါ —
+
+```powershell
+param (
+  [string]$ProjectRoot = '',
+  [switch]$ShowDetail
+)
+
+if (-not $ProjectRoot) {
+  $ProjectRoot = Split-Path -Path $PSScriptRoot -Parent
+}
+
+$PackageJsonPath = Join-Path -Path $ProjectRoot -ChildPath 'package.json'
+$PackageJsonExists = Test-Path -Path $PackageJsonPath
+
+Write-Host "Inspecting project root: $ProjectRoot" -ForegroundColor DarkGray
+
+if ($ShowDetail) {
+  $ScriptDir = $PSScriptRoot
+  $CurrentDir = (Get-Location).Path
+
+  Write-Host "---=== Detail ===---" -ForegroundColor DarkMagenta
+  Write-Host "Script directory  : $ScriptDir" -ForegroundColor DarkGray
+  Write-Host "Current directory : $CurrentDir" -ForegroundColor DarkGray
+}
+
+$Result = [PSCustomObject]@{
+  ProjectRoot       = $ProjectRoot
+  PackageJsonPath   = $PackageJsonPath
+  PackageJsonExists = $PackageJsonExists
+  ShowDetail        = $ShowDetail.IsPresent
+}
+
+Write-Output $Result
+```
+
+#### အဆင့် (၂) — Output Streams နှစ်ခု ကွာခြားပုံကို run စမ်းသပ်ခြင်း (**Read-only execution**)
+PowerShell terminal ကို project root (`C:\__d9p__\nextjs-dashboard-learning`) မှာ ထားပြီး အောက်ပါ commands ၄ ကြောင်းကို တစ်ကြောင်းချင်း (သို့) copy ကူးပြီး run ပါ —
+
+*(သတိပြုရန် — dot-sourcing မဖြစ်စေဖို့ `. scripts\...` အစား **`.\scripts\verify.ps1`** ဆိုပြီး `.\` ကပ်ရေးပါ။)*
+
+```powershell
+.\scripts\verify.ps1
+$check = .\scripts\verify.ps1
+$check.PackageJsonExists
+.\scripts\verify.ps1 -ShowDetail | ConvertTo-Json
+```
+
+**စမ်းသပ်မှု ၄ ခုမှာ ဘာကို စောင့်ကြည့်ရမလဲ? —**
+1. `.\scripts\verify.ps1` — `Write-Host` status message ရော၊ `Write-Output $Result` ရဲ့ formatted object ရော နှစ်ခုလုံး terminal မှာ ထွက်လာတာကို တွေ့ရပါမယ်။
+2. `$check = .\scripts\verify.ps1` — `Write-Host` စာသားက screen ပေါ် ထွက်လာပေမဲ့ `$Result` object ကတော့ screen မှာ မပေါ်ဘဲ `$check` variable ထဲ ရောက်သွားပါမယ်။
+3. `$check.PackageJsonExists` — `$check` ထဲ ရောက်သွားတဲ့ object ရဲ့ property ကို `True` (`[bool]`) အနေနဲ့ တိုက်ရိုက် ဆွဲထုတ်သုံးနိုင်တာကို စစ်ဆေးခြင်း ဖြစ်ပါတယ်။
+4. `.\scripts\verify.ps1 -ShowDetail | ConvertTo-Json` — `-ShowDetail` ရဲ့ `Write-Host` စာသားတွေက screen ပေါ်မှာ အရောင်နဲ့ ပေါ်နေပြီး၊ `ConvertTo-Json` ထဲကိုတော့ Stream 1 က `$Result` object တစ်ခုတည်းသာ ဝင်သွားပြီး သန့်ရှင်းတဲ့ JSON output ထွက်လာတာကို တွေ့ရပါမယ်။
+
+---
+
+Run ပြီးတဲ့အခါ **Checkpoint** စစ်ဆေးနိုင်ဖို့ terminal output အားလုံးကို copy ကူးပြီး ပြန်မျှဝေပေးပါ။ *(ပြီးတာနဲ့ Phase 1 ရဲ့ နောက်ဆုံးအပိုင်းဖြစ်တဲ့ Step 1.4: Native Command Invocation & `$LASTEXITCODE` ကို ဆက်လေ့လာပါမယ်။)*
+
+---
+
+## You
+
+```powershell
+nextjs-dashboard-learning ~> .\scripts\verify.ps1
+Inspecting project root  : C:\__d9p__\nextjs-dashboard-learning
+
+ProjectRoot                          PackageJsonPath                                   PackageJsonExists ShowDetail
+-----------                          ---------------                                   ----------------- ----------
+C:\__d9p__\nextjs-dashboard-learning C:\__d9p__\nextjs-dashboard-learning\package.json              True      False
+
+nextjs-dashboard-learning ~> $check = .\scripts\verify.ps1
+Inspecting project root  : C:\__d9p__\nextjs-dashboard-learning
+nextjs-dashboard-learning ~> $check.PackageJsonPath       
+C:\__d9p__\nextjs-dashboard-learning\package.json
+nextjs-dashboard-learning ~> $check.ProjectRoot    
+C:\__d9p__\nextjs-dashboard-learning
+nextjs-dashboard-learning ~> $check.PackageJsonExists
+True
+nextjs-dashboard-learning ~> $check.ShowDetail       
+False
+nextjs-dashboard-learning ~> .\scripts\verify.ps1 -ShowDetail | ConvertTo-Json
+Inspecting project root  : C:\__d9p__\nextjs-dashboard-learning
+---===Detail===---
+Script directory   : C:\__d9p__\nextjs-dashboard-learning\scripts
+Current directory  : C:\__d9p__\nextjs-dashboard-learning
+{
+  "ProjectRoot": "C:\\__d9p__\\nextjs-dashboard-learning",
+  "PackageJsonPath": "C:\\__d9p__\\nextjs-dashboard-learning\\package.json",
+  "PackageJsonExists": true,
+  "ShowDetail": true
+}
+```
+---
+
+```powershell
+param (
+  [string]$ProjectRoot = '',
+  [switch]$ShowDetail
+)
+
+if (-not $ProjectRoot) {
+  $ProjectRoot = Split-Path -Path $PSScriptRoot -Parent
+}
+
+$PackageJsonPath = Join-Path -Path $ProjectRoot -ChildPath 'package.json'
+$PackageJsonExists = Test-Path -Path $PackageJsonPath
+
+Write-Host "Inspecting project root  : $ProjectRoot" -ForegroundColor DarkGray
+
+if ($ShowDetail) {
+  $ScriptDir = $PSScriptRoot
+  $CurrentDir = (Get-Location).Path
+
+  Write-Host "---===Detail===---" -ForegroundColor DarkMagenta
+  Write-Host "Script directory   : $ScriptDir" -ForegroundColor DarkGray
+  Write-Host "Current directory  : $CurrentDir" -ForegroundColor DarkGray
+}
+
+$result = [PSCustomObject]@{
+  ProjectRoot       = $ProjectRoot
+  PackageJsonPath   = $PackageJsonPath
+  PackageJsonExists = $PackageJsonExists
+  ShowDetail        = $ShowDetail.IsPresent
+}
+Write-Output $result
+```
+
+---
+
+## AI Studio
+
+### 8. Checkpoint — Phase 1, Step 1.3 စစ်ဆေးချက်
+
+ပေးပို့ထားတဲ့ script နဲ့ output ကို စစ်ဆေးကြည့်ရာမှာ အောက်ပါအတိုင်း အတည်ပြုနိုင်ပါတယ် —
+
+* **Practical Verification (`Inspected`, `Executed`, `Passed` for Step 1.3):**
+  * ပထမဆုံး သတိထားမိတဲ့ အချက်က User ဟာ command run တဲ့အခါ dot-sourcing (`. scripts\...`) အစား **`.\scripts\verify.ps1`** ဆိုပြီး မှန်ကန်စွာ ပြောင်းလဲ run ထားပါတယ်။
+  * Direct run (`.\scripts\verify.ps1`) မှာ `Write-Host` line ရော `[PSCustomObject]` table ရော သန့်သန့်ရှင်းရှင်း ထွက်လာပါတယ်။
+  * Variable capture (`$check = .\scripts\verify.ps1`) မှာ `Write-Host` စာသားက screen ပေါ်ပဲ ထွက်သွားပြီး `$check` ထဲကို structured object ရောက်သွားတဲ့အတွက် `.PackageJsonPath`, `.ProjectRoot`, `.PackageJsonExists` (`True`), `.ShowDetail` (`False`) property ၄ ခုလုံးကို တိုက်ရိုက် ဆွဲထုတ်နိုင်တာ တွေ့ရပါတယ်။
+  * Pipeline test (`.\scripts\verify.ps1 -ShowDetail | ConvertTo-Json`) မှာ `Write-Host` စာသားတွေက screen ပေါ်မှာသာ ပေါ်နေပြီး `ConvertTo-Json` ထဲကို `$Result` object တစ်ခုတည်း ဝင်သွားတဲ့အတွက် `"PackageJsonExists": true`, `"ShowDetail": true` ဆိုပြီး valid JSON ထွက်လာပါတယ်။
+* **Conceptual Understanding & Evidence Scope:**
+  Stream 6 (`Write-Host`) နဲ့ Stream 1 (`Write-Output` / pipeline) ကွာခြားချက်ကို လက်တွေ့ရော conceptual ပါ နားလည်သက်သေပြနိုင်ပြီး ဖြစ်ပါတယ်။ Native executables (`git`, `node`, `pnpm` စသည်) ခေါ်သုံးခြင်းနဲ့ exit codes စစ်ဆေးခြင်းကတော့ `Not yet verified` ဖြစ်ပြီး Phase 1 ရဲ့ နောက်ဆုံးအပိုင်းဖြစ်တဲ့ **Step 1.4** မှာ ဆက်လေ့လာပါမယ်။
+
+**Step 1.3 ပြီးမြောက်ပါပြီ။** အခု Phase 1 ရဲ့ နောက်ဆုံးအဆင့်ဖြစ်တဲ့ **Step 1.4** ကို စတင်ပါမယ်။
+
+---
+
+## Phase 1 — Step 1.4: Native Command Invocation & `$LASTEXITCODE`
+
+### 1. Goal
+PowerShell script ထဲကနေ `git`, `node` တို့လို **native executable (external CLI programs)** တွေကို ဘေးကင်းစွာ တိုက်ရိုက်ခေါ်သုံးတတ်ဖို့၊ ပြီးတော့ command တစ်ခု အောင်မြင်သလား/ကျရှုံးသလားဆိုတာ **`$LASTEXITCODE`** ကို ချက်ချင်းဖမ်းယူ စစ်ဆေးပြီး structured result ထဲ ထည့်သွင်းနိုင်ဖို့ ဖြစ်ပါတယ်။
+
+---
+
+### 2. Why (ဘာကြောင့် Native Commands တွေကို အထူးဂရုစိုက်ရသလဲ?)
+ကျွန်တော်တို့ တည်ဆောက်မယ့် Next.js workflow automation မှာ `Test-Path`, `Get-Content` တို့လို PowerShell cmdlets တွေတင်မကဘဲ `git`, `node`, `pnpm`, `gitleaks` စတဲ့ **native executables (`.exe` programs)** တွေကို အမြဲခေါ်သုံးရမှာ ဖြစ်ပါတယ်။
+
+Beginner အများစု မှားတတ်တဲ့ အန္တရာယ်ရှိတဲ့ အချက်တစ်ခု ရှိပါတယ် —
+* PowerShell cmdlet တစ်ခု error တက်ရင် PowerShell ရဲ့ error system ထဲ ဝင်ပေမဲ့၊ **native command (`git` စသည်) တစ်ခု fail ဖြစ်တဲ့အခါ PowerShell script ဟာ ပုံမှန်အတိုင်းဆို အလိုအလျောက် မရပ်သွားဘဲ နောက် command တွေကို ဆက် run သွားတတ်ပါတယ်!**
+* ဥပမာ `git` command fail ဖြစ်သွားတာကို script က မသိလိုက်ဘဲ အောင်မြင်တယ်ထင်ပြီး ဆက်လုပ်မိရင် မရည်ရွယ်တဲ့ အမှားတွေ ဖြစ်နိုင်ပါတယ်။
+
+ဒါကြောင့် native commands တွေကို ဘယ်လို ခေါ်ရမလဲ၊ ဘယ်လို exit code စစ်ရမလဲဆိုတာ Phase 1 မှာကတည်းက ကျွမ်းကျင်ထားဖို့ လိုအပ်ပါတယ်။
+
+---
+
+### 3. Concept (အခြေခံ သဘောတရားများ)
+
+#### (က) PowerShell Cmdlets vs Native Executables
+* **PowerShell Cmdlets** (`Test-Path`, `Join-Path`, `Write-Output`): PowerShell အတွင်းမှာ တည်ဆောက်ထားတဲ့ commands တွေဖြစ်ပြီး PowerShell objects တွေနဲ့ PowerShell error streams တွေကို တိုက်ရိုက်သုံးပါတယ်။
+* **Native Executables** (`git`, `node`, `pnpm`, `gitleaks`): PowerShell ပြင်ပက `.exe` program တွေ ဖြစ်ပါတယ်။ သူတို့ အလုပ်ပြီးတဲ့အခါ operating system ဆီကို **integer exit code** တစ်ခု ပြန်ပေးပါတယ်။
+  * **`0`** = အောင်မြင်သည် (Success — standard convention)
+  * **`Non-zero` (ဥပမာ `1`, `2`, `128`)** = မအောင်မြင်ပါ / တစ်ခုခု မှားယွင်းသည် (Failure)
+
+#### (ခ) Direct Invocation (`Invoke-Expression` ကို ရှောင်ခြင်း)
+Native command တွေကို ခေါ်တဲ့အခါ command string ကြီးဆက်ပြီး `Invoke-Expression "git -C $ProjectRoot ..."` လိုမျိုး **လုံးဝ မသုံးသင့်ပါဘူး** (path ထဲမှာ space တွေ၊ special characters တွေ ပါလာရင် ပျက်တတ်သလို command injection security risk လည်း ရှိပါတယ်)။ အဲဒီအစား PowerShell ထဲမှာ parameter တွေကို တိုက်ရိုက် pass လုပ်ပြီး ခေါ်ရပါတယ် —
+
+```powershell
+$GitTopLevel = git -C $ProjectRoot rev-parse --show-toplevel
+```
+
+PowerShell ဟာ `$ProjectRoot` variable တန်ဖိုးထဲမှာ space ပါနေရင်တောင် `git` ဆီကို argument တစ်ခုတည်းအဖြစ် ဘေးကင်းစွာ ပို့ပေးပါတယ်။
+
+#### (ဂ) `$LASTEXITCODE` နှင့် ချက်ချင်းဖမ်းယူရန် အရေးကြီးပုံ
+Native command တစ်ခု run ပြီးတာနဲ့ သူ့ရဲ့ exit code ကို PowerShell ရဲ့ automatic variable ဖြစ်တဲ့ **`$LASTEXITCODE`** ထဲမှာ သိမ်းပေးပါတယ်။
+
+* **အရေးကြီးဆုံး စည်းမျဉ်း:** နောက်ထပ် native command တစ်ခု မ run ခင် **`$LASTEXITCODE` ကို ချက်ချင်း variable တစ်ခုထဲ ဖမ်းသိမ်းထားရပါမယ်**။ ဘာကြောင့်လဲဆိုတော့ နောက် native command တစ်ခု ထပ် run လိုက်တာနဲ့ `$LASTEXITCODE` တန်ဖိုးက အသစ်နဲ့ အစားထိုး (overwrite) ခံရမှာမို့ ဖြစ်ပါတယ်။
+
+#### (ဃ) ဘာကြောင့် `try / catch` တစ်ခုတည်းကို အားမကိုးသင့်သလဲ?
+* Native executables တွေ fail ဖြစ်ပြီး non-zero exit code ပြန်ပေးရုံနဲ့ PowerShell မှာ `try / catch` က အလိုအလျောက် ဖမ်းမပေးပါဘူး။
+* PowerShell 7.4+ (User သုံးနေတဲ့ PowerShell 7.7.0 အပါအဝင်) မှာ `$PSNativeCommandUseErrorActionPreference` ဆိုတဲ့ feature ပါဝင်လာပေမဲ့၊ default တန်ဖိုးက **`$false`** ဖြစ်နေပါတယ်။ ဒါကြောင့် default setting အတိုင်းမှာ `$ErrorActionPreference = 'Stop'` ထားထားရင်တောင် native command fail ဖြစ်ရင် script မရပ်သွားဘဲ ဆက်သွားတတ်ပါတယ်။
+* ဒါကြောင့် **`$LASTEXITCODE` ကို ကိုယ်တိုင် explicit စစ်ဆေးခြင်း** က အစိတ်ချရဆုံးနဲ့ အရှင်းလင်းဆုံး နည်းလမ်း ဖြစ်ပါတယ်။
+
+---
+
+### 4. Implementation
+
+`scripts\verify.ps1` ထဲမှာ `git` နဲ့ `node` native commands နှစ်ခုကို တိုက်ရိုက်ခေါ်သုံးပြီး `$LASTEXITCODE` ကို ချက်ချင်းဖမ်းယူစစ်ဆေးနိုင်အောင် အောက်ပါအတိုင်း အဆင့်မြှင့်တင်ပါမယ် *(လောလောဆယ် **မ run သေးဘဲ** Code Walkthrough နဲ့ Reasoning Check ကို အရင်လုပ်ပါမယ်)* —
+
+```powershell
+param (
+  [string]$ProjectRoot = '',
+  [switch]$ShowDetail
+)
+
+if (-not $ProjectRoot) {
+  $ProjectRoot = Split-Path -Path $PSScriptRoot -Parent
+}
+
+$PackageJsonPath = Join-Path -Path $ProjectRoot -ChildPath 'package.json'
+$PackageJsonExists = Test-Path -Path $PackageJsonPath
+
+Write-Host "Inspecting project root  : $ProjectRoot" -ForegroundColor DarkGray
+
+$GitTopLevel = git -C $ProjectRoot rev-parse --show-toplevel
+$GitExitCode = $LASTEXITCODE
+$IsGitRepo = ($GitExitCode -eq 0)
+if (-not $IsGitRepo) {
+  $GitTopLevel = ''
+}
+
+$NodeVersion = node --version
+$NodeExitCode = $LASTEXITCODE
+
+if ($ShowDetail) {
+  $ScriptDir = $PSScriptRoot
+  $CurrentDir = (Get-Location).Path
+
+  Write-Host "---===Detail===---" -ForegroundColor DarkMagenta
+  Write-Host "Script directory   : $ScriptDir" -ForegroundColor DarkGray
+  Write-Host "Current directory  : $CurrentDir" -ForegroundColor DarkGray
+  Write-Host "Git exit code      : $GitExitCode" -ForegroundColor DarkGray
+  Write-Host "Node exit code     : $NodeExitCode" -ForegroundColor DarkGray
+}
+
+$Result = [PSCustomObject]@{
+  ProjectRoot       = $ProjectRoot
+  PackageJsonPath   = $PackageJsonPath
+  PackageJsonExists = $PackageJsonExists
+  IsGitRepo         = $IsGitRepo
+  GitExitCode       = $GitExitCode
+  GitTopLevel       = "$GitTopLevel"
+  NodeVersion       = "$NodeVersion"
+  NodeExitCode      = $NodeExitCode
+  ShowDetail        = $ShowDetail.IsPresent
+}
+
+Write-Output $Result
+```
+
+---
+
+### 5. Code Walkthrough
+
+1. **`$GitTopLevel = git -C $ProjectRoot rev-parse --show-toplevel` (Line 15):**
+   * `git` (native executable) ကို တိုက်ရိုက် ခေါ်သုံးထားပါတယ်။
+   * `-C $ProjectRoot` flag က `git` ကို လက်ရှိ working directory မှာ မဟုတ်ဘဲ `$ProjectRoot` folder ထဲ ရောက်နေသလို သွားစစ်ခိုင်းတာပါ (`Push-Location` မလိုဘဲ safe ဖြစ်ပါတယ်)။
+   * `rev-parse --show-toplevel` က အဲဒီ folder ဟာ Git repo ဖြစ်ရင် repository ရဲ့ root path ကို ပြန်ပေးပြီး၊ Git repo မဟုတ်ရင် (သို့) folder မရှိရင် error message ပြပြီး fail ဖြစ်ပါတယ်။ (**Read-only** Git command ပါ။)
+2. **`$GitExitCode = $LASTEXITCODE` & `$IsGitRepo = ($GitExitCode -eq 0)` (Lines 16–20):**
+   * `git` run ပြီး **ချက်ချင်း** နောက်တစ်ကြောင်းမှာပဲ `$LASTEXITCODE` ကို `$GitExitCode` ထဲ သိမ်းလိုက်ပါတယ်။
+   * PowerShell မှာ ညီမျှခြင်း စစ်ဆေးဖို့ `==` အစား **`-eq`** (equals) operator ကို သုံးပါတယ်။ `0` နဲ့ ညီမှ `$IsGitRepo` က `$true` ဖြစ်ပါမယ်။
+   * တကယ်လို့ `$IsGitRepo` က `$false` ဖြစ်ခဲ့ရင် `$GitTopLevel` ကို `$null` မဖြစ်စေဘဲ string အလွတ် `''` သတ်မှတ်ပေးထားပါတယ်။
+3. **`$NodeVersion = node --version` & `$NodeExitCode = $LASTEXITCODE` (Lines 22–23):**
+   * ဒုတိယ native command ဖြစ်တဲ့ `node --version` ကို ခေါ်ပြီး သူ့ရဲ့ `$LASTEXITCODE` ကို `$NodeExitCode` ထဲ ချက်ချင်း သိမ်းထားပါတယ်။ (ဒီအဆင့်မှာ `node` run လိုက်တာကြောင့် `$LASTEXITCODE` ဟာ `node` ရဲ့ exit code အဖြစ် ပြောင်းလဲသွားပါပြီ။)
+4. **`$Result` Object (Lines 36–46):**
+   * `GitTopLevel` နဲ့ `NodeVersion` တို့ကို `"$GitTopLevel"` / `"$NodeVersion"` ဆိုပြီး clean `[string]` အဖြစ် ပြန်ပို့ထားပါတယ်။
+
+---
+
+### 6. Reasoning Check (မ run ခင် နားလည်မှု စစ်ဆေးခြင်း)
+
+Code ကို မ run ခင် အောက်ပါ မေးခွန်း ၂ ခုကို ဖြေကြည့်ပေးပါ —
+
+1. **`$LASTEXITCODE` Overwrite ခန့်မှန်းချက်:**
+   တကယ်လို့ ကျွန်တော်တို့က `$GitExitCode = $LASTEXITCODE` ကို `git` command အောက်မှာ ကပ်မရေးဘဲ၊ `node --version` run ပြီးတဲ့ **အောက်မှ** `$GitExitCode = $LASTEXITCODE` လို့ မှားရေးမိခဲ့ရင် `.\scripts\verify.ps1 -ProjectRoot 'C:\Temp'` run တဲ့အခါ `$GitExitCode` ဟာ `128` ထွက်မလား၊ `0` ထွက်မလား? ဘာကြောင့်လဲ?
+
+2. **Native Command Failure Flow:**
+   `.\scripts\verify.ps1 -ProjectRoot 'C:\Temp'` လို့ run တဲ့အခါ `git` command က fail ဖြစ်ပြီး non-zero exit code (`128`) ထွက်သွားပေမဲ့ PowerShell script က ဘာကြောင့် ရပ်မသွားဘဲ `node --version` ကို ဆက် run ပြီး `$Result` object ကို ပြန်ပေးနိုင်တာလဲ?
+
+*(ဒီမေးခွန်း ၂ ခုကို အရင်ဖြေကြည့်ပေးပါ။ နားလည်မှု စစ်ဆေးပြီးတာနဲ့ `scripts\verify.ps1` မှာ နှစ်မျိုးလုံး စမ်းသပ် run ရမယ့် **Action** အဆင့်ကို ဆက်ပေးပါမယ်။)*
+
+---
+
+[[THOUGHTS { X }]]
+
+## You
+
+**ကြားဖြတ်အစီအစဥ််**
+>Google AI Studio Playground မှာ Upload ထားတဲ့ Files တွေက သုံးရက်ကျော််ရင် AI က ဖွင့်ဖတ်မရတာမျိုး ဖြစ်တတ်တယ်တဲ့။ 
+>အဲ့တာကြောင့် Chat အစပိုင်းမှာ ငါ Upload တင်ပေးထားတဲ့ Project Context အတွက် File ကို နောက်ပိုင်း မင်းဖတ်လို့ မရတာမျိုး မဖြစ်ရအောင် ငါ File ထဲက အကြောင်းအရာ တွေကို ကူးပြီး paste ပြန်လုပ်ပေးမယ်။
+>**ကြားဖြတ်အစီအစဥ််** လုပ်တုန်း တစ်ခါတည်း ဖြစ်သွားအောင် အခြားလိုအပ်တာရှိရင် ငါ့ကို ‌ပြောပြလို့ရတယ်။
+
+---
+
+## AI Studio
+
+အဲဒီလို ကြိုတင်စဉ်းစားပေးတာ အရမ်းကောင်းပါတယ်။ နှစ်ပိုင်းခွဲပြီး ရှင်းလင်းပြောပြပေးပါမယ် —
+
+---
+
+### ၁။ လက်ရှိ Upload File အခြေအနေ (အရေးကြီးအချက်)
+
+Chat အစ (ပထမဆုံး message) မှာ User က `DEVFLOW_PROJECT_CONTEXT_TEMPLATE_v2.md` ထဲက **စာသားတစ်ခုလုံး (Sections 1–10)** ကို message ထဲ တိုက်ရိုက် copy-paste လုပ်ပေးထားပြီးသား ဖြစ်နေပါတယ် (`--- START OF FILE ... ---` အဖြစ် conversation history ထဲမှာ plain text အနေနဲ့ ရှိနေပါတယ်)။
+
+* ဒါကြောင့် file attachment expire ဖြစ်သွားရင်တောင် **မူလ template စာသားတွေက chat history ထဲမှာ ရှိနေဆဲ** ဖြစ်ပါလိမ့်မယ်။
+* **သို့သော်** Turn 1 ထဲက template ဟာ အချက်အလက်အသစ်တွေ မဖြည့်ရသေးတဲ့ blank template ဖြစ်နေပါတယ်။ အခု ကျွန်တော်တို့ chat ထဲမှာ တကယ်စစ်ဆေးအတည်ပြုပြီးသား အချက်တွေ အများကြီး ရရှိပြီးပြီမို့၊ User အနေနဲ့ **လက်ရှိအခြေအနေနဲ့ update လုပ်ထားတဲ့ Context Snapshot** ကို သိမ်းထားချင် (သို့) paste ပြန်လုပ်ချင်ရင် ပိုပြီး အသုံးဝင်ပါလိမ့်မယ်။
+
+---
+
+### ၂။ လက်ရှိ Session State & Verified Facts Snapshot (Update လုပ်ထားမှု)
+
+User ဘက်က Context file ကို update လုပ်သိမ်းထားချင်ရင် အောက်ပါ factual snapshot ကို အသုံးပြုနိုင်ပါတယ် (Verified vs Unverified ကို တိတိကျကျ ခွဲထားပါတယ်) —
+
+#### (က) Verified Environment (`Executed / User-provided output`)
+* **Project Path:** `C:\__d9p__\nextjs-dashboard-learning`
+* **OS & PowerShell:** Windows (`10.0.26300`), `PowerShell 7.7.0` (`PSEdition: Core`)
+* **Execution Policy:** `Process = Bypass`, `LocalMachine = RemoteSigned`
+* **Installed Tools:** `Node.js v26.13.1`, `NPM 11.20.0`, `PNPM 12.21.0`, `Git 2.56.1.windows.1`, `Gitleaks 8.30.1`
+* **Git Branch (User-reported summary):** `build-pwsh-workflow` (`Diff: No Diff`, `CurrentStage: No Stage Change` — raw `git status --short --branch` output ကိုတော့ chat ထဲမှာ မစစ်ရသေးပါ)
+* **Files Confirmed Existing:** `package.json` (`True`), `scripts\verify.ps1` (`Inspected` through Step 1.3)
+
+#### (ခ) Not Confirmed / Not Yet Inspected
+* `package.json` ဖိုင်အတွင်းသား scripts များ
+* `playwright.config.ts` နှင့် Playwright browser status (`Not confirmed` in this session)
+* Playground UI ထဲက လက်ရှိ Model / Thinking setting (User မျက်မြင် UI ထဲကသာ အတည်ပြုနိုင်တဲ့ အချက်)
+
+#### (ဂ) Learning Roadmap Progress (Phase 1 — In Progress)
+* **Step 1.1** (Script execution, `$PSScriptRoot`, `Split-Path`, `Join-Path`, `Push-Location`/`Pop-Location`): **Completed** (`Executed`, `Passed`, Conceptual understanding verified)
+* **Step 1.2** (`param(...)`, `[string]`, `[switch]`, `[bool]`, `. scripts\...` dot-sourcing vs `.\scripts\...` execution scope): **Completed** (`Inspected`, `Executed`, `Passed`, Conceptual understanding verified)
+* **Step 1.3** (`Write-Host` Stream 6 vs `Write-Output` Stream 1, `[PSCustomObject]`, `$check = ...`, `| ConvertTo-Json`): **Completed** (`Inspected`, `Executed`, `Passed`, Conceptual understanding verified)
+* **Step 1.4** (`Native Command Invocation` & `$LASTEXITCODE`): **In Progress** — Implementation နဲ့ Code Walkthrough ပေးပြီးပြီ (`scripts\verify.ps1` ထဲ မထည့်/မ run ရသေးပါ — **Reasoning Check အဖြေ စောင့်ဆိုင်းနေဆဲ**)
+* **Phases 2–8:** Pending (`Not started`)
+
+---
+
+### ၃။ ကြားဖြတ်အစီအစဉ်လုပ်တုန်း အခြားလိုအပ်တာရှိသေးလား?
+
+လောလောဆယ် အရေးကြီးဆုံးနဲ့ အသေးဆုံး လိုအပ်ချက်တွေကတော့ —
+
+1. **ပထမဦးစားပေး (Learning မပြတ်စေရန်):**
+   အထက်က **Phase 1 — Step 1.4 (`$LASTEXITCODE` overwrite နှင့် Native Command Failure Flow)** အတွက် **Reasoning Check မေးခွန်း ၂ ခု** ကို ဖြေပေးဖို့ပဲ လိုပါသေးတယ်။ အဲဒါ ဖြေပြီး စမ်းသပ် run ပြီးတာနဲ့ **Phase 1 တစ်ခုလုံး ပြီးမြောက်ပါပြီ**။
+2. **Optional (User က Context template ကို အသစ်ပြန် paste / သိမ်းမယ်ဆိုရင်သာ ထည့်ပေးနိုင်တာ):**
+   * User ရဲ့ visible Playground UI ထဲမှာ သုံးနေတဲ့ Model name / Thinking setting ကို မှတ်တမ်းတင်ချင်ရင် ထည့်ရေးပေးနိုင်ပါတယ်။
+   * နောက်တစ်ဆင့် **Phase 2 (Preflight & Safety Checks)** စတဲ့အခါကျရင် ကျွန်တော်တို့ `package.json` contents နဲ့ `git status --short --branch` ကို ခွင့်ပြုချက်တောင်းပြီး စစ်ဆေးဖို့ လိုလာပါမယ်။ *(အခုချက်ချင်း ထည့်ပေးစရာ မလိုသေးပါဘူး — Step 1.4 ပြီးမှ တစ်ဆင့်ချင်း တောင်းဆိုသွားပါမယ်။)*
+
+ဒါကြောင့် User အနေနဲ့ အခြားပြင်ဆင်စရာရှိတာ လုပ်ပြီးတာနဲ့ **Step 1.4 ရဲ့ Reasoning Check မေးခွန်း ၂ ခု** ကို ဖြေပြီး ဆက်လက်လေ့လာသွားနိုင်ပါတယ်!
