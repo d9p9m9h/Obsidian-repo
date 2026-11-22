@@ -1,5 +1,3 @@
-Worked for 50s
-
 ကျွန်တော့်အကြံပြုချက်က Google AI Studio Playground ကို သာမန် Chatbot အဖြစ်မဟုတ်ဘဲ Next.js Learning Workspace အဖြစ် တည်ဆောက်ဖို့ပါ။
 
 အဓိကအားဖြင့် အောက်ပါအပိုင်း ၅ ခု ပြင်ဆင်ထားသင့်ပါတယ်။
