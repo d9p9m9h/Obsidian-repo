@@ -10,6 +10,8 @@ An AI-powered PowerShell engineering assistant specializing in developer workflo
 
 ---
 
-```markdown
+$$
+```
 
 ```
+$$
