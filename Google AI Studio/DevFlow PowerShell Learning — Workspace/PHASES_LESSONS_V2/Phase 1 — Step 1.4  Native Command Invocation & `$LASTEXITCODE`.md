@@ -149,4 +149,4 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 
 ---
 
-`$GitExitCode = $LASTEXITCODE` သည်
+`$GitExitCode = $LASTEXITCODE` သည် `$NodeVersion = node --version` အောက်
