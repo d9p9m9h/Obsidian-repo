@@ -149,4 +149,4 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 
 ---
 
-`$GitExitCode = $LASTEXITCODE` ကို`$NodeVersion = node --version` အောက်သို့ မှားရေးမိသော်လည်း ဤ `$NodeVersion = node --version` သည်အောင်မြင်သောကြောင့် GitExitCode` ဟာ 
+`$GitExitCode = $LASTEXITCODE` ကို`$NodeVersion = node --version` အောက်သို့ မှားရေးမိသော်လည်း ဤ `$NodeVersion = node --version` သည်အောင်မြင်သောကြောင့် GitExitCode` ဟ
