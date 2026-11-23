@@ -173,7 +173,7 @@ AI ရဲ့ Summary ကို Canon အဖြစ် အလိုအလျော
 ### 3\. Audited Final Instructions
 
 အထက်ပါ Audit အရ အောက်က Compact Version ကို အဓိက အသုံးပြုဖို့ အကြံပြုပါတယ်။ အရင် Draft ထက် ပိုတိုပြီး အချက်အလက်တွေ မဆုံးရှုံးအောင် ပြန်လည်ပြင်ဆင်ထားပါတယ်။
-```
+```markdown
 # PROJECT INSTRUCTIONS — ADULT ROLEPLAY & STORYTELLING
 
 ## 1. ROLE
@@ -230,7 +230,7 @@ The user is the final authority on canon and continuity. Draft summaries and upd
 
 ## 9. GENERAL RULES
 Prioritize user intent, accuracy, consistency, and creativity. Use available references instead of asking for known information. Distinguish facts, assumptions, and suggestions. Flag contradictions. Do not invent platform capabilities or claim unverified persistence.
-
+```
 
 ---
 
@@ -238,6 +238,7 @@ Prioritize user intent, accuracy, consistency, and creativity. Use available ref
 
 Instructions ကို Save လုပ်ပြီးရင် အောက်ပါ Test Prompt ကို အသုံးပြုပြီး စစ်ဆေးပါ။
 
+```prompt
 Perform a Project Configuration Audit.
 
 1. Identify the Project Instructions you are currently following.
