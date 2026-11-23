@@ -132,7 +132,7 @@ Write-Output $Result
    * ဒုတိယ native command ဖြစ်တဲ့ `node --version` ကို ခေါ်ပြီး သူ့ရဲ့ `$LASTEXITCODE` ကို `$NodeExitCode` ထဲ ချက်ချင်း သိမ်းထားပါတယ်။ (ဒီအဆင့်မှာ `node` run လိုက်တာကြောင့် `$LASTEXITCODE` ဟာ `node` ရဲ့ exit code အဖြစ် ပြောင်းလဲသွားပါပြီ။)
 4. **`$Result` Object (Lines 36–46):**
    * `GitTopLevel` နဲ့ `NodeVersion` တို့ကို `"$GitTopLevel"` / `"$NodeVersion"` ဆိုပြီး clean `[string]` အဖြစ် ပြန်ပို့ထားပါတယ်။
-   * 
+
 ---
 
 ### 6. Reasoning Check (မ run ခင် နားလည်မှု စစ်ဆေးခြင်း)
