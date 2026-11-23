@@ -154,5 +154,5 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 ```
 
 ```
-non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့ကို ဖမ်းယူပေးမဲ့ `$GitExitCode = $LASTEXITCODE`
+non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့ကို ဖမ်းယူပေးမဲ့ `$GitExitCode = $LASTEXITCODE` ဤ 
 ```
