@@ -150,9 +150,9 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 ---
 
 ```
-`C:\Temp` သည် Git repo မဟုတ်သောကြောင့် command fail ပြီး `non-zero` ရပါမယ်။
+`C:\Temp` သည် Git repo မဟုတ်သောကြောင့် command fail ပြီး `non-zero` exit code ရပါမယ်။
 ```
 
 ```
-
+non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့ကို ဖမ်းယူပေးမဲ့ `$GitExitCode = $LASTEXITCODE`
 ```
