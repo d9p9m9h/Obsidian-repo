@@ -158,5 +158,5 @@ non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့က�
 ```
 
 ```
-native command (`git` စသည်) တစ်ခု fail ဖြစ်တဲ့အခါ PowerShell script ဟာ အလိုအလျောက် မရပ်
+native command (`git` စသည်) တစ်ခု fail ဖြစ်တဲ့အခါ PowerShell script ဟာ အလိုအလျောက် မရပ်ပါ။ 
 ```
