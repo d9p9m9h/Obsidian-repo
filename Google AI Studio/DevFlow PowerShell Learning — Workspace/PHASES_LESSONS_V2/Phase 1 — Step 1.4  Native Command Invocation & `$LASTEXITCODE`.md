@@ -140,7 +140,7 @@ Write-Output $Result
 Code ကို မ run ခင် အောက်ပါ မေးခွန်း ၂ ခုကို ဖြေကြည့်ပေးပါ —
 
 1. **`$LASTEXITCODE` Overwrite ခန့်မှန်းချက်:**
-   တကယ်လို့ ကျွန်တော်တို့က `$GitExitCode = $LASTEXITCODE` ကို `git` command အောက်မှာ ကပ်မရေးဘဲ၊ `node --version` run ပြီးတဲ့ **အောက်မှ** `$GitExitCode = $LASTEXITCODE` လို့ မှားရေးမိခဲ့ရင် `.\scripts\verify.ps1 -ProjectRoot 'C:\Temp'` run တဲ့အခါ `$GitExitCode` ဟာ `128` ထွက်မလား၊ `0` ထွက်မလား? ဘာကြောင့်လဲ?
+   တကယ်လို့ ကျွန်တော်တို့က `$GitExitCode = $LASTEXITCODE` ကို `git` command အောက်မှာ ကပ်မရေးဘဲ၊ `node --version` run ပြီးတဲ့ **အောက်မှ** `$GitExitCode = $LASTEXITCODE` လို့ မှားရေးမိခဲ့ရင် `.\scripts\verify.ps1 -ProjectRoot 'C:\Temp'` run တဲ့အခါ `$`128` ထွက်မလား၊ `0` ထွက်မလား? ဘာကြောင့်လဲ?
 
 2. **Native Command Failure Flow:**
    `.\scripts\verify.ps1 -ProjectRoot 'C:\Temp'` လို့ run တဲ့အခါ `git` command က fail ဖြစ်ပြီး non-zero exit code (`128`) ထွက်သွားပေမဲ့ PowerShell script က ဘာကြောင့် ရပ်မသွားဘဲ `node --version` ကို ဆက် run ပြီး `$Result` object ကို ပြန်ပေးနိုင်တာလဲ?
@@ -149,4 +149,4 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 
 ---
 
-`$GitExitCode = $LASTEXITCODE` ကို`$NodeVersion = node --version` အောက်သို့ မှားရေးမိသော်လည်း ဤ `$NodeVersion = node --version` သည်
+`$GitExitCode = $LASTEXITCODE` ကို`$NodeVersion = node --version` အောက်သို့ မှားရေးမိသော်လည်း ဤ `$NodeVersion = node --version` သည်အောင်မြင်သောကြောင့် GitExitCode` ဟာ 
