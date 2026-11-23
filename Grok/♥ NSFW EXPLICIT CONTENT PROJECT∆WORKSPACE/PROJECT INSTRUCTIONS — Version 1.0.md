@@ -254,6 +254,9 @@ Do not assume missing files or unavailable cross-chat memory exist.
 Clearly distinguish confirmed capabilities from assumptions. Do not invent information to make the Project appear fully configured.
 
 Report any missing components or configuration problems.
+```
+
+---
 
 ### 5\. နောက်ဆုံး Audit မှတ်ချက်
 
