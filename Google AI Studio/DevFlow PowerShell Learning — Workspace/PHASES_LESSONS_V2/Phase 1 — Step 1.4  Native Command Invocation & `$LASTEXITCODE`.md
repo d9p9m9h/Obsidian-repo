@@ -148,15 +148,84 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 *(ဒီမေးခွန်း ၂ ခုကို အရင်ဖြေကြည့်ပေးပါ။ နားလည်မှု စစ်ဆေးပြီးတာနဲ့ `scripts\verify.ps1` မှာ နှစ်မျိုးလုံး စမ်းသပ် run ရမယ့် **Action** အဆင့်ကို ဆက်ပေးပါမယ်။)*
 
 ---
+**မှန်ကန်ပါတယ်။** `node --version` က အောင်မြင်သွားတဲ့အတွက် `$LASTEXITCODE` ဟာ `0` ဖြစ်သွားပြီး `$GitExitCode` ထဲကို `128` အစား `0` မှားဝင်သွားမှာ ဖြစ်ပါတယ်။ ဒါကြောင့် native command တစ်ခု run ပြီးတိုင်း `$LASTEXITCODE` ကို **ချက်ချင်း** ဖမ်းသိမ်းထားရတာ ဖြစ်ပါတယ်။
 
-```
-`C:\Temp` သည် Git repo မဟုတ်သောကြောင့် command fail ပြီး `non-zero` exit code ရပါမယ်။
+အခု လက်တွေ့ စမ်းသပ်ကြည့်ဖို့ **Action** အဆင့်ကို ဆက်သွားပါမယ်။
+
+---
+
+### 7. Action (လက်တွေ့ စမ်းသပ်လုပ်ဆောင်ရန်)
+
+#### အဆင့် (၁) — `scripts\verify.ps1` ကို ပြင်ဆင်သိမ်းဆည်းခြင်း (**State-changing:** local file ကို ပြင်ဆင်ခြင်း)
+1. `C:\__d9p__\nextjs-dashboard-learning\scripts\verify.ps1` ဖိုင်ကို editor မှာ ဖွင့်ပါ။
+2. အောက်ပါ Step 1.4 code ကို အစားထိုးထည့်သွင်းပြီး Save (`Ctrl+S`) လုပ်ပါ —
+
+```powershell
+param (
+  [string]$ProjectRoot = '',
+  [switch]$ShowDetail
+)
+
+if (-not $ProjectRoot) {
+  $ProjectRoot = Split-Path -Path $PSScriptRoot -Parent
+}
+
+$PackageJsonPath = Join-Path -Path $ProjectRoot -ChildPath 'package.json'
+$PackageJsonExists = Test-Path -Path $PackageJsonPath
+
+Write-Host "Inspecting project root  : $ProjectRoot" -ForegroundColor DarkGray
+
+$GitTopLevel = git -C $ProjectRoot rev-parse --show-toplevel
+$GitExitCode = $LASTEXITCODE
+$IsGitRepo = ($GitExitCode -eq 0)
+if (-not $IsGitRepo) {
+  $GitTopLevel = ''
+}
+
+$NodeVersion = node --version
+$NodeExitCode = $LASTEXITCODE
+
+if ($ShowDetail) {
+  $ScriptDir = $PSScriptRoot
+  $CurrentDir = (Get-Location).Path
+
+  Write-Host "---===Detail===---" -ForegroundColor DarkMagenta
+  Write-Host "Script directory   : $ScriptDir" -ForegroundColor DarkGray
+  Write-Host "Current directory  : $CurrentDir" -ForegroundColor DarkGray
+  Write-Host "Git exit code      : $GitExitCode" -ForegroundColor DarkGray
+  Write-Host "Node exit code     : $NodeExitCode" -ForegroundColor DarkGray
+}
+
+$Result = [PSCustomObject]@{
+  ProjectRoot       = $ProjectRoot
+  PackageJsonPath   = $PackageJsonPath
+  PackageJsonExists = $PackageJsonExists
+  IsGitRepo         = $IsGitRepo
+  GitExitCode       = $GitExitCode
+  GitTopLevel       = "$GitTopLevel"
+  NodeVersion       = "$NodeVersion"
+  NodeExitCode      = $NodeExitCode
+  ShowDetail        = $ShowDetail.IsPresent
+}
+
+Write-Output $Result
 ```
 
-```
-non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့ကို ဖမ်းယူပေးမဲ့ `$GitExitCode = $LASTEXITCODE` ဒီ code က `$NodeVersion = node --version` ဒီ code ၏ အောက်ရောက်သွားတာကြောင့် 
+#### အဆင့် (၂) — Success (`0`) နှင့် Failure (`non-zero`) နှစ်မျိုးလုံး စမ်းသပ်ခြင်း (**Read-only execution:** Git repo root နဲ့ Node version ကို ဖတ်စစ်ခြင်းသာ ဖြစ်ပြီး ဖိုင်/Git state ကို မပြောင်းလဲပါ)
+PowerShell terminal ကို `C:\__d9p__\nextjs-dashboard-learning` မှာ ထားပြီး အောက်ပါ commands ၂ ကြောင်းကို run ပါ (`.\` ကပ်ရေးပါ) —
+
+```powershell
+.\scripts\verify.ps1 -ShowDetail
+.\scripts\verify.ps1 -ProjectRoot 'C:\Temp' -ShowDetail
 ```
 
-```
-native command တွေ fail ဖြစ်တဲ့အခါ PowerShell script ဟာ အလိုအလျောက် မရပ်ပါ။ ထိုကြောင့် `$NodeVersion = node --version` ‌ကို ဆက် run ကာ အောင်မြင်ပြီး `$result` objects ကို ပြန်ပေးနိုင်ခြင်း ဖြစ်တယ်။
-```
+**ဘာကို စောင့်ကြည့်ရမလဲ? —**
+1. ပထမ command (`-ShowDetail`):
+   * `Git exit code : 0`, `Node exit code : 0` ဖြစ်ပြီး `$Result` object ထဲမှာ `IsGitRepo : True`, `GitTopLevel` path နဲ့ `NodeVersion` တို့ ပြည့်ပြည့်စုံစုံ ထွက်လာပါမယ်။ *(Properties ၅ ခုထက် ပိုများလာပြီမို့ PowerShell က ဇယားအစား vertical list ပုံစံ ပြပေးပါလိမ့်မယ်။)*
+2. ဒုတိယ command (`-ProjectRoot 'C:\Temp' -ShowDetail`):
+   * `git` ဘက်က `fatal: ...` error message တစ်ကြောင်း ထွက်လာပေမဲ့ script က **မရပ်သွားဘဲ** ဆက်အလုပ်လုပ်တာကို တွေ့ရပါမယ်။
+   * `Git exit code` က `128` (`IsGitRepo : False`, `GitTopLevel` ဗလာ) ဖြစ်နေချိန်မှာပဲ `Node exit code` က `0` ဖြစ်ပြီး `NodeVersion` ထွက်လာတာကို အတည်ပြုနိုင်ပါလိမ့်မယ်။
+
+---
+
+Run ပြီးတဲ့အခါ **Step 1.4 Checkpoint** နဲ့ **Phase 1 ပြီးမြောက်မှု** ကို စစ်ဆေးနိုင်ဖို့ terminal output အားလုံးကို copy ကူးပြီး ပြန်မျှဝေပေးပါ။ *(ပြီးတာနဲ့ Phase 2: Preflight & Safety Checks ကို ဆက်သွားပါမယ်။)*
