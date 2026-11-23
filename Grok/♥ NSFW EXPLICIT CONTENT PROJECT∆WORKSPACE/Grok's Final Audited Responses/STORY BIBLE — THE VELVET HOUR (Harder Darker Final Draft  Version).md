@@ -205,16 +205,3 @@ Sexual development should feel earned through tension, not convenience.
 **End of Story Bible — Final Draft**
 
 ---
-
-ဒီ version က လက်ရှိ ဆုံးဖြတ်ချက်အားလုံးကို ပေါင်းစည်းထားပါတယ်။
-
-- Seraphine = Silver blonde MILF lead  
-- Cassian Rook = Male lead (user-controlled)  
-- Lyra + Vivienne = Supporting females  
-- Harder / darker tone  
-- Explicit potential ဖွင့်ထား  
-
-အခု ဒီ Story Bible ကို လက်ခံမလား?  
-ပြင်ချင်တဲ့ အပိုင်း ရှိသေးလား?  
-
-လက်ခံရင် နောက်တစ်ဆင့်အနေနဲ့ `CURRENT STATE.md` template ကို ဆက်ရေးပေးပါမယ်။
