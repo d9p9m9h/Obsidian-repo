@@ -150,6 +150,9 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 ---
 
 ```
-`$GitExitCode = $LASTEXITCODE` ကို`$NodeVersion = node --version` အောက်သို့ မှားရေးမိသော်လည်း ဤ `$NodeVersion = node --version` သည်အောင်မြင်သောကြောင့် `$GitExitCode` ဟာ `0` ထွက်ပါမည်။
+`C:\Temp` သည် Git repo မဟုတ်သောကြောင့် command fail ပြီး `non-zero` ရပါမယ်။
 ```
 
+```
+
+```
