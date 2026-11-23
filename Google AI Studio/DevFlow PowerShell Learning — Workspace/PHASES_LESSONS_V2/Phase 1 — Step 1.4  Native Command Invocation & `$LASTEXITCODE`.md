@@ -158,5 +158,5 @@ non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့က�
 ```
 
 ```
-native command (`git` စသည်) တစ်ခု fail ဖြစ်တဲ့အခါ PowerShell script ဟာ အလိုအလျောက် မရပ်ပါ။ 
+native command (`git` စသည်) တစ်ခု fail ဖြစ်တဲ့အခါ PowerShell script ဟာ အလိုအလျောက် မရပ်ပါ။ ထိုကြောင့် `$NodeVersion = node --version` ‌ကို ဆက် run ကာ အောင်မြင်ပြီး `$result` objects ကို ပြန်ပေးနိုင်ခြင်း ဖြစ်တယ်။
 ```
