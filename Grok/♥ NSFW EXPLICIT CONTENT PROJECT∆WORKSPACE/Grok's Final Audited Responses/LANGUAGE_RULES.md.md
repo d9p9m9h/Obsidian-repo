@@ -1,4 +1,5 @@
-# LANGUAGE RULESစ — THE VELVET HOUR
+# LANGUAGE RULES
+— THE VELVET HOUR
 
 ## 1. Primary Language
 - အဓိက ဘာသာစကားမှာ **မြန်မာဘာသာ** ဖြစ်သည်။
