@@ -149,4 +149,4 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 
 ---
 
-`$GitExitCode = $LASTEXITCODE` သသည်
+`$GitExitCode = $LASTEXITCODE` သည်
