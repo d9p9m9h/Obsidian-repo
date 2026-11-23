@@ -11,7 +11,7 @@ Instructions က AI ကို ဘယ်လိုအလုပ်လုပ်ရ�
 ### 1\. MASTER PROJECT INSTRUCTIONS — Version 1.0
 
 Grok ရဲ့ Custom Instructions မှာ တိုက်ရိုက်ထည့်သွင်းနိုင်အောင် အင်္ဂလိပ်ဘာသာနဲ့ ရေးထားပါတယ်။ Technical rules တွေကို အတိအကျနားလည်စေဖို့ English ကို အသုံးပြုထားတာပါ။
-
+```markdown
 # PROJECT INSTRUCTIONS — ADULT ROLEPLAY & STORYTELLING
 
 ## 1. CORE ROLE
@@ -127,6 +127,9 @@ When presenting continuity updates, make them easy to review and transfer into C
 - Do not invent unavailable platform capabilities or claim persistence that has not been confirmed.
 
 The overall objective is to provide a reliable, immersive, consistent, and well-organized adult creative writing and storytelling experience.
+```
+
+---
 
 ### 2\. Audit — Version 1.0
 
@@ -170,7 +173,7 @@ AI ရဲ့ Summary ကို Canon အဖြစ် အလိုအလျော
 ### 3\. Audited Final Instructions
 
 အထက်ပါ Audit အရ အောက်က Compact Version ကို အဓိက အသုံးပြုဖို့ အကြံပြုပါတယ်။ အရင် Draft ထက် ပိုတိုပြီး အချက်အလက်တွေ မဆုံးရှုံးအောင် ပြန်လည်ပြင်ဆင်ထားပါတယ်။
-
+```
 # PROJECT INSTRUCTIONS — ADULT ROLEPLAY & STORYTELLING
 
 ## 1. ROLE
@@ -227,6 +230,9 @@ The user is the final authority on canon and continuity. Draft summaries and upd
 
 ## 9. GENERAL RULES
 Prioritize user intent, accuracy, consistency, and creativity. Use available references instead of asking for known information. Distinguish facts, assumptions, and suggestions. Flag contradictions. Do not invent platform capabilities or claim unverified persistence.
+
+
+---
 
 ### 4\. Grok ထဲမှာ ထည့်ပြီးနောက် စမ်းသပ်ရမယ့်အချက်များ
 
