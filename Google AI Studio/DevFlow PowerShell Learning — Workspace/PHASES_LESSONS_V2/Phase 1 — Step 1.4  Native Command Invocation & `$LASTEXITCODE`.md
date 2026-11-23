@@ -156,3 +156,7 @@ Code ကို မ run ခင် အောက်ပါ မေးခွန်း 
 ```
 non-zero exit code (`128`) ထွက်သွားပေမဲ့ သူ့ကို ဖမ်းယူပေးမဲ့ `$GitExitCode = $LASTEXITCODE` ဒီ code က `$NodeVersion = node --version` ဒီ code ၏ အောက်ရောက်သွားတာကြောင့် 
 ```
+
+```
+native command (`git` စသည်) တစ်ခု fail ဖြစ်တဲ့အခါ PowerShell script ဟာ အလိုအလျောက် မရပ်
+```
