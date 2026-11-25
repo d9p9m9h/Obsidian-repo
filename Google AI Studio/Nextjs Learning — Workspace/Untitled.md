@@ -1,5 +1,5 @@
 
-nextjs-course/
+>nextjs-course/
 ├── 00_course-map.md     ← chapter အစီအစဉ် + status
 ├── 01_getting-started.md ... ← Official chapter စာသား (English မူရင်း)
 ├── 98_glossary.md       ← English term → မြန်မာ အဓိပ္ပာယ်
