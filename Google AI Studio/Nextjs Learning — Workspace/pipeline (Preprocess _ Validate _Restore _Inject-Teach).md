@@ -1856,3 +1856,62 @@ node pipeline.mjs preprocess ch07-fetching-data.md --out ./work/ch07 --chapter 0
 ---
 
 မင်းဆီမှာ Next.js Learn App Router Dashboard Course ရဲ့ Chapter `.md` ဖိုင်တွေ (ဥပမာ Chapter 7) ရှိပြီးသားလား? ရှိပြီးသားဆိုရင် အဆင့် (၁) က `_glossary.md` ညှိချင်တာပဲဖြစ်ဖြစ်၊ Chapter 7 တစ်ဖိုင်နဲ့ Pilot စစမ်းချင်တာပဲဖြစ်ဖြစ် ပြောပါ — တစ်ဆင့်ချင်း လိုက်လုပ်ကြည့်ရအောင်။
+
+---
+မေးခွန်း ၅ ခုလုံးကို တစ်ခုချင်း ပွင့်ပွင့်လင်းလင်း ဖြေပေးပါမယ်။
+
+---
+
+### ၁။ `pipeline.mjs` က Google AI Studio Playground ထဲမှာ ဘယ်လို Run ရမှာလဲ?
+**AI Studio ထဲမှာ Run ရမှာ မဟုတ်ပါဘူး။**  
+`pipeline.mjs` က မင်းရဲ့ **ကွန်ပျူတာပေါ် (VS Code Terminal)** မှာ မင်းကိုယ်တိုင် Run ရမယ့် Script ပါ။
+- **မင်းစက် (VS Code Terminal)**: `pipeline.mjs` ကို Run ပြီး Code/Image တွေ ဖွက်မယ် (`preprocess`) → AI ပြန်ပေးတာကို စစ်မယ် (`validate`) → Code/Image ပြန်ထည့်မယ် (`restore`) → Callout တွေ ပေါင်းမယ် (`inject-teach`)။
+- **Google AI Studio (Playground)**: Prompt စာသား Paste လုပ်ပြီး မြန်မာလို ဘာသာပြန်ခိုင်းမယ် (`TRANSLATE`)၊ ရှင်းလင်းချက် Callout ရေးခိုင်းမယ် (`TEACH`) — ဒါပဲ လုပ်ခိုင်းမှာပါ။
+
+---
+
+### ၂။ Original Chapters ထဲက Image တွေက File မဟုတ်ဘဲ URL ဖြစ်နေတာ (Obsidian Reading Mode ကျမှ ပေါ်တာ) အဆင်ပြေလား?
+**လုံးဝ အဆင်ပြေပါတယ်၊ အဲဒီပုံစံအတွက်ပဲ ဒီဇိုင်းဆွဲထားတာပါ။**  
+မင်းပေးတဲ့ Chapter 07 ဖိုင်ကို ကြည့်လိုက်တဲ့အခါ ပုံ ၄ ပုံလုံးက ဒီလို URL Markdown link တွေ ဖြစ်နေပါတယ်:
+`![Revenue chart...](https://nextjs.org/_next/image?url=...)`
+- `preprocess` Run လိုက်ရင် `pipeline.mjs` က ပုံ URL ရှည်ကြီးကို `meta.json` ထဲ သိမ်းထားပြီး AI ဆီ ပို့မယ့် စာထဲမှာ `@@IMG_1|alt=Revenue chart...@@` လို့ပဲ ထည့်ပေးပါမယ်။
+- AI က `alt=` နောက်က စာသားလေးကိုပဲ မြန်မာလို ပြန်ပေးပါမယ်။
+- `restore` Run လိုက်တဲ့အခါ မူရင်း `https://nextjs.org/_next/image?...` URL နဲ့ ပြန်ပေါင်းပြီး `![မြန်မာ alt](https://nextjs.org/_next/image?...)` အဖြစ် ပြန်ထုတ်ပေးမှာမို့ **Obsidian Reading Mode မှာ ပုံတွေ အရင်အတိုင်း အတိအကျ ပြန်ပေါ်လာပါမယ်။** Local image ဖိုင် ရှိစရာ မလိုပါဘူး။
+
+---
+
+### ၃။ `Tools` တွေ အကုန်ပိတ်ထားရင် AI က Code တွေကို ဘာနဲ့ Run မှာလဲ?
+**AI က Code တွေကို Run စရာ မလိုပါဘူး။**  
+- ဘာသာပြန်ချိန်မှာ Code block တွေကို `@@CODE_1@@` အဖြစ် ဖယ်ထားပြီးသားမို့ AI က Code ကို ထိကို မထိရပါဘူး။ `TEACH` အဆင့်မှာလည်း Chapter ထဲက စာသားပေါ် အခြေခံပြီး ရှင်းပြရုံသက်သက်ပါ။
+- Tools တွေ (Google Search, Code Execution, URL Context) ကို ပိတ်ခိုင်းရတဲ့ အကြောင်းရင်းက **AI ဟာ အင်တာနက်ကနေ Next.js version အသစ်/အဟောင်း အချက်အလက်တွေ လျှောက်ရှာပြီး မူရင်း Chapter ထဲမှာ မပါတဲ့ အရာတွေ ရောထည့်ပစ်မှာစိုးလို့** ဖြစ်ပါတယ်။
+
+---
+
+### ၄။ `pipeline.mjs` ကို ငါ့ရဲ့ VS Code ထဲမှာ ကိုယ်တိုင် Run ရင် ရလား?
+**ဟုတ်ကဲ့၊ VS Code ထဲက Terminal မှာ မင်းကိုယ်တိုင် Run ဖို့ပဲ ရေးပေးထားတာပါ။**  
+မင်းစက်မှာ Node.js ရှိပြီးသားဆိုရင် (`node -v` ရိုက်ကြည့်လို့ version ပေါ်ရင်) ဘာ library မှ `npm install` လုပ်စရာမလိုဘဲ VS Code Terminal ထဲမှာ `node pipeline.mjs ...` လို့ တိုက်ရိုက် Run လို့ ရပါတယ်။
+
+---
+
+### ၅။ `PowerShell script` ပြောင်းလို့ရလား (အကြံကောင်း မဟုတ်ရင် ပွင့်ပွင့်လင်းလင်း ပြောပါ)?
+**ပွင့်ပွင့်လင်းလင်း ပြောရရင် PowerShell script (`.ps1`) အဖြစ် ပြောင်းတာ အကြံကောင်း မဟုတ်ပါဘူး။** အကြောင်း ၃ ချက် ရှိပါတယ်:
+1. **မြန်မာစာ UTF-8 Encoding ပြဿနာ**: Windows PowerShell 5.1 မှာ `Get-Content` / `Set-Content` နဲ့ console pipeline တွေက default UTF-8 မဟုတ်လို့ မြန်မာ Unicode စာလုံးတွေ ပျက်တာ (မေးခွန်းသင်္ကေတ `?` ဖြစ်ကုန်တာ) ကြုံရလေ့ ရှိပါတယ်။
+2. **Markdown/Unicode စစ်ဆေးမှု ရှုပ်ထွေးခြင်း**: Zawgyi စစ်တာ၊ inline backtick ရှောင်တာ၊ nested parenthesis ဖမ်းတာတွေကို PowerShell နဲ့ ရေးရင် bug တက်လွယ်ပါတယ်။
+3. **သုံးရတာ အတူတူပဲ ဖြစ်ခြင်း**: VS Code ထဲက **PowerShell Terminal window** ထဲမှာပဲ `node pipeline.mjs ...` လို့ ရိုက် Run လို့ ရပြီးသားပါ။ *(command အရှည်ကြီး မရိုက်ချင်ရင်တော့ `node pipeline.mjs` ကို ခေါ်ပေးတဲ့ PowerShell shortcut တိုတိုလေး ထပ်တွဲသုံးတာမျိုးပဲ လုပ်သင့်ပါတယ်။)*
+
+---
+
+### Attach ပေးထားတဲ့ `07 Fetching Data.md` ကို စစ်ကြည့်လို့ တွေ့ရတဲ့ အရေးကြီးအချက် ၃ ခု
+
+မူရင်းဖိုင်အစစ်ကို ကြည့်လိုက်မှ `pipeline.mjs` ထဲမှာ **ကြိုပြင်ထားသင့်တဲ့ အသေးစိတ်လေး ၃ ခု** တွေ့ရပါတယ်:
+1. **Solution Marker**: မူရင်းဖိုင် Line 267/310 မှာ `**[SOLUTION-START]**` မဟုတ်ဘဲ backtick ပါတဲ့ **`` **`[SOLUTION-START]`** ``** နဲ့ **`` **`[SOLUTION-END]`** ``** ဖြစ်နေပါတယ်။ (လက်ရှိ `pipeline.mjs` က backtick မပါတာကိုပဲ စစ်ထားမိလို့ နှစ်မျိုးလုံး သိအောင် ပြင်ရပါမယ်။)
+2. **Curly Apostrophe (`It’s` vs `It's`)**: Chapter 07 ထဲမှာ `### It’s time to take a quiz!` လို့ apostrophe အကွေး (`’`) ပါနေပါတယ်။ AI က `(It's time to take a quiz!)` လို့ အဖြောင့် (`'`) နဲ့ ထုတ်ပေးရင် `validate-translate` နဲ့ `inject-teach` မှာ မတူဘူးဆိုပြီး Error မပြအောင် quote normalize လုပ်ပေးဖို့ လိုပါတယ်။
+3. **Glossary Check**: `validate-translate` မှာ `--glossary` ထည့်စစ်တဲ့အပိုင်းကို `part-k.md` / `preprocessed.md` ဖိုင်နဲ့ တိုက်စစ်နိုင်အောင် ဖြည့်ပေးဖို့ လိုပါသေးတယ်။
+
+*(တစ်ခု သတိထားဖို့က Attach ပေးထားတဲ့ စာရဲ့ အောက်ဆုံးကြောင်း `Let's find out more in the next chapter.* **‌မေးခွန်းများ...` ထဲက `* **မေးခွန်း...` အပိုင်းက Chat ထဲ ရေးရင်း တွဲပါလာတာ ဖြစ်မှာပါ — မူရင်း `.md` ဖိုင်ထဲမှာ အဲဒါ မပါဘူးဆိုရင် အဆင်ပြေပါတယ်။)*
+
+---
+
+အခု ဒီအချက်တွေ ရှင်းသွားပြီဆိုတော့ ဘယ်လို ဆက်လုပ်ချင်လဲ ပြောပါ:
+1. မင်းစက်မှာ `node -v` ရှိပြီးသား ဟုတ်/မဟုတ် စစ်ပြီး `pipeline.mjs` ကို အပေါ်က **Chapter 07 real-file fix ၃ ခု** ထည့် Update ပေးရမလား?
+2. ဒါမှမဟုတ် Chapter 07 နဲ့ ပထမဆုံး Pilot (`preprocess` ရလဒ်နဲ့ AI Studio prompt) ကို စမ်းကြည့်ရင်း တိုင်ပင်ကြမလား?
