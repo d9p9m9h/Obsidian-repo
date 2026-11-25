@@ -114,9 +114,8 @@ Status: approved
 
 ## ဝေါဟာရ အသစ်များ (New Glossary)
 
-- 
 
-|  English | Decision | မြန်မာ | မှတ်ချက်   |     |
+|     |     |
 | --- | --- |
 |     |     |
 
