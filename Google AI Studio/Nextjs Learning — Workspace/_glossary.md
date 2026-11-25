@@ -114,12 +114,7 @@ Status: approved
 
 ## ဝေါဟာရ အသစ်များ (New Glossary)
 
-
-|  English | Decision | မြန်မာ | မှတ်ချက်
-   |     |
-| --- | --- |
-|     |     |
-
+- English | Decision | မြန်မာ | မှတ်ချက်
 - App Router | KEEP | App Router | Next.js routing architecture နာမည်
 - Full-stack | KEEP | full-stack | Front-end နဲ့ back-end နှစ်ခုလုံး ပါဝင်တဲ့ application ပုံစံ
 - Dashboard | KEEP | dashboard | အချက်အလက်တွေ စုစည်းပြသတဲ့ interface
