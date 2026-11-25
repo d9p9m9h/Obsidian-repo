@@ -1,10 +1,12 @@
->nextjs-course/
->├── 00_course-map.md     ← chapter အစီအစဉ် + status
->├── 01_getting-started.md ... ← Official chapter စာသား (English မူရင်း)
->├── 98_glossary.md       ← English term → မြန်မာ အဓိပ္ပာယ်
->└── 99_progress.md       ← ဘယ်အထိ ပြီးပြီ၊ အားနည်းချက်၊ မေးစရာ
+
+nextjs-course/
+├── 00_course-map.md     ← chapter အစီအစဉ် + status
+├── 01_getting-started.md ... ← Official chapter စာသား (English မူရင်း)
+├── 98_glossary.md       ← English term → မြန်မာ အဓိပ္ပာယ်
+└── 99_progress.md       ← ဘယ်အထိ ပြီးပြီ၊ အားနည်းချက်၊ မေးစရာ
 
 ---
+
 
 ## ၁။ System Instructions (တိုးချဲ့ထားသော မူကြမ်း)
 
