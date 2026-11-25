@@ -94,6 +94,7 @@ Status: approved
 | Font | KEEP English | Font | Font ဟု အသံဖလှယ်သုံး / URL: မတွေ့ | approved |
 | GitHub Repo | KEEP English | Repo | Chapter 8 source: https://github.com/eimg/rsd25/tree/main/chapter-8/ | approved |
 
+
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
 | English | မြန်မာ | Status |
@@ -109,7 +110,92 @@ Status: approved
 | Once you're ready, expand the toggle below for the solution | အဆင်သင့်ဖြစ်ရင် အောက်က အဖြေကို ကြည့်ပါ | approved |
 | Recommended reading / Further reading | ထပ်ဆင့်ဖတ်ရန် | approved |
 
-## ဆုံးဖြတ်ချက် မှတ်တမ်း
+# ဆုံးဖြတ်ချက် မှတ်တမ်း
+
+## ဝေါဟာရ အသစ်များ (New Glossary)
+
+- English | Decision | မြန်မာ | မှတ်ချက်
+- App Router | KEEP | App Router | Next.js routing architecture နာမည်
+- Full-stack | KEEP | full-stack | Front-end နဲ့ back-end နှစ်ခုလုံး ပါဝင်တဲ့ application ပုံစံ
+- Dashboard | KEEP | dashboard | အချက်အလက်တွေ စုစည်းပြသတဲ့ interface
+- Invoice | MY+EN | ငွေတောင်းခံလွှာ (invoice) | ငွေတောင်းခံလွှာ
+- Styling | KEEP | styling | UI ကို အလှဆင်ခြင်း
+- Optimization | KEEP | optimization / optimize လုပ် | စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ခြင်း
+- Routing | KEEP | routing | Page လမ်းကြောင်းသတ်မှတ်ခြင်း
+- File-system routing | KEEP | file-system routing | ဖိုင်ဖွဲ့စည်းပုံအပေါ် အခြေခံတဲ့ routing စနစ်
+- Nested layout | KEEP | nested layout | အထပ်လိုက် ထည့်သွင်းထားတဲ့ layout များ
+- Postgres | KEEP | Postgres | Database စနစ် နာမည်
+- Vercel | KEEP | Vercel | Cloud hosting/deployment platform နာမည်
+- Streaming | KEEP | streaming | Data ကို အပိုင်းလိုက် ပေးပို့ပြသခြင်း
+- Pagination | MY+EN | စာမျက်နှာခွဲပြသမှု (pagination) | Data များကို စာမျက်နှာအလိုက် ခွဲပြခြင်း
+- URL search params | KEEP | URL search params | URL ထဲက query parameter များ
+- Mutate | MY+EN | ပြောင်းလဲပြင်ဆင် (mutate) | Data အသစ်ထည့်၊ ပြင်၊ ဖျက်ခြင်း
+- Cache | KEEP | cache | Data ယာယီသိမ်းဆည်းမှု
+- Revalidate | KEEP | revalidate လုပ် | Cache ထဲက data ကို ပြန်လည်စစ်ဆေး အသစ်ပြုလုပ်ခြင်း
+- Error Handling | KEEP | Error Handling | Error များကို ကိုင်တွယ်ဖြေရှင်းခြင်း
+- Form Validation | KEEP | form validation | Form အချက်အလက် မှန်မမှန် စစ်ဆေးခြင်း
+- Accessibility | MY+EN | အသုံးပြုရလွယ်ကူမှု (accessibility) | လူတိုင်း အလွယ်တကူ အသုံးပြုနိုင်စွမ်း
+- NextAuth.js | KEEP | NextAuth.js | Authentication library နာမည်
+- Proxy | KEEP | Proxy | Next.js request proxy feature
+- Metadata | KEEP | metadata | Page နဲ့ SEO ဆိုင်ရာ အချက်အလက်များ
+- Suspense | KEEP | Suspense | React loading state feature
+- WSL | KEEP | WSL | Windows Subsystem for Linux
+- package manager | KEEP | package manager | Package များကို စီမံခန့်ခွဲသည့် tool (ဥပမာ npm, yarn, pnpm)
+- Command Line Interface (CLI) | KEEP | Command Line Interface (CLI) | Terminal command ဖြင့် အသုံးပြုသည့် tool
+- codebase | KEEP | codebase | Project တစ်ခုလုံး၏ source code အစုအဝေး
+- route | KEEP | route | Application ၏ URL လမ်းကြောင်း
+- utility function | KEEP | utility function | နေရာအများတွင် ပြန်လည်အသုံးပြုနိုင်သော အကူ function
+- static asset | KEEP | static asset | ပုံများကဲ့သို့ မပြောင်းလဲဘဲ တိုက်ရိုက်သုံးသည့် ဖိုင်များ
+- root | KEEP | root | Project folder structure ၏ အပေါ်ဆုံး ပင်မနေရာ
+- placeholder data | MY+EN | ယာယီအစားထိုး data (placeholder data) | Database/API မရှိသေးမီ အစားထိုးသုံးသည့် နမူနာ data
+- seed | KEEP | seed (seed လုပ်) | Database ထဲသို့ ကနဦး data ထည့်သွင်းခြင်း
+- type-safety | KEEP | type-safety | Data type မှန်ကန်မှုကို စစ်ဆေးကာကွယ်ပေးနိုင်စွမ်း
+- database schema | KEEP | database schema | Database ၏ table နှင့် data ဖွဲ့စည်းပုံ
+- development server | KEEP | development server | Code ရေးသားစဉ် စက်ထဲ၌ စမ်းသပ် run သည့် server
+- port | KEEP | port | Network/server ချိတ်ဆက်သည့် နံပါတ် (ဥပမာ 3000)
+- global CSS / global style | KEEP | global CSS / global style | Application တစ်ခုလုံးဆိုင်ရာ CSS style များ
+- root layout | KEEP | root layout | Next.js application ၏ အပေါ်ဆုံးအဆင့် layout component
+- CSS rule | KEEP | CSS rule | CSS စည်းမျဉ်းသတ်မှတ်ချက်
+- CSS reset | KEEP | CSS reset | Browser default style များကို ပြန်လည်ညှိပေးသည့် CSS စည်းမျဉ်းများ
+- directive | KEEP | directive | `@tailwind` ကဲ့သို့ CSS framework ညွှန်ကြားချက်
+- utility class | KEEP | utility class | Tailwind တွင် သုံးသည့် အသင့်သုံး CSS class များ
+- stylesheet | KEEP | stylesheet | CSS style များ ရေးသားထားသော ဖိုင်
+- style collision | MY+EN | style ချင်း ထပ်တာ (style collision) | CSS class name တူညီမှုကြောင့် style ချင်း ထပ်ခြင်း
+- styling conflict | KEEP | styling conflict | CSS class style ချင်း ငြိစွန်းမှု
+- CSS bundle | KEEP | CSS bundle | Build လုပ်ပြီး ထွက်လာသော CSS ဖိုင်အစုအဝေး
+- CSS Modules | KEEP | CSS Modules | Component အလိုက် scope သီးသန့်ခွဲပေးသော CSS စနစ်
+- scope (locally scoped / global scope) | KEEP | scope / locally scoped / global scope | CSS class သက်ရောက်မှု ဧရိယာ
+- clsx | KEEP | clsx | Class name များကို အခြေအနေအလိုက် toggle လုပ်သည့် library
+- toggle | KEEP | toggle (toggle လုပ်) | အခြေအနေအလိုက် အဖွင့်အပိတ်/အပြောင်းအလဲ ပြုလုပ်ခြင်း
+- conditionally | MY+EN | အခြေအနေအလိုက် (conditionally) | အခြေအနေတစ်ခုခုပေါ် မူတည်၍ လုပ်ဆောင်ခြင်း
+- Sass | KEEP | Sass | CSS preprocessor (`.scss` ဖိုင်များ သုံးနိုင်)
+- CSS-in-JS | KEEP | CSS-in-JS | JavaScript ထဲတွင် CSS ရေးသားသည့် library ပုံစံ
+- styled-jsx / styled-components / emotion | KEEP | styled-jsx / styled-components / emotion | CSS-in-JS library နာမည်များ
+- compress / minify | KEEP | compress / minify | ဖိုင်အရွယ်အစား သေးငယ်အောင် ချုံ့ခြင်း
+- browser | KEEP | browser | Web စာမျက်နှာများ ကြည့်ရှုသည့် software
+- custom font | KEEP | custom font | စနစ်မူရင်းမဟုတ်သော Google Fonts ကဲ့သို့ font များ
+- hero image | KEEP | hero image | စာမျက်နှာ၏ အဓိက မျက်နှာစာပုံ
+- performance | MY+EN | စွမ်းဆောင်ရည် (performance) | Website/Application စွမ်းဆောင်ရည်
+- Cumulative Layout Shift | KEEP | Cumulative Layout Shift | Google Core Web Vitals တိုင်းတာချက် နာမည်
+- layout shift | KEEP | layout shift | Element များ မမျှော်လင့်ဘဲ နေရာရွေ့သွားခြင်း
+- metric | MY+EN | တိုင်းတာချက် (metric) | စွမ်းဆောင်ရည် တိုင်းတာသည့် စံနှုန်း
+- user experience | MY+EN | အသုံးပြုသူအတွေ့အကြုံ (user experience) | User ၏ အသုံးပြုရမှု အတွေ့အကြုံ
+- fallback font | KEEP | fallback font | Custom font load မပြီးမီ အစားထိုးပြသည့် font
+- system font | KEEP | system font | စက်/OS တွင် မူရင်းပါဝင်သည့် font
+- build time | KEEP | build time | Application ကို build လုပ်ချိန်
+- runtime | KEEP | runtime | Application ကို run နေချိန်
+- network request | KEEP | network request | Server သို့ ပေးပို့သော network တောင်းဆိုမှု
+- subset | KEEP | subset | Font တစ်ခုထဲမှ လိုအပ်သော စာလုံးအစုအဝေး (ဥပမာ latin)
+- dev tools | KEEP | dev tools | Browser developer tools
+- font weight | KEEP | font weight | စာလုံးအထူအပါး (ဥပမာ 400, 700)
+- responsive | KEEP | responsive | Screen အရွယ်အစားအလိုက် လိုက်လျောညီထွေ ပြောင်းလဲနိုင်မှု
+- viewport | KEEP | viewport | Browser တွင် လက်ရှိမြင်နေရသော မျက်နှာပြင်ဧရိယာ
+- lazy load / lazy loading | KEEP | lazy load / lazy loading | Viewport ထဲ ဝင်လာမှ load လုပ်ခြင်း
+- aspect ratio | KEEP | aspect ratio | ပုံ၏ အလျားနှင့် အနံ အချိုးအစား
+- DOM | KEEP | DOM | Document Object Model
+- WebP / AVIF | KEEP | WebP / AVIF | ခေတ်မီပုံ file format များ
+
+
 
 ## စာရေးပုံစံ (Register)
 

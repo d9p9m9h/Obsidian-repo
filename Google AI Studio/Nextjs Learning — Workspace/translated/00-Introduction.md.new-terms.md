@@ -1,0 +1,25 @@
+- App Router | KEEP | App Router | Next.js routing architecture နာမည်
+- Full-stack | KEEP | full-stack | Front-end နဲ့ back-end နှစ်ခုလုံး ပါဝင်တဲ့ application ပုံစံ
+- Dashboard | KEEP | dashboard | အချက်အလက်တွေ စုစည်းပြသတဲ့ interface
+- Invoice | MY+EN | ငွေတောင်းခံလွှာ (invoice) | ငွေတောင်းခံလွှာ
+- Styling | KEEP | styling | UI ကို အလှဆင်ခြင်း
+- Optimization | KEEP | optimization / optimize လုပ် | စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ခြင်း
+- Routing | KEEP | routing | Page လမ်းကြောင်းသတ်မှတ်ခြင်း
+- File-system routing | KEEP | file-system routing | ဖိုင်ဖွဲ့စည်းပုံအပေါ် အခြေခံတဲ့ routing စနစ်
+- Nested layout | KEEP | nested layout | အထပ်လိုက် ထည့်သွင်းထားတဲ့ layout များ
+- Postgres | KEEP | Postgres | Database စနစ် နာမည်
+- Vercel | KEEP | Vercel | Cloud hosting/deployment platform နာမည်
+- Streaming | KEEP | streaming | Data ကို အပိုင်းလိုက် ပေးပို့ပြသခြင်း
+- Pagination | MY+EN | စာမျက်နှာခွဲပြသမှု (pagination) | Data များကို စာမျက်နှာအလိုက် ခွဲပြခြင်း
+- URL search params | KEEP | URL search params | URL ထဲက query parameter များ
+- Mutate | MY+EN | ပြောင်းလဲပြင်ဆင် (mutate) | Data အသစ်ထည့်၊ ပြင်၊ ဖျက်ခြင်း
+- Cache | KEEP | cache | Data ယာယီသိမ်းဆည်းမှု
+- Revalidate | KEEP | revalidate လုပ် | Cache ထဲက data ကို ပြန်လည်စစ်ဆေး အသစ်ပြုလုပ်ခြင်း
+- Error Handling | KEEP | Error Handling | Error များကို ကိုင်တွယ်ဖြေရှင်းခြင်း
+- Form Validation | KEEP | form validation | Form အချက်အလက် မှန်မမှန် စစ်ဆေးခြင်း
+- Accessibility | MY+EN | အသုံးပြုရလွယ်ကူမှု (accessibility) | လူတိုင်း အလွယ်တကူ အသုံးပြုနိုင်စွမ်း
+- NextAuth.js | KEEP | NextAuth.js | Authentication library နာမည်
+- Proxy | KEEP | Proxy | Next.js request proxy feature
+- Metadata | KEEP | metadata | Page နဲ့ SEO ဆိုင်ရာ အချက်အလက်များ
+- Suspense | KEEP | Suspense | React loading state feature
+- WSL | KEEP | WSL | Windows Subsystem for Linux

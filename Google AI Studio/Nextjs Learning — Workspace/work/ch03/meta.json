@@ -1,0 +1,425 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\03 Optimizing Fonts and Images.md",
+  "chapter": "03",
+  "title": "Optimizing Fonts and Images",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/optimizing-fonts-images",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nimport { Inter } from 'next/font/google';\n \nexport const inter = Inter({ subsets: ['latin'] });\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nimport '@/app/ui/global.css';\nimport { inter } from '@/app/ui/fonts';\n \nexport default function RootLayout({\n  children,\n}: {\n  children: React.ReactNode;\n}) {\n  return (\n    <html lang=\"en\">\n      <body className={`${inter.className} antialiased`}>{children}</body>\n    </html>\n  );\n}\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\nimport { Inter, Lusitana } from 'next/font/google';\n \nexport const inter = Inter({ subsets: ['latin'] });\n \nexport const lusitana = Lusitana({\n  weight: ['400', '700'],\n  subsets: ['latin'],\n});\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport { ArrowRightIcon } from '@heroicons/react/24/outline';\nimport Link from 'next/link';\nimport { lusitana } from '@/app/ui/fonts';\n \nexport default function Page() {\n  return (\n    // ...\n    <p\n      className={`${lusitana.className} text-xl text-gray-800 md:text-3xl md:leading-normal`}\n    >\n      <strong>Welcome to Acme.</strong> This is the example for the{' '}\n      <a href=\"https://nextjs.org/learn/\" className=\"text-blue-500\">\n        Next.js Learn Course\n      </a>\n      , brought to you by Vercel.\n    </p>\n    // ...\n  );\n}\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\n// ...\n \nexport default function Page() {\n  return (\n    <main className=\"flex min-h-screen flex-col p-6\">\n      <div className=\"flex h-20 shrink-0 items-end rounded-lg bg-blue-500 p-4 md:h-52\">\n        <AcmeLogo />\n        {/* ... */}\n      </div>\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\n<img\n  src=\"/hero.png\"\n  alt=\"Screenshots of the dashboard project showing desktop version\"\n/>\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport { ArrowRightIcon } from '@heroicons/react/24/outline';\nimport Link from 'next/link';\nimport { lusitana } from '@/app/ui/fonts';\nimport Image from 'next/image';\n \nexport default function Page() {\n  return (\n    // ...\n    <div className=\"flex items-center justify-center p-6 md:w-3/5 md:px-28 md:py-12\">\n      {/* Add Hero Images Here */}\n      <Image\n        src=\"/hero-desktop.png\"\n        width={1000}\n        height={760}\n        className=\"hidden md:block\"\n        alt=\"Screenshots of the dashboard project showing desktop version\"\n      />\n    </div>\n    //...\n  );\n}\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "typescript",
+      "raw": "```typescript\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport { ArrowRightIcon } from '@heroicons/react/24/outline';\nimport Link from 'next/link';\nimport { lusitana } from '@/app/ui/fonts';\nimport Image from 'next/image';\n \nexport default function Page() {\n  return (\n    // ...\n    <div className=\"flex items-center justify-center p-6 md:w-3/5 md:px-28 md:py-12\">\n      {/* Add Hero Images Here */}\n      <Image\n        src=\"/hero-desktop.png\"\n        width={1000}\n        height={760}\n        className=\"hidden md:block\"\n        alt=\"Screenshots of the dashboard project showing desktop version\"\n      />\n      <Image\n        src=\"/hero-mobile.png\"\n        width={560}\n        height={620}\n        className=\"block md:hidden\"\n        alt=\"Screenshot of the dashboard project showing mobile version\"\n      />\n    </div>\n    //...\n  );\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Mock UI showing initial load of a page, followed by a layout shift as the custom font loads.@@",
+      "alt": "Mock UI showing initial load of a page, followed by a layout shift as the custom font loads.",
+      "rawAlt": "Mock UI showing initial load of a page, followed by a layout shift as the custom font loads.",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Ffont-layout-shift.png&w=3840&q=75",
+      "raw": "![Mock UI showing initial load of a page, followed by a layout shift as the custom font loads.](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Ffont-layout-shift.png&w=3840&q=75)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=Styled home page with a custom font and hero image@@",
+      "alt": "Styled home page with a custom font and hero image",
+      "rawAlt": "Styled home page with a custom font and hero image",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fhome-page-with-hero.png&w=1920&q=75",
+      "raw": "![Styled home page with a custom font and hero image](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fhome-page-with-hero.png&w=1920&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Mock UI showing initial load of a page, followed by a layout shift as the custom font loads."
+      },
+      {
+        "id": 2,
+        "alt": "Styled home page with a custom font and hero image"
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Optimizing Fonts and Images",
+        "text": "Optimizing Fonts and Images",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Why optimize fonts?",
+        "text": "Why optimize fonts?",
+        "hasEmptyLink": false,
+        "line": 14
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 24
+      },
+      {
+        "level": 2,
+        "rawLine": "## Adding a primary font",
+        "text": "Adding a primary font",
+        "hasEmptyLink": false,
+        "line": 46
+      },
+      {
+        "level": 2,
+        "rawLine": "## Practice: Adding a secondary font",
+        "text": "Practice: Adding a secondary font",
+        "hasEmptyLink": false,
+        "line": 68
+      },
+      {
+        "level": 2,
+        "rawLine": "## Why optimize images?",
+        "text": "Why optimize images?",
+        "hasEmptyLink": false,
+        "line": 97
+      },
+      {
+        "level": 2,
+        "rawLine": "## The `<Image>` component",
+        "text": "The `<Image>` component",
+        "hasEmptyLink": false,
+        "line": 114
+      },
+      {
+        "level": 2,
+        "rawLine": "## Adding the desktop hero image",
+        "text": "Adding the desktop hero image",
+        "hasEmptyLink": false,
+        "line": 123
+      },
+      {
+        "level": 2,
+        "rawLine": "## Practice: Adding the mobile hero image",
+        "text": "Practice: Adding the mobile hero image",
+        "hasEmptyLink": false,
+        "line": 141
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 155
+      },
+      {
+        "level": 2,
+        "rawLine": "## Recommended reading",
+        "text": "Recommended reading",
+        "hasEmptyLink": false,
+        "line": 169
+      }
+    ],
+    "markers": {
+      "solutionStart": 2,
+      "solutionEnd": 2,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "next/font",
+      "next/image",
+      "next/font",
+      "/app/ui",
+      "fonts.ts",
+      "Inter",
+      "next/font/google",
+      "'latin'",
+      "<body>",
+      "/app/layout.tsx",
+      "Inter",
+      "<body>",
+      "body",
+      "Inter",
+      "Inter_Fallback",
+      "fonts.ts",
+      "Lusitana",
+      "<p>",
+      "/app/page.tsx",
+      "400",
+      "700",
+      "Lusitana",
+      "<AcmeLogo />",
+      "/public",
+      "next/image",
+      "<Image>",
+      "<Image>",
+      "<img>",
+      "<Image>",
+      "/public",
+      "hero-desktop.png",
+      "hero-mobile.png",
+      "/app/page.tsx",
+      "width",
+      "1000",
+      "height",
+      "760",
+      "width",
+      "height",
+      "hidden",
+      "md:block",
+      "<Image>",
+      "hero-mobile.png",
+      "width",
+      "560",
+      "height",
+      "620"
+    ],
+    "urls": [
+      "https://vercel.com/blog/how-core-web-vitals-affect-seo",
+      "https://fonts.google.com/knowledge/glossary/subsetting",
+      "https://tailwindcss.com/docs/font-smoothing",
+      "https://fonts.google.com/",
+      "https://nextjs.org/docs/app/building-your-application/optimizing/fonts#using-multiple-fonts",
+      "https://nextjs.org/docs/app/api-reference/components/font#font-function-arguments",
+      "https://nextjs.org/docs/app/building-your-application/optimizing/static-assets",
+      "https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#webp",
+      "https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#avif_image",
+      "https://nextjs.org/docs/api-reference/next/image",
+      "https://nextjs.org/docs/app/building-your-application/optimizing/images",
+      "https://nextjs.org/docs/app/building-your-application/optimizing/fonts",
+      "https://developer.mozilla.org/en-US/docs/Learn/Performance/Multimedia",
+      "https://developer.mozilla.org/en-US/docs/Learn/CSS/Styling_text/Web_fonts",
+      "https://vercel.com/blog/how-core-web-vitals-affect-seo",
+      "https://vercel.com/blog/how-google-handles-javascript-throughout-the-indexing-process"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 8344,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Mock UI showing initial load of a page, followed by a layout shift as the custom font loads."
+        },
+        {
+          "id": 2,
+          "alt": "Styled home page with a custom font and hero image"
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Optimizing Fonts and Images",
+          "text": "Optimizing Fonts and Images",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Why optimize fonts?",
+          "text": "Why optimize fonts?",
+          "hasEmptyLink": false,
+          "line": 14
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 24
+        },
+        {
+          "level": 2,
+          "rawLine": "## Adding a primary font",
+          "text": "Adding a primary font",
+          "hasEmptyLink": false,
+          "line": 46
+        },
+        {
+          "level": 2,
+          "rawLine": "## Practice: Adding a secondary font",
+          "text": "Practice: Adding a secondary font",
+          "hasEmptyLink": false,
+          "line": 68
+        },
+        {
+          "level": 2,
+          "rawLine": "## Why optimize images?",
+          "text": "Why optimize images?",
+          "hasEmptyLink": false,
+          "line": 97
+        },
+        {
+          "level": 2,
+          "rawLine": "## The `<Image>` component",
+          "text": "The `<Image>` component",
+          "hasEmptyLink": false,
+          "line": 114
+        },
+        {
+          "level": 2,
+          "rawLine": "## Adding the desktop hero image",
+          "text": "Adding the desktop hero image",
+          "hasEmptyLink": false,
+          "line": 123
+        },
+        {
+          "level": 2,
+          "rawLine": "## Practice: Adding the mobile hero image",
+          "text": "Practice: Adding the mobile hero image",
+          "hasEmptyLink": false,
+          "line": 141
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 155
+        },
+        {
+          "level": 2,
+          "rawLine": "## Recommended reading",
+          "text": "Recommended reading",
+          "hasEmptyLink": false,
+          "line": 169
+        }
+      ],
+      "markers": {
+        "solutionStart": 2,
+        "solutionEnd": 2,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "next/font",
+        "next/image",
+        "next/font",
+        "/app/ui",
+        "fonts.ts",
+        "Inter",
+        "next/font/google",
+        "'latin'",
+        "<body>",
+        "/app/layout.tsx",
+        "Inter",
+        "<body>",
+        "body",
+        "Inter",
+        "Inter_Fallback",
+        "fonts.ts",
+        "Lusitana",
+        "<p>",
+        "/app/page.tsx",
+        "400",
+        "700",
+        "Lusitana",
+        "<AcmeLogo />",
+        "/public",
+        "next/image",
+        "<Image>",
+        "<Image>",
+        "<img>",
+        "<Image>",
+        "/public",
+        "hero-desktop.png",
+        "hero-mobile.png",
+        "/app/page.tsx",
+        "width",
+        "1000",
+        "height",
+        "760",
+        "width",
+        "height",
+        "hidden",
+        "md:block",
+        "<Image>",
+        "hero-mobile.png",
+        "width",
+        "560",
+        "height",
+        "620"
+      ],
+      "urls": [
+        "https://vercel.com/blog/how-core-web-vitals-affect-seo",
+        "https://fonts.google.com/knowledge/glossary/subsetting",
+        "https://tailwindcss.com/docs/font-smoothing",
+        "https://fonts.google.com/",
+        "https://nextjs.org/docs/app/building-your-application/optimizing/fonts#using-multiple-fonts",
+        "https://nextjs.org/docs/app/api-reference/components/font#font-function-arguments",
+        "https://nextjs.org/docs/app/building-your-application/optimizing/static-assets",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#webp",
+        "https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types#avif_image",
+        "https://nextjs.org/docs/api-reference/next/image",
+        "https://nextjs.org/docs/app/building-your-application/optimizing/images",
+        "https://nextjs.org/docs/app/building-your-application/optimizing/fonts",
+        "https://developer.mozilla.org/en-US/docs/Learn/Performance/Multimedia",
+        "https://developer.mozilla.org/en-US/docs/Learn/CSS/Styling_text/Web_fonts",
+        "https://vercel.com/blog/how-core-web-vitals-affect-seo",
+        "https://vercel.com/blog/how-google-handles-javascript-throughout-the-indexing-process"
+      ]
+    }
+  ]
+}

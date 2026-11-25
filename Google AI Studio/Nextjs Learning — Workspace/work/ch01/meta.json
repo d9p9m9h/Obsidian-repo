@@ -1,0 +1,299 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\01 Getting Started.md",
+  "chapter": "01",
+  "title": "Getting Started",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/getting-started#creating-a-new-project",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nnpm install -g pnpm\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nnpx create-next-app@latest nextjs-dashboard --example \"https://github.com/vercel/next-learn/tree/main/dashboard/starter-example\" --use-pnpm\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\ncd nextjs-dashboard\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\nconst invoices = [\n  {\n    customer_id: customers[0].id,\n    amount: 15795,\n    status: 'pending',\n    date: '2022-12-06',\n  },\n  {\n    customer_id: customers[1].id,\n    amount: 20348,\n    status: 'pending',\n    date: '2022-11-14',\n  },\n  // ...\n];\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\nexport type Invoice = {\n  id: string;\n  customer_id: string;\n  amount: number;\n  date: string;\n  // In TypeScript, this is called a string union type.\n  // It means that the \"status\" property can only be one of the two strings: 'pending' or 'paid'.\n  status: 'pending' | 'paid';\n};\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\npnpm i\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\npnpm dev\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Folder structure of the dashboard project, showing the main folders and files: app, public, and config files.@@",
+      "alt": "Folder structure of the dashboard project, showing the main folders and files: app, public, and config files.",
+      "rawAlt": "Folder structure of the dashboard project, showing the main folders and files: app, public, and config files.",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Flearn-folder-structure.png&w=3840&q=75",
+      "raw": "![Folder structure of the dashboard project, showing the main folders and files: app, public, and config files.](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Flearn-folder-structure.png&w=3840&q=75)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=Unstyled page with the title 'Acme', a description, and login link.@@",
+      "alt": "Unstyled page with the title 'Acme', a description, and login link.",
+      "rawAlt": "Unstyled page with the title 'Acme', a description, and login link.",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Facme-unstyled.png&w=3840&q=75",
+      "raw": "![Unstyled page with the title 'Acme', a description, and login link.](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Facme-unstyled.png&w=3840&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Folder structure of the dashboard project, showing the main folders and files: app, public, and config files."
+      },
+      {
+        "id": 2,
+        "alt": "Unstyled page with the title 'Acme', a description, and login link."
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Getting Started",
+        "text": "Getting Started",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Creating a new project",
+        "text": "Creating a new project",
+        "hasEmptyLink": false,
+        "line": 2
+      },
+      {
+        "level": 2,
+        "rawLine": "## Exploring the project",
+        "text": "Exploring the project",
+        "hasEmptyLink": false,
+        "line": 18
+      },
+      {
+        "level": 3,
+        "rawLine": "### Folder structure",
+        "text": "Folder structure",
+        "hasEmptyLink": false,
+        "line": 32
+      },
+      {
+        "level": 3,
+        "rawLine": "### Placeholder data",
+        "text": "Placeholder data",
+        "hasEmptyLink": false,
+        "line": 46
+      },
+      {
+        "level": 3,
+        "rawLine": "### TypeScript",
+        "text": "TypeScript",
+        "hasEmptyLink": false,
+        "line": 61
+      },
+      {
+        "level": 2,
+        "rawLine": "## Running the development server",
+        "text": "Running the development server",
+        "hasEmptyLink": false,
+        "line": 80
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "npm",
+      "yarn",
+      "pnpm",
+      "--example",
+      "nextjs-dashboard",
+      "/app",
+      "/app/lib",
+      "/app/ui",
+      "/public",
+      "next.config.ts",
+      "create-next-app",
+      "app/lib/placeholder-data.ts",
+      ".ts",
+      ".tsx",
+      "/app/lib/definitions.ts",
+      "string",
+      "number",
+      "amount",
+      "pnpm i",
+      "pnpm dev",
+      "pnpm dev",
+      "3000"
+    ],
+    "urls": [
+      "https://pnpm.io/",
+      "https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line#basic_built-in_terminal_commands",
+      "https://nextjs.org/docs/app/api-reference/create-next-app",
+      "https://github.com/vercel/next-learn/tree/main/dashboard/starter-example",
+      "https://mockapi.io/",
+      "https://nextjs.org/learn/dashboard-app/setting-up-your-database",
+      "https://www.prisma.io/",
+      "https://orm.drizzle.team/",
+      "https://nextjs.org/docs/app/building-your-application/configuring/typescript#typescript-plugin",
+      "http://localhost:3000/"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 5103,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Folder structure of the dashboard project, showing the main folders and files: app, public, and config files."
+        },
+        {
+          "id": 2,
+          "alt": "Unstyled page with the title 'Acme', a description, and login link."
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Getting Started",
+          "text": "Getting Started",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Creating a new project",
+          "text": "Creating a new project",
+          "hasEmptyLink": false,
+          "line": 2
+        },
+        {
+          "level": 2,
+          "rawLine": "## Exploring the project",
+          "text": "Exploring the project",
+          "hasEmptyLink": false,
+          "line": 18
+        },
+        {
+          "level": 3,
+          "rawLine": "### Folder structure",
+          "text": "Folder structure",
+          "hasEmptyLink": false,
+          "line": 32
+        },
+        {
+          "level": 3,
+          "rawLine": "### Placeholder data",
+          "text": "Placeholder data",
+          "hasEmptyLink": false,
+          "line": 46
+        },
+        {
+          "level": 3,
+          "rawLine": "### TypeScript",
+          "text": "TypeScript",
+          "hasEmptyLink": false,
+          "line": 61
+        },
+        {
+          "level": 2,
+          "rawLine": "## Running the development server",
+          "text": "Running the development server",
+          "hasEmptyLink": false,
+          "line": 80
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "npm",
+        "yarn",
+        "pnpm",
+        "--example",
+        "nextjs-dashboard",
+        "/app",
+        "/app/lib",
+        "/app/ui",
+        "/public",
+        "next.config.ts",
+        "create-next-app",
+        "app/lib/placeholder-data.ts",
+        ".ts",
+        ".tsx",
+        "/app/lib/definitions.ts",
+        "string",
+        "number",
+        "amount",
+        "pnpm i",
+        "pnpm dev",
+        "pnpm dev",
+        "3000"
+      ],
+      "urls": [
+        "https://pnpm.io/",
+        "https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line#basic_built-in_terminal_commands",
+        "https://nextjs.org/docs/app/api-reference/create-next-app",
+        "https://github.com/vercel/next-learn/tree/main/dashboard/starter-example",
+        "https://mockapi.io/",
+        "https://nextjs.org/learn/dashboard-app/setting-up-your-database",
+        "https://www.prisma.io/",
+        "https://orm.drizzle.team/",
+        "https://nextjs.org/docs/app/building-your-application/configuring/typescript#typescript-plugin",
+        "http://localhost:3000/"
+      ]
+    }
+  ]
+}

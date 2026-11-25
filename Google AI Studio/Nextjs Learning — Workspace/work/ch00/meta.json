@@ -1,0 +1,148 @@
+{
+    "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\00 Introduction.md",
+    "chapter": "00",
+    "title": "App Router",
+    "sourceUrl": "https://nextjs.org/learn/dashboard-app",
+    "codeBlocks": [],
+    "images": [
+        {
+            "id": 1,
+            "placeholder": "@@IMG_1|alt=Screenshots of the dashboard project showing desktop and mobile versions.@@",
+            "alt": "Screenshots of the dashboard project showing desktop and mobile versions.",
+            "rawAlt": "Screenshots of the dashboard project showing desktop and mobile versions.",
+            "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdashboard.png&w=3840&q=75",
+            "raw": "![Screenshots of the dashboard project showing desktop and mobile versions.](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdashboard.png&w=3840&q=75)"
+        }
+    ],
+    "full": {
+        "codePlaceholders": [],
+        "imgPlaceholders": [
+            {
+                "id": 1,
+                "alt": "Screenshots of the dashboard project showing desktop and mobile versions."
+            }
+        ],
+        "headings": [
+            {
+                "level": 1,
+                "rawLine": "# App Router ",
+                "text": "App Router",
+                "hasEmptyLink": false,
+                "line": 1
+            },
+            {
+                "level": 2,
+                "rawLine": "## What we'll be building",
+                "text": "What we'll be building",
+                "hasEmptyLink": false,
+                "line": 5
+            },
+            {
+                "level": 2,
+                "rawLine": "## Overview",
+                "text": "Overview",
+                "hasEmptyLink": false,
+                "line": 20
+            },
+            {
+                "level": 2,
+                "rawLine": "## Prerequisite knowledge",
+                "text": "Prerequisite knowledge",
+                "hasEmptyLink": false,
+                "line": 35
+            },
+            {
+                "level": 2,
+                "rawLine": "## System requirements",
+                "text": "System requirements",
+                "hasEmptyLink": false,
+                "line": 39
+            }
+        ],
+        "markers": {
+            "solutionStart": 0,
+            "solutionEnd": 0,
+            "foldMissing": []
+        },
+        "inlineCodes": [
+            "404"
+        ],
+        "urls": [
+            "https://nextjs.org/learn/dashboard-app",
+            "https://nextjs.org/learn/dashboard-app/setting-up-your-database",
+            "https://next-auth.js.org/",
+            "https://nextjs.org/learn/react-foundations",
+            "https://nodejs.org/en",
+            "https://github.com/join/",
+            "https://vercel.com/signup"
+        ]
+    },
+    "parts": [
+        {
+            "part": 1,
+            "totalParts": 1,
+            "chars": 2599,
+            "codePlaceholders": [],
+            "imgPlaceholders": [
+                {
+                    "id": 1,
+                    "alt": "Screenshots of the dashboard project showing desktop and mobile versions."
+                }
+            ],
+            "headings": [
+                {
+                    "level": 1,
+                    "rawLine": "# App Router ",
+                    "text": "App Router",
+                    "hasEmptyLink": false,
+                    "line": 1
+                },
+                {
+                    "level": 2,
+                    "rawLine": "## What we'll be building",
+                    "text": "What we'll be building",
+                    "hasEmptyLink": false,
+                    "line": 5
+                },
+                {
+                    "level": 2,
+                    "rawLine": "## Overview",
+                    "text": "Overview",
+                    "hasEmptyLink": false,
+                    "line": 20
+                },
+                {
+                    "level": 2,
+                    "rawLine": "## Prerequisite knowledge",
+                    "text": "Prerequisite knowledge",
+                    "hasEmptyLink": false,
+                    "line": 35
+                },
+                {
+                    "level": 2,
+                    "rawLine": "## System requirements",
+                    "text": "System requirements",
+                    "hasEmptyLink": false,
+                    "line": 39
+                }
+            ],
+            "markers": {
+                "solutionStart": 0,
+                "solutionEnd": 0,
+                "foldMissing": []
+            },
+            "inlineCodes": [
+                "404"
+            ],
+            "urls": [
+                "https://nextjs.org/learn/dashboard-app",
+                "https://nextjs.org/learn/dashboard-app/setting-up-your-database",
+                "https://next-auth.js.org/",
+                "https://nextjs.org/learn/react-foundations",
+                "https://nodejs.org/en",
+                "https://github.com/join/",
+                "https://vercel.com/signup"
+            ]
+        }
+    ]
+}

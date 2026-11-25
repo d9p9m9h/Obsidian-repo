@@ -1,0 +1,20 @@
+- global CSS / global style | KEEP | global CSS / global style | Application တစ်ခုလုံးဆိုင်ရာ CSS style များ
+- root layout | KEEP | root layout | Next.js application ၏ အပေါ်ဆုံးအဆင့် layout component
+- CSS rule | KEEP | CSS rule | CSS စည်းမျဉ်းသတ်မှတ်ချက်
+- CSS reset | KEEP | CSS reset | Browser default style များကို ပြန်လည်ညှိပေးသည့် CSS စည်းမျဉ်းများ
+- directive | KEEP | directive | `@tailwind` ကဲ့သို့ CSS framework ညွှန်ကြားချက်
+- utility class | KEEP | utility class | Tailwind တွင် သုံးသည့် အသင့်သုံး CSS class များ
+- stylesheet | KEEP | stylesheet | CSS style များ ရေးသားထားသော ဖိုင်
+- style collision | MY+EN | style ချင်း ထပ်တာ (style collision) | CSS class name တူညီမှုကြောင့် style ချင်း ထပ်ခြင်း
+- styling conflict | KEEP | styling conflict | CSS class style ချင်း ငြိစွန်းမှု
+- CSS bundle | KEEP | CSS bundle | Build လုပ်ပြီး ထွက်လာသော CSS ဖိုင်အစုအဝေး
+- CSS Modules | KEEP | CSS Modules | Component အလိုက် scope သီးသန့်ခွဲပေးသော CSS စနစ်
+- scope (locally scoped / global scope) | KEEP | scope / locally scoped / global scope | CSS class သက်ရောက်မှု ဧရိယာ
+- clsx | KEEP | clsx | Class name များကို အခြေအနေအလိုက် toggle လုပ်သည့် library
+- toggle | KEEP | toggle (toggle လုပ်) | အခြေအနေအလိုက် အဖွင့်အပိတ်/အပြောင်းအလဲ ပြုလုပ်ခြင်း
+- conditionally | MY+EN | အခြေအနေအလိုက် (conditionally) | အခြေအနေတစ်ခုခုပေါ် မူတည်၍ လုပ်ဆောင်ခြင်း
+- Sass | KEEP | Sass | CSS preprocessor (`.scss` ဖိုင်များ သုံးနိုင်)
+- CSS-in-JS | KEEP | CSS-in-JS | JavaScript ထဲတွင် CSS ရေးသားသည့် library ပုံစံ
+- styled-jsx / styled-components / emotion | KEEP | styled-jsx / styled-components / emotion | CSS-in-JS library နာမည်များ
+- compress / minify | KEEP | compress / minify | ဖိုင်အရွယ်အစား သေးငယ်အောင် ချုံ့ခြင်း
+- browser | KEEP | browser | Web စာမျက်နှာများ ကြည့်ရှုသည့် software

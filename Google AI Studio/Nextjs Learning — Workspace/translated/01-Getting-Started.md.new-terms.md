@@ -1,0 +1,13 @@
+- package manager | KEEP | package manager | Package များကို စီမံခန့်ခွဲသည့် tool (ဥပမာ npm, yarn, pnpm)
+- Command Line Interface (CLI) | KEEP | Command Line Interface (CLI) | Terminal command ဖြင့် အသုံးပြုသည့် tool
+- codebase | KEEP | codebase | Project တစ်ခုလုံး၏ source code အစုအဝေး
+- route | KEEP | route | Application ၏ URL လမ်းကြောင်း
+- utility function | KEEP | utility function | နေရာအများတွင် ပြန်လည်အသုံးပြုနိုင်သော အကူ function
+- static asset | KEEP | static asset | ပုံများကဲ့သို့ မပြောင်းလဲဘဲ တိုက်ရိုက်သုံးသည့် ဖိုင်များ
+- root | KEEP | root | Project folder structure ၏ အပေါ်ဆုံး ပင်မနေရာ
+- placeholder data | MY+EN | ယာယီအစားထိုး data (placeholder data) | Database/API မရှိသေးမီ အစားထိုးသုံးသည့် နမူနာ data
+- seed | KEEP | seed (seed လုပ်) | Database ထဲသို့ ကနဦး data ထည့်သွင်းခြင်း
+- type-safety | KEEP | type-safety | Data type မှန်ကန်မှုကို စစ်ဆေးကာကွယ်ပေးနိုင်စွမ်း
+- database schema | KEEP | database schema | Database ၏ table နှင့် data ဖွဲ့စည်းပုံ
+- development server | KEEP | development server | Code ရေးသားစဉ် စက်ထဲ၌ စမ်းသပ် run သည့် server
+- port | KEEP | port | Network/server ချိတ်ဆက်သည့် နံပါတ် (ဥပမာ 3000)

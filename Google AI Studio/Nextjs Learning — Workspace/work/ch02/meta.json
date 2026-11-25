@@ -1,0 +1,371 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\02 CSS Styling.md",
+  "chapter": "02",
+  "title": "CSS Styling",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/css-styling",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\n// /app/layout.tsx\nimport '@/app/ui/global.css';\n\nexport default function RootLayout({\n  children,\n}: {\n  children: React.ReactNode;\n}) {\n  return (\n    <html lang=\"en\">\n      <body>{children}</body>\n    </html>\n  );\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\n/* /app/ui/global.css */\n@tailwind base;\n@tailwind components;\n@tailwind utilities;\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\n<h1 className=\"text-blue-500\">I'm blue!</h1>\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\n// /app/page.tsx (Tailwind example)\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport { ArrowRightIcon } from '@heroicons/react/24/outline';\nimport Link from 'next/link';\n\nexport default function Page() {\n  return (\n    // These are Tailwind classes:\n    <main className=\"flex min-h-screen flex-col p-6\">\n      <div className=\"flex h-20 shrink-0 items-end rounded-lg bg-blue-500 p-4 md:h-52\">\n    // ...\n  )\n}\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\n// /app/page.tsx (triangle div)\n<div\n  className=\"relative w-0 h-0 border-l-[15px] border-r-[15px] border-b-[26px] border-l-transparent border-r-transparent border-b-black\"\n/>\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\n/* /app/ui/home.module.css */\n.shape {\n  height: 0;\n  width: 0;\n  border-bottom: 30px solid black;\n  border-left: 20px solid transparent;\n  border-right: 20px solid transparent;\n}\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\n// /app/page.tsx (CSS modules)\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport { ArrowRightIcon } from '@heroicons/react/24/outline';\nimport Link from 'next/link';\nimport styles from '@/app/ui/home.module.css';\n\nexport default function Page() {\n  return (\n    <main className=\"flex min-h-screen flex-col p-6\">\n      <div className={styles.shape} />\n    // ...\n  )\n}\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\n// /app/ui/invoices/status.tsx\nimport clsx from 'clsx';\n\nexport default function InvoiceStatus({ status }: { status: string }) {\n  return (\n    <span\n      className={clsx(\n        'inline-flex items-center rounded-full px-2 py-1 text-sm',\n        {\n          'bg-gray-100 text-gray-500': status === 'pending',\n          'bg-green-500 text-white': status === 'paid',\n        },\n      )}\n    >\n    // ...\n)}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Styled page with the logo 'Acme', a description, and login link.@@",
+      "alt": "Styled page with the logo 'Acme', a description, and login link.",
+      "rawAlt": "Styled page with the logo 'Acme', a description, and login link.",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fhome-page-with-tailwind.png&w=1920&q=75",
+      "raw": "![Styled page with the logo 'Acme', a description, and login link.](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fhome-page-with-tailwind.png&w=1920&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Styled page with the logo 'Acme', a description, and login link."
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# CSS Styling",
+        "text": "CSS Styling",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Global styles",
+        "text": "Global styles",
+        "hasEmptyLink": false,
+        "line": 13
+      },
+      {
+        "level": 2,
+        "rawLine": "## Tailwind",
+        "text": "Tailwind",
+        "hasEmptyLink": false,
+        "line": 37
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 63
+      },
+      {
+        "level": 2,
+        "rawLine": "## CSS Modules",
+        "text": "CSS Modules",
+        "hasEmptyLink": false,
+        "line": 87
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 109
+      },
+      {
+        "level": 2,
+        "rawLine": "## Using the `clsx` library to toggle class names",
+        "text": "Using the `clsx` library to toggle class names",
+        "hasEmptyLink": false,
+        "line": 127
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 142
+      },
+      {
+        "level": 2,
+        "rawLine": "## Other styling solutions",
+        "text": "Other styling solutions",
+        "hasEmptyLink": false,
+        "line": 160
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "clsx",
+      "/app/ui",
+      "global.css",
+      "global.css",
+      "/app/layout.tsx",
+      "global.css",
+      "global.css",
+      "@tailwind",
+      "/app/ui/global.css",
+      "\"text-blue-500\"",
+      "<h1>",
+      "create-next-app",
+      "yes",
+      "/app/page.tsx",
+      "/app/page.tsx",
+      "<p>",
+      "/app/page.tsx",
+      "/app/page.tsx",
+      "A yellow star",
+      "A blue triangle",
+      "A black triangle",
+      "A red circle",
+      "/app/ui",
+      "home.module.css",
+      "/app/ui/home.module.css",
+      "/app/page.tsx",
+      "<div>",
+      "styles.shape",
+      "/app/page.tsx",
+      "Increase the global scope of CSS classes, making them easier to manage across different files.",
+      "Provide a way to make CSS classes locally scoped to components by default, reducing the risk of styling conflicts.",
+      "clsx",
+      "InvoiceStatus",
+      "status",
+      "'pending'",
+      "'paid'",
+      "'paid'",
+      "'pending'",
+      "clsx",
+      "/app/ui/invoices/status.tsx",
+      "status.tsx",
+      "pagination.tsx",
+      "table.tsx",
+      "status.tsx",
+      "nav-links.tsx",
+      "table.tsx",
+      ".css",
+      ".scss"
+    ],
+    "urls": [
+      "https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layouts",
+      "https://tailwindcss.com/",
+      "https://tailwindcss.com/docs/utility-first",
+      "https://nextjs.org/docs/app/getting-started/css#css-modules",
+      "https://www.npmjs.com/package/clsx",
+      "https://github.com/lukeed/clsx",
+      "https://github.com/vercel/styled-jsx",
+      "https://github.com/vercel/next.js/tree/canary/examples/with-styled-components",
+      "https://github.com/vercel/next.js/tree/canary/examples/with-emotion",
+      "https://nextjs.org/docs/app/building-your-application/styling"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 6108,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Styled page with the logo 'Acme', a description, and login link."
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# CSS Styling",
+          "text": "CSS Styling",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Global styles",
+          "text": "Global styles",
+          "hasEmptyLink": false,
+          "line": 13
+        },
+        {
+          "level": 2,
+          "rawLine": "## Tailwind",
+          "text": "Tailwind",
+          "hasEmptyLink": false,
+          "line": 37
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 63
+        },
+        {
+          "level": 2,
+          "rawLine": "## CSS Modules",
+          "text": "CSS Modules",
+          "hasEmptyLink": false,
+          "line": 87
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 109
+        },
+        {
+          "level": 2,
+          "rawLine": "## Using the `clsx` library to toggle class names",
+          "text": "Using the `clsx` library to toggle class names",
+          "hasEmptyLink": false,
+          "line": 127
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 142
+        },
+        {
+          "level": 2,
+          "rawLine": "## Other styling solutions",
+          "text": "Other styling solutions",
+          "hasEmptyLink": false,
+          "line": 160
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "clsx",
+        "/app/ui",
+        "global.css",
+        "global.css",
+        "/app/layout.tsx",
+        "global.css",
+        "global.css",
+        "@tailwind",
+        "/app/ui/global.css",
+        "\"text-blue-500\"",
+        "<h1>",
+        "create-next-app",
+        "yes",
+        "/app/page.tsx",
+        "/app/page.tsx",
+        "<p>",
+        "/app/page.tsx",
+        "/app/page.tsx",
+        "A yellow star",
+        "A blue triangle",
+        "A black triangle",
+        "A red circle",
+        "/app/ui",
+        "home.module.css",
+        "/app/ui/home.module.css",
+        "/app/page.tsx",
+        "<div>",
+        "styles.shape",
+        "/app/page.tsx",
+        "Increase the global scope of CSS classes, making them easier to manage across different files.",
+        "Provide a way to make CSS classes locally scoped to components by default, reducing the risk of styling conflicts.",
+        "clsx",
+        "InvoiceStatus",
+        "status",
+        "'pending'",
+        "'paid'",
+        "'paid'",
+        "'pending'",
+        "clsx",
+        "/app/ui/invoices/status.tsx",
+        "status.tsx",
+        "pagination.tsx",
+        "table.tsx",
+        "status.tsx",
+        "nav-links.tsx",
+        "table.tsx",
+        ".css",
+        ".scss"
+      ],
+      "urls": [
+        "https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layouts",
+        "https://tailwindcss.com/",
+        "https://tailwindcss.com/docs/utility-first",
+        "https://nextjs.org/docs/app/getting-started/css#css-modules",
+        "https://www.npmjs.com/package/clsx",
+        "https://github.com/lukeed/clsx",
+        "https://github.com/vercel/styled-jsx",
+        "https://github.com/vercel/next.js/tree/canary/examples/with-styled-components",
+        "https://github.com/vercel/next.js/tree/canary/examples/with-emotion",
+        "https://nextjs.org/docs/app/building-your-application/styling"
+      ]
+    }
+  ]
+}

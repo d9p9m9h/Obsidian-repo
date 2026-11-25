@@ -1,0 +1,21 @@
+- custom font | KEEP | custom font | စနစ်မူရင်းမဟုတ်သော Google Fonts ကဲ့သို့ font များ
+- hero image | KEEP | hero image | စာမျက်နှာ၏ အဓိက မျက်နှာစာပုံ
+- performance | MY+EN | စွမ်းဆောင်ရည် (performance) | Website/Application စွမ်းဆောင်ရည်
+- Cumulative Layout Shift | KEEP | Cumulative Layout Shift | Google Core Web Vitals တိုင်းတာချက် နာမည်
+- layout shift | KEEP | layout shift | Element များ မမျှော်လင့်ဘဲ နေရာရွေ့သွားခြင်း
+- metric | MY+EN | တိုင်းတာချက် (metric) | စွမ်းဆောင်ရည် တိုင်းတာသည့် စံနှုန်း
+- user experience | MY+EN | အသုံးပြုသူအတွေ့အကြုံ (user experience) | User ၏ အသုံးပြုရမှု အတွေ့အကြုံ
+- fallback font | KEEP | fallback font | Custom font load မပြီးမီ အစားထိုးပြသည့် font
+- system font | KEEP | system font | စက်/OS တွင် မူရင်းပါဝင်သည့် font
+- build time | KEEP | build time | Application ကို build လုပ်ချိန်
+- runtime | KEEP | runtime | Application ကို run နေချိန်
+- network request | KEEP | network request | Server သို့ ပေးပို့သော network တောင်းဆိုမှု
+- subset | KEEP | subset | Font တစ်ခုထဲမှ လိုအပ်သော စာလုံးအစုအဝေး (ဥပမာ latin)
+- dev tools | KEEP | dev tools | Browser developer tools
+- font weight | KEEP | font weight | စာလုံးအထူအပါး (ဥပမာ 400, 700)
+- responsive | KEEP | responsive | Screen အရွယ်အစားအလိုက် လိုက်လျောညီထွေ ပြောင်းလဲနိုင်မှု
+- viewport | KEEP | viewport | Browser တွင် လက်ရှိမြင်နေရသော မျက်နှာပြင်ဧရိယာ
+- lazy load / lazy loading | KEEP | lazy load / lazy loading | Viewport ထဲ ဝင်လာမှ load လုပ်ခြင်း
+- aspect ratio | KEEP | aspect ratio | ပုံ၏ အလျားနှင့် အနံ အချိုးအစား
+- DOM | KEEP | DOM | Document Object Model
+- WebP / AVIF | KEEP | WebP / AVIF | ခေတ်မီပုံ file format များ

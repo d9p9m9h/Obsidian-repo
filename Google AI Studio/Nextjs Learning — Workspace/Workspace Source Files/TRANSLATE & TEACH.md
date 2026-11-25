@@ -185,8 +185,8 @@ CONTINUE
 
 ```
 MODE: TEACH
-CHAPTER: 07
-SOURCE: https://nextjs.org/learn/dashboard-app/fetching-data
+CHAPTER: 0
+SOURCE: 
 ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
 ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
 ```
@@ -292,3 +292,114 @@ version: 0.1
 3. စစ်ကြည့်ရမယ့်အချက်: code တစ်လုံးမှ ပြောင်းမပြောင်း၊ quiz အဖြေ မထည့်ခဲ့ဘူးလား၊ heading ပုံစံ၊ ဖြတ်ကျမကျ၊ မြန်မာစာ register။
 
 ပြီးရင် **preprocess/validate script** ကို ဒီ placeholder protocol နဲ့ ကိုက်အောင် ရေးပေးနိုင်ပါတယ်။ ဥပမာ `@@CODE_n@@` အစားထိုး၊ section အလိုက်ခွဲ၊ `<!-- AFTER: -->` callout ပြန်ထည့်၊ code block တူ/မတူ စစ်တာမျိုးပါ။ ဘယ်ဟာကို အရင်လိုချင်လဲ?
+
+---
+
+## အစအဆုံး Process အစဉ်လိုက်
+တစ်ခုချင်း စိတ်ရှုပ်မနေဘဲ လိုက်လုပ်ရုံပဲ ဖြစ်အောင် **အစအဆုံး Process အစဉ်လိုက်** စီပေးထားပါတယ်။
+
+---
+
+### အပိုင်း (၁) — တစ်ကြိမ်သာ လုပ်ရမယ့် ပြင်ဆင်မှု (One-Time Setup)
+
+1. **Folder တည်ဆောက်ပါ** (`nextjs-myanmar/` ထဲမှာ VS Code ဖွင့်ပါ):
+   - `chapters/` ဖိုဒါထဲ မူရင်း `.md` ၁၅ ဖိုင် ထည့်ပါ။
+   - `01`, `02`, `03` ဖိုင် ၃ ခုထဲက အပေါ်မှာ စစ်ပေးထားတဲ့ Code block newline နဲ့ URL အမှားလေးတွေ ပြင်ထားပါ *(Chapter 04–15 က ပြင်စရာမလိုပါ)*။
+   - `pipeline.mjs` (v2) နဲ့ `_glossary.md` ကို `nextjs-myanmar/` ထဲ ထည့်သိမ်းပါ။
+2. **AI Studio Setting ပြင်ပါ**:
+   - `TRANSLATE & TEACH.md` အပိုင်း (၁) က System Instructions ကို AI Studio **System Instructions** မှာ ထည့်ပါ။ *(အောက်ဆုံး `# STYLE SAMPLES` မှာ Turn 1 က ရတဲ့ နမူနာ ၃ ခု ထည့်ပေးလို့ ရပါတယ်။)*
+   - Tools (Google Search, URL Context, Code Execution) အကုန် **ပိတ်** ထားပါ။
+
+---
+
+### အပိုင်း (၂) — Chapter တစ်ခုချင်းစီအတွက် လုပ်ရမယ့် Process (ဥပမာ Chapter 07)
+
+#### Step 1: `preprocess` (မူရင်းဖိုင်ကို Prompt အဖြစ် ပြောင်း)
+VS Code Terminal မှာ Run ပါ:
+```bash
+node pipeline.mjs preprocess "chapters/.md" --out ./work/ch0
+```
+- `./work/ch07/` ထဲမှာ **`prompt-part-1.txt`** (ဖိုင်ရှည်ရင် `prompt-part-2.txt` ပါ) ထွက်လာပါမယ်။
+
+#### Step 2: AI Studio မှာ ဘာသာပြန် (`MODE: TRANSLATE`)
+1. Chat အသစ်တစ်ခု ဖွင့်ပြီး **`_glossary.md`** ကို Attach တင်ပါ။
+2. `prompt-part-1.txt` ထဲက စာအကုန် Copy → Paste လုပ်ပြီး Run ပါ။
+3. AI ထုတ်ပေးတဲ့ ````markdown` block ကို Copy နှိပ်ပြီး `./work/ch07/out-part-1.md` အဖြစ် သိမ်းပါ။
+   - *(ဖြတ်ကျသွားပြီး `<!-- TRUNCATED-AFTER: ... -->` ပါလာရင် `CONTINUE` ပို့ပြီး ဆက်ထုတ်ယူပါ။)*
+   - *(`prompt-part-2.txt` ရှိသေးရင် Chat အတူတူမှာပဲ ဆက်ထည့်ပြီး `out-part-2.md` အဖြစ် သိမ်းပါ။)*
+
+#### Step 3: ဘာသာပြန် စစ်ဆေးခြင်း (`validate-translate`)
+```bash
+# ၁ ပိုင်းတည်းဆိုရင်:
+node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/meta.json --glossary _glossary.md
+
+# ၂ ပိုင်းခွဲထားရင် ပေါင်းစစ်ရန်:
+node pipeline.mjs validate-translate ./work/ch0/out-part-1.md ./work/ch0/out-part-2.md --meta ./work/ch0/meta.json --glossary _glossary.md
+```
+- `PASS` ဖြစ်ရင် Step 4 သွားပါ။ `[ERROR]` ပြရင် ပြတဲ့လိုင်းကို ပြင်ပြီး ပြန်စစ်ပါ။
+
+#### Step 4: Code Block နဲ့ Image ပြန်ထည့်ခြင်း (`restore`)
+```bash
+node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json --out ./translated/0.md --fold-solutions
+```
+*(2 parts ဆိုရင် `out-part-1.md out-part-2.md` နှစ်ဖိုင်လုံး ဆက်ရေးပေးပါ။ Solution toggle ကို Obsidian callout အဖြစ် တစ်ခါတည်း ခေါက်သိမ်းချင်ရင် နောက်ဆုံးမှာ `--fold-solutions` ထည့်နိုင်ပါတယ်။)*
+- ဒီအဆင့်မှာ `./translated/07-fetching-data.md.new-terms.md` ထွက်လာရင် ဝေါဟာရအသစ်တွေကို `_glossary.md` ထဲ မှတ်ထားပါ။
+
+#### Step 5: AI Studio မှာ ရှင်းလင်းချက် Callout ထုတ် (`MODE: TEACH`)
+1. **ခုနက ဘာသာပြန်ခဲ့တဲ့ Chat အတူတူ** ထဲမှာပဲ `TRANSLATE & TEACH.md` အပိုင်း (၂) က `MODE: TEACH` prompt ကို Paste လုပ်ပြီး Run ပါ:
+   ```text
+   MODE: TEACH
+   CHAPTER: 0
+   SOURCE: 
+   ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
+   ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
+   ```
+2. ထွက်လာတဲ့ ````markdown` block ကို Copy နှိပ်ပြီး `./work/ch0/teach.md` အဖြစ် သိမ်းပါ။
+
+#### Step 6: Callout စစ်ပြီး ပေါင်းထည့်ခြင်း (`validate-teach` + `inject-teach`)
+```bash
+node pipeline.mjs validate-teach ./work/ch0/teach.md --translated ./translated/0.md
+```
+```bash
+node pipeline.mjs inject-teach ./translated/0.md --teach ./work/ch0/teach.md --out ./obsidian/0.md
+```
+
+#### Step 7: နောက်ဆုံး စိတ်ချရအောင် Code Block စစ် (`check-code`)
+```bash
+node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
+```
+- `PASS` ပြပြီဆိုရင် `./obsidian/0.md` ကို Obsidian Vault ထဲ ထည့်ဖတ်လို့ ရပါပြီ!
+
+---
+
+```bash
+node pipeline.mjs preprocess "chapters/.md" --out ./work/ch0
+```
+```bash
+# ၁ ပိုင်းတည်းဆိုရင်:
+node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/meta.json --glossary _glossary.md
+
+# ၂ ပိုင်းခွဲထားရင် ပေါင်းစစ်ရန်:
+node pipeline.mjs validate-translate ./work/ch0/out-part-1.md ./work/ch0/out-part-2.md --meta ./work/ch0/meta.json --glossary _glossary.md
+```
+```bash
+node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json --out ./translated/0.md --fold-solutions
+```
+
+   ```text
+   MODE: TEACH
+   CHAPTER: 0
+   SOURCE: 
+   ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
+   ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
+   ```
+
+```bash
+node pipeline.mjs validate-teach ./work/ch0/teach.md --translated ./translated/0.md
+```
+```bash
+node pipeline.mjs inject-teach ./translated/0.md --teach ./work/ch0/teach.md --out ./obsidian/0.md
+```
+```bash
+node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
+```
