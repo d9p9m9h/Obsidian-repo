@@ -1775,3 +1775,30 @@ node pipeline.mjs preprocess "07 Fetching Data.md" --out ./work/ch07
 *(အခု CLI မှာ `--chapter`, `--title`, `--source` ထည့်ရိုက်စရာတောင် မလိုတော့ဘဲ Auto ဖတ်ပေးပါလိမ့်မယ်!)*
 
 Chapter 07 ကို `preprocess` Run ကြည့်လို့ ရပြီဆိုရင် Output ဘယ်လိုထွက်လာလဲ၊ ဒါမှမဟုတ် `_glossary.md` ကို အပြီးသတ် ညှိချင်သေးလား ပြောပါ!
+
+---
+**ဟုတ်ကဲ့၊ အဲဒီ Folder ထဲမှာ VS Code Terminal ဖွင့်ပြီး Run တာ အလွယ်ဆုံးပါ။**
+
+ဒါပေမယ့် Path ပေးတတ်ရင် ဖိုင်အားလုံး တစ်နေရာတည်း ပုံထည့်စရာမလိုဘဲ အောက်ကလို Folder ခွဲထားရင် မူရင်းဖိုင်တွေနဲ့ ထွက်လာမယ့် Output တွေ မရောတော့ဘဲ အသပ်ရပ်ဆုံး ဖြစ်ပါတယ်:
+
+```text
+nextjs-myanmar/          <-- VS Code နဲ့ ဒီ Folder ကို ဖွင့်ပြီး Terminal ထဲ Run ပါ
+├── chapters/            <-- မူရင်း English .md ဖိုင် ၁၅ ခု ထည့်ထားပါ
+├── work/                <-- preprocess နဲ့ AI output တွေ (Script က အလိုလို ဆောက်ပေးမယ်)
+├── translated/          <-- restore ပြီးသား ဘာသာပြန်ဖိုင်များ
+├── obsidian/            <-- inject-teach ပြီးသား Obsidian ထဲ ထည့်မယ့် ဖိုင်များ
+├── _glossary.md
+└── pipeline.mjs
+```
+
+### Run ရမယ့် နည်းလမ်း
+1. **Folder ခွဲထားရင် (`nextjs-myanmar/` ထဲကနေ Run)**:
+   ```bash
+   node pipeline.mjs preprocess "chapters/07 Fetching Data.md" --out ./work/ch07
+   ```
+2. **မူရင်းဖိုင် ၁၅ ခုရှိတဲ့ Folder ထဲမှာပဲ `pipeline.mjs` ကို တိုက်ရိုက်ထည့် Run ရင်**:
+   ```bash
+   node pipeline.mjs preprocess "07 Fetching Data.md" --out ./work/ch07
+   ```
+
+*(သတိပြုရန် — ဖိုင်နာမည်တွေမှာ Space ပါနေလို့ `"..."` quotes ထဲ ထည့်ပေးဖို့ မမေ့ပါနဲ့။)*
