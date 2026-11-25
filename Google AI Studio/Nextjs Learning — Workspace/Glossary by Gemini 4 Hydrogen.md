@@ -2,12 +2,12 @@
 
 | English | Decision | မြန်မာ | မှတ်ချက်/URL | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| Ebook | MY+EN | Ebook (ဒစ်ဂျစ်တယ်စာအုပ်) | ပုံနှိပ်မှတ်တမ်းတွင် တွေ့ရ / URL: မတွေ့ | proposed |
+| Ebook | KEEP English | Ebook | ပုံနှိပ်မှတ်တမ်းတွင် တွေ့ရ / URL: မတွေ့ | proposed |
 | License | မြန်မာ | လိုင်စင် | CC-BY-NC-SA အတွက် သုံး / https://creativecommons.org/licenses/by-nc-sa/4.0 | proposed |
-| Code | မြန်မာ | ကုဒ် | ကုဒ်နမူနာ GitHub / https://github.com/eimg/rsd25 | proposed |
-| Folder | မြန်မာ | ဖိုဒါ | Directory အစား သုံး / URL: မတွေ့ | proposed |
-| File | မြန်မာ | ဖိုင် | URL: မတွေ့ | proposed |
-| Project | မြန်မာ | ပရောဂျက် | URL: မတွေ့ | proposed |
+| Code | KEEP English | Code | Code နမူနာ GitHub / https://github.com/eimg/rsd25 | proposed |
+| Folder | KEEP English | Folder | Folder နဲ့ Directory အခြေနေပေါ် မူတည်ပြီး သုံး / URL: မတွေ့ | proposed |
+| File | KEEP English | File | URL: မတွေ့ | proposed |
+| Project | KEEP English | Project | URL: မတွေ့ | proposed |
 | JavaScript Runtime | KEEP English | JavaScript Runtime | Node, Deno, Bun ရှင်းလင်းချက် / URL: မတွေ့ | proposed |
 | Node | KEEP English | Node | JavaScript Runtime / https://nodejs.org/ | proposed |
 | Deno | KEEP English | Deno | Modern Runtime / https://deno.com/ | proposed |
@@ -82,9 +82,9 @@
 | Storybook | KEEP English | Storybook | UI Component စမ်းသပ်မှု / https://storybook.js.org | proposed |
 | Framer Motion / React Native Reanimated | KEEP English | Framer Motion / React Native Reanimated | Animation Libraries / https://www.framer.com/motion/ , https://docs.swmansion.com/react-native-reanimated/ | proposed |
 | TMDB | KEEP English | TMDB | Movie API / https://www.themoviedb.org/ | proposed |
-| Button | MY+EN | Button / ခလုပ် | နှစ်မျိုးလုံး ရောသုံး / URL: မတွေ့ | proposed |
-| Link | MY+EN | Link / လင့် | URL ကို "လိပ်စာ" ဟုလည်း သုံး / URL: မတွေ့ | proposed |
-| Font | မြန်မာ | ဖွန့် / ဖောင့် | ဖွန့်ဖိုင် ဟု အသံဖလှယ်သုံး / URL: မတွေ့ | proposed |
+| Button | EN | Button | န| proposed |
+| Link | EN+MY | Link | URL ကို "URL လိပ်စာ" ဟုလည်း သုံး / URL: မတွေ့ | proposed |
+| Font | KEEP English | Font | Font ဟု အသံဖလှယ်သုံး / URL: မတွေ့ | proposed |
 | GitHub Repo | KEEP English | Repo | Chapter 8 source: https://github.com/eimg/rsd25/tree/main/chapter-8/ | proposed |
 
 ## 2. စာရေးပုံစံ (Register)
