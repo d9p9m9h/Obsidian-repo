@@ -64,7 +64,21 @@ For this project, we've provided some placeholder data in `app/lib/placeholder-d
 /app/lib/placeholder-data.ts
 
 ```
-const invoices = [  {    customer_id: customers[0].id,    amount: 15795,    status: 'pending',    date: '2022-12-06',  },  {    customer_id: customers[1].id,    amount: 20348,    status: 'pending',    date: '2022-11-14',  },  // ...];
+const invoices = [
+  {
+    customer_id: customers[0].id,
+    amount: 15795,
+    status: 'pending',
+    date: '2022-12-06',
+  },
+  {
+    customer_id: customers[1].id,
+    amount: 20348,
+    status: 'pending',
+    date: '2022-11-14',
+  },
+  // ...
+];
 ```
 
 In the chapter on [setting up your database](https://nextjs.org/learn/dashboard-app/setting-up-your-database), you'll use this data to _seed_ your database (populate it with some initial data).
@@ -80,7 +94,15 @@ For now, take a look at the `/app/lib/definitions.ts` file. Here, we manually de
 /app/lib/definitions.ts
 
 ```
-export type Invoice = {  id: string;  customer_id: string;  amount: number;  date: string;  // In TypeScript, this is called a string union type.  // It means that the "status" property can only be one of the two strings: 'pending' or 'paid'.  status: 'pending' | 'paid';};
+export type Invoice = {
+  id: string;
+  customer_id: string;
+  amount: number;
+  date: string;
+  // In TypeScript, this is called a string union type.
+  // It means that the "status" property can only be one of the two strings: 'pending' or 'paid'.
+  status: 'pending' | 'paid';
+};
 ```
 
 By using TypeScript, you can ensure you don't accidentally pass the wrong data format to your components or database, like passing a `string` instead of a `number` to invoice `amount`.

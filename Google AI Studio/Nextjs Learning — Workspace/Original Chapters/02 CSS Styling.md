@@ -5,13 +5,13 @@
 Currently, your home page doesn't have any styles. Let's look at the different ways you can style your Next.js application.
 
 In this chapter...
-- Here are the topics we'll cover
+Here are the topics we'll cover
 
-- How to add a global CSS file to your application.
+How to add a global CSS file to your application.
 
-- Two different ways of styling: Tailwind and CSS modules.
+Two different ways of styling: Tailwind and CSS modules.
 
-- How to conditionally add class names with the `clsx` utility package.
+How to conditionally add class names with the `clsx` utility package.
 
 ## Global styles[](https://nextjs.org/learn/dashboard-app/css-styling#global-styles)
 
@@ -24,7 +24,20 @@ Add global styles to your application by navigating to `/app/layout.tsx` and imp
 /app/layout.tsx
 
 ```
-import '@/app/ui/global.css'; export default function RootLayout({  children,}: {  children: React.ReactNode;}) {  return (    <html lang="en">      <body>{children}</body>    </html>  );}
+// /app/layout.tsx
+import '@/app/ui/global.css';
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
 ```
 
 With the development server still running, save your changes and preview them in the browser. Your home page should now look like this:
@@ -38,7 +51,10 @@ If you take a look inside `global.css`, you'll notice some `@tailwind` directive
 `/app/ui/global.css`
 
 ```
-@tailwind base;@tailwind components;@tailwind utilities;
+/* /app/ui/global.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 ```
 
 ## Tailwind[](https://nextjs.org/learn/dashboard-app/css-styling#tailwind)
@@ -60,7 +76,19 @@ If you look at `/app/page.tsx`, you'll see that we're using Tailwind classes in 
 `/app/page.tsx`
 
 ```
-import AcmeLogo from '@/app/ui/acme-logo';import { ArrowRightIcon } from '@heroicons/react/24/outline';import Link from 'next/link'; export default function Page() {  return (    // These are Tailwind classes:    <main className="flex min-h-screen flex-col p-6">      <div className="flex h-20 shrink-0 items-end rounded-lg bg-blue-500 p-4 md:h-52">    // ...  )}
+// /app/page.tsx (Tailwind example)
+import AcmeLogo from '@/app/ui/acme-logo';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+
+export default function Page() {
+  return (
+    // These are Tailwind classes:
+    <main className="flex min-h-screen flex-col p-6">
+      <div className="flex h-20 shrink-0 items-end rounded-lg bg-blue-500 p-4 md:h-52">
+    // ...
+  )
+}
 ```
 
 Don't worry if this is your first time using Tailwind. To save time, we've already styled all the components you'll be using.
@@ -70,7 +98,10 @@ Let's play with Tailwind! Copy the code below and paste it above the `<p>` eleme
 `/app/page.tsx`
 
 ```
-<div  className="relative w-0 h-0 border-l-[15px] border-r-[15px] border-b-[26px] border-l-transparent border-r-transparent border-b-black"/>
+// /app/page.tsx (triangle div)
+<div
+  className="relative w-0 h-0 border-l-[15px] border-r-[15px] border-b-[26px] border-l-transparent border-r-transparent border-b-black"
+/>
 ```
 
 ### It’s time to take a quiz!
@@ -108,7 +139,14 @@ Inside `/app/ui`, create a new file called `home.module.css` and add the followi
 `/app/ui/home.module.css`
 
 ```
-.shape {  height: 0;  width: 0;  border-bottom: 30px solid black;  border-left: 20px solid transparent;  border-right: 20px solid transparent;}
+/* /app/ui/home.module.css */
+.shape {
+  height: 0;
+  width: 0;
+  border-bottom: 30px solid black;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+}
 ```
 
 Then, inside your `/app/page.tsx` file import the styles and replace the Tailwind class names from the `<div>` you've added with `styles.shape`:
@@ -116,7 +154,19 @@ Then, inside your `/app/page.tsx` file import the styles and replace the Tailwin
 `/app/page.tsx`
 
 ```
-import AcmeLogo from '@/app/ui/acme-logo';import { ArrowRightIcon } from '@heroicons/react/24/outline';import Link from 'next/link';import styles from '@/app/ui/home.module.css'; export default function Page() {  return (    <main className="flex min-h-screen flex-col p-6">      <div className={styles.shape} />    // ...  )}
+// /app/page.tsx (CSS modules)
+import AcmeLogo from '@/app/ui/acme-logo';
+import { ArrowRightIcon } from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import styles from '@/app/ui/home.module.css';
+
+export default function Page() {
+  return (
+    <main className="flex min-h-screen flex-col p-6">
+      <div className={styles.shape} />
+    // ...
+  )
+}
 ```
 
 Save your changes and preview them in the browser. You should see the same shape as before.
@@ -155,7 +205,22 @@ You can use `clsx` to conditionally apply the classes, like this:
 `/app/ui/invoices/status.tsx`
 
 ```
-import clsx from 'clsx'; export default function InvoiceStatus({ status }: { status: string }) {  return (    <span      className={clsx(        'inline-flex items-center rounded-full px-2 py-1 text-sm',        {          'bg-gray-100 text-gray-500': status === 'pending',          'bg-green-500 text-white': status === 'paid',        },      )}    >    // ...)}
+// /app/ui/invoices/status.tsx
+import clsx from 'clsx';
+
+export default function InvoiceStatus({ status }: { status: string }) {
+  return (
+    <span
+      className={clsx(
+        'inline-flex items-center rounded-full px-2 py-1 text-sm',
+        {
+          'bg-gray-100 text-gray-500': status === 'pending',
+          'bg-green-500 text-white': status === 'paid',
+        },
+      )}
+    >
+    // ...
+)}
 ```
 
 ### It’s time to take a quiz!
