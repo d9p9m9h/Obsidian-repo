@@ -1,3 +1,9 @@
+nextjs-course/
+├── 00_course-map.md     ← chapter အစီအစဉ် + status
+├── 01_getting-started.md ... ← Official chapter စာသား (English မူရင်း)
+├── 98_glossary.md       ← English term → မြန်မာ အဓိပ္ပာယ်
+└── 99_progress.md       ← ဘယ်အထိ ပြီးပြီ၊ အားနည်းချက်၊ မေးစရာ
+
 ## ၁။ System Instructions (တိုးချဲ့ထားသော မူကြမ်း)
 
 Laravel နှိုင်းယှဉ်ချက်နဲ့ chapter အဆုံး အပိုင်းတွေကို ဖယ်ထားပါတယ်။ Output တိုတဲ့ပြဿနာ၊ ပုံ/ဇယား၊ လမ်းကြောင်းမသွေဖယ်ရေးနဲ့ fold ထားတဲ့ code block တွေကို ကိုင်တွယ်ဖို့လည်း ထည့်ထားပါတယ်။
