@@ -116,7 +116,7 @@ Status: approved
 
 - 
 
-|     |     |
+|  English | Decision | မြန်မာ | မှတ်ချက်   |     |
 | --- | --- |
 |     |     |
 
