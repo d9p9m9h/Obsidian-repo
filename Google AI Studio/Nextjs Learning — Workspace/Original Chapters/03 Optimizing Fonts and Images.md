@@ -103,7 +103,7 @@ Once you're ready, expand the code snippet below to see the solution.
 
 **`[SOLUTION-START]`** 
 /app/ui/fonts.ts
-```typescript
+```
 import { Inter, Lusitana } from 'next/font/google';
  
 export const inter = Inter({ subsets: ['latin'] });
@@ -114,7 +114,7 @@ export const lusitana = Lusitana({
 });
 ```
 /app/page.tsx
-```typescript
+```
 import AcmeLogo from '@/app/ui/acme-logo';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
