@@ -1,4 +1,4 @@
-[Chapter 3](https://nextjs.org/learn/dashboard-app/css-styling)
+[Chapter 3](https://nextjs.org/learn/dashboard-app/optimizing-fonts-images)
 
 # Optimizing Fonts and Images
 
@@ -94,6 +94,12 @@ You can also add fonts to specific elements of your application.
 Now it's your turn! In your `fonts.ts` file, import a secondary font called `Lusitana` and pass it to the `<p>` element in your `/app/page.tsx` file. In addition to specifying a subset like you did before, you should also specify different font **weights**. For example, `400` (normal) and `700` (bold).
 
 Once you're ready, expand the code snippet below to see the solution.
+> **Hints:**
+> 
+> - If you're unsure what weight options to pass to a font, check the TypeScript errors in your code editor.
+> - Visit the [Google Fonts](https://fonts.google.com/) website and search for `Lusitana` to see what options are available.
+> - See the documentation for [adding multiple fonts](https://nextjs.org/docs/app/building-your-application/optimizing/fonts#using-multiple-fonts) and the [full list of options](https://nextjs.org/docs/app/api-reference/components/font#font-function-arguments).
+
 
 **`[SOLUTION-START]`** 
 /app/ui/fonts.ts
@@ -131,13 +137,6 @@ export default function Page() {
 }
 ```
 **`[SOLUTION-END]`**
-
-
-> **Hints:**
-> 
-> - If you're unsure what weight options to pass to a font, check the TypeScript errors in your code editor.
-> - Visit the [Google Fonts](https://fonts.google.com/) website and search for `Lusitana` to see what options are available.
-> - See the documentation for [adding multiple fonts](https://nextjs.org/docs/app/building-your-application/optimizing/fonts#using-multiple-fonts) and the [full list of options](https://nextjs.org/docs/app/api-reference/components/font#font-function-arguments).
 
 Finally, the `<AcmeLogo />` component also uses Lusitana. It was commented out to prevent errors, you can now uncomment it:
 
