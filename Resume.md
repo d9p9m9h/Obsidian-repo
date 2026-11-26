@@ -1,5 +1,4 @@
-```
-# DEPAR MIN HTET
+```# DEPAR MIN HTET
 
 **Entry-Level Web Developer**
 
@@ -10,21 +9,23 @@ GitHub: https://github.com/d9p9m9h
 
 ## PROFESSIONAL SUMMARY
 
-Entry-level Web Developer with practical training in web development using PHP, Laravel, JavaScript, and modern web technologies. Familiar with building web applications, working with databases, and using Git and GitHub. Currently expanding skills in React, TypeScript, Next.js, and PostgreSQL through hands-on learning and project development.
+Entry-level Web Developer with practical training in web development using PHP, Laravel, JavaScript, and modern web technologies. Familiar with building web applications, working with databases, and using Git and GitHub. Currently expanding skills in React, TypeScript, Next.js, and Tailwind CSS through hands-on learning and project development.
 
 ## TECHNICAL SKILLS
 
-**Web Technologies:** HTML, CSS, JavaScript, Typescript 
+**Web Technologies:** HTML, CSS, JavaScript
 
 **Backend & Frameworks:** PHP, Laravel, Blade
 
-**Frontend & Mobile:** React, Next.js, Bootstrap, Tailwind CSS
+**Frontend & Styling:** Bootstrap
 
 **Databases:** MySQL
 
 **Tools & Platforms:** Git, GitHub, Vercel, Neon
 
 **AI-Assisted Development:** Prompt Engineering, AI-Assisted Development (Vibe Coding)
+
+**Currently Learning:** TypeScript, React, Next.js, Tailwind CSS
 
 ## PROJECTS
 
@@ -69,10 +70,11 @@ Certificate of Competence — 04 December 2023
 
 **B.E.H.S. (2), Tharketa**
 
-High School education attended.
+High School Studies
 
 ## LANGUAGES
 
 - Burmese — Native
 - English — Reading and Writing: able to work with technical documentation. Listening and Speaking: developing.
+
 ```
