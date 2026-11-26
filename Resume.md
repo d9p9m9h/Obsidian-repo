@@ -58,12 +58,6 @@ Certificate of Completion — 07 March 2026
 
 Topics included: Web Standards, JavaScript, React, PHP, Laravel, Blade, and Bootstrap.
 
-### Professional Web Developer Course 1
-
-**Fairway Technology**
-
-Completed training in  No certificate issued.
-
 ### PC Hardware Engineering
 
 **Myanmar IT Academy**
