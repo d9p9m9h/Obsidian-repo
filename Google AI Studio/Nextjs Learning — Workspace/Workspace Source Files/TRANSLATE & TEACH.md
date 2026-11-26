@@ -413,6 +413,10 @@ node pipeline.mjs validate-translate ./work/ch/out-part-1.md ./work/ch/out-part-
 node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --out ./translated/.md --fold-solutions
 ```
 
+```bash
+node pipeline.mjs restore ./work/ch/out-part-1.md ./work/ch/out-part-2.md ./work/ch/out-part-3.md --meta ./work/ch/meta.json --out ./translated/.md --fold-solutions
+```
+
    ```text
    MODE: TEACH
    CHAPTER: 

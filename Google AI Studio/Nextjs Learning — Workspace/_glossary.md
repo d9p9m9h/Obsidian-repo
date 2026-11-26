@@ -244,6 +244,41 @@ Status: approved
 - argument | KEEP | argument | Function ထဲသို့ ထည့်ပေးသော တန်ဖိုး
 - database secrets | MY+EN | database လျှို့ဝှက်အချက်အလက် (database secrets) | Database ချိတ်ဆက်မှုဆိုင်ရာ လျှို့ဝှက်အချက်အလက်များ
 - transition | KEEP | transition | Page/UI တစ်ခုမှ တစ်ခုသို့ ကူးပြောင်းမှု
+- API endpoint | KEEP | API endpoint | Server API လမ်းကြောင်း
+- security | MY+EN | လုံခြုံရေး (security) | Application လုံခြုံရေး
+- encrypted closures | KEEP | encrypted closures | Server Actions လုံခြုံရေး feature
+- strict input checks | MY+EN | တင်းကျပ်တဲ့ input စစ်ဆေးမှု (strict input checks) | Server Actions လုံခြုံရေး feature
+- error message hashing | KEEP | error message hashing | Server Actions လုံခြုံရေး feature
+- host restrictions | MY+EN | host ကန့်သတ်ချက် (host restrictions) | Server Actions လုံခြုံရေး feature
+- progressive enhancement | KEEP | progressive enhancement | JavaScript load မပြီးမီကတည်းက အလုပ်လုပ်နိုင်စွမ်း
+- type validation | KEEP | type validation | Data type မှန်မမှန် စစ်ဆေးခြင်း
+- dynamic route segment | KEEP | dynamic route segment | ID ကဲ့သို့ ပြောင်းလဲနိုင်သော route အပိုင်း
+- best practices | MY+EN | အကောင်းဆုံး နည်းလမ်းများ (best practices) | အကြံပြုထားသည့် စံနှုန်းနည်းလမ်းများ
+- submit | KEEP | submit (submit လုပ်) | Form ပေးပို့ခြင်း
+- feature | KEEP | feature | လုပ်ဆောင်ချက်/အင်္ဂါရပ်
+- route segment | KEEP | route segment | Route လမ်းကြောင်းအပိုင်း
+- coerce / coercion | MY+EN | အမျိုးအစား ပြောင်းလဲခြင်း (coercion) / ပြောင်းလဲ (coerce) | Data type တစ်ခုမှ တစ်ခုသို့ ပြောင်းလဲခြင်း
+- schema | KEEP | schema | Zod ကဲ့သို့ validation ဖွဲ့စည်းပုံ
+- validate / validation | KEEP | validate (validate လုပ်) / validation | Data မှန်ကန်မှု စစ်ဆေးခြင်း
+- prop | KEEP | prop | React component/element property
+- field | KEEP | field | Form သို့မဟုတ် object အတွင်းရှိ အကွက်/အစိတ်အပိုင်း
+- library | KEEP | library | ပြန်လည်အသုံးပြုနိုင်သော code စုစည်းမှု
+- floating-point error | KEEP | floating-point error | JavaScript ဒသမဂဏန်း တွက်ချက်မှု အမှား
+- prefetching | KEEP | prefetching | Route data များကို ကြိုတင်ရယူထားခြင်း
+- redirect | KEEP | redirect (redirect လုပ်) | အခြား route/URL သို့ လမ်းကြောင်းပြောင်းပို့ခြင်း
+- SQL query | KEEP | SQL query | Database သို့ မေးမြန်း/လုပ်ဆောင်သည့် SQL ညွှန်ကြားချက်
+- bundle | KEEP | bundle | Build လုပ်ပြီး ထွက်လာသော application ဖိုင်အစုအဝေး
+- record | KEEP | record | Database table အတွင်းရှိ အချက်အလက်တစ်ကြောင်း
+- pre-populate | MY+EN | ကြိုတင်ဖြည့်သွင်း (pre-populate) | Form field များထဲသို့ မူလတန်ဖိုး ကြိုတင်ထည့်သွင်းထားခြင်း
+- template literals | KEEP | template literals | Backtick (`) သုံးပြီး string နှင့် variable တွဲရေးသည့် JavaScript syntax
+- in parallel | MY+EN | တစ်ပြိုင်နက်တည်း (in parallel) | လုပ်ငန်းများကို တစ်ချိန်တည်း အပြိုင်လုပ်ဆောင်ခြင်း
+- UUID | KEEP | UUID | Universally Unique Identifier
+- auto-incrementing key | KEEP | auto-incrementing key | 1, 2, 3 စသည်ဖြင့် အလိုအလျောက် တိုးသွားသော key
+- ID collision | MY+EN | ID ချင်း ထပ်တာ (ID collision) | ID တန်ဖိုးချင်း တူညီထပ်နေခြင်း
+- enumeration attack | KEEP | enumeration attack | ID များကို အစဉ်လိုက် ခန့်မှန်းတိုက်ခိုက်ခြင်း
+- encode | KEEP | encode (encode လုပ်) | Data ကို သတ်မှတ်ပုံစံသို့ ပြောင်းလဲကုဒ်သွင်းခြင်း
+- sensitive data | MY+EN | အရေးကြီးတဲ့ လျှို့ဝှက် data (sensitive data) | ပေါက်ကြား၍မရသော လျှို့ဝှက်အချက်အလက်
+- re-render | KEEP | re-render (re-render လုပ်) | UI/Component ကို ပြန်လည် render လုပ်ခြင်း
 
 
 ## စာရေးပုံစံ (Register)
