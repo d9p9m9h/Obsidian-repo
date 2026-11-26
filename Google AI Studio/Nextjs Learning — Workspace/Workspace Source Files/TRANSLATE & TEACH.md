@@ -393,37 +393,39 @@ node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
 ---
 
 ```bash
-node pipeline.mjs preprocess "chapters/.md" --out ./work/ch0
+node pipeline.mjs preprocess "chapters/.md" --out ./work/ch
 ```
 
 ```bash
 # ၁ ပိုင်းတည်းဆိုရင်:
-node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/meta.json --glossary _glossary.md
+node pipeline.mjs validate-translate ./work/ch/out-part-1.md --meta ./work/ch/meta.json --glossary _glossary.md
+```
 
+```
 # ၂ ပိုင်းခွဲထားရင် ပေါင်းစစ်ရန်:
-node pipeline.mjs validate-translate ./work/ch0/out-part-1.md ./work/ch0/out-part-2.md --meta ./work/ch0/meta.json --glossary _glossary.md
+node pipeline.mjs validate-translate ./work/ch/out-part-1.md ./work/ch/out-part-2.md --meta ./work/ch/meta.json --glossary _glossary.md
 ```
 
 ```bash
-node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json --out ./translated/0.md --fold-solutions
+node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --out ./translated/.md --fold-solutions
 ```
 
    ```text
    MODE: TEACH
-   CHAPTER: 0
+   CHAPTER: 
    SOURCE: 
    ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
    ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
    ```
 
 ```bash
-node pipeline.mjs validate-teach ./work/ch0/teach.md --translated ./translated/0.md
+node pipeline.mjs validate-teach ./work/ch/teach.md --translated ./translated/0.md
 ```
 
 ```bash
-node pipeline.mjs inject-teach ./translated/0.md --teach ./work/ch0/teach.md --out ./obsidian/0.md
+node pipeline.mjs inject-teach ./translated/.md --teach ./work/ch/teach.md --out ./obsidian/0.md
 ```
 
 ```bash
-node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
+node pipeline.mjs check-code "chapters/.md" ./obsidian/.md --ignore-mermaid
 ```
