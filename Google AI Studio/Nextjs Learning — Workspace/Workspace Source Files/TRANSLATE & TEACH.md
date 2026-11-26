@@ -402,8 +402,11 @@ node pipeline.mjs validate-translate ./work/ch/out-part-1.md --meta ./work/ch/me
 ```
 
 ```
-# ၂ ပိုင်းခွဲထားရင် ပေါင်းစစ်ရန်:
 node pipeline.mjs validate-translate ./work/ch/out-part-1.md ./work/ch/out-part-2.md --meta ./work/ch/meta.json --glossary _glossary.md
+```
+
+```
+node pipeline.mjs validate-translate ./work/ch/out-part-1.md ./work/ch/out-part-2.md ./work/ch/out-part-3.md --meta ./work/ch/meta.json --glossary _glossary.md
 ```
 
 ```bash
