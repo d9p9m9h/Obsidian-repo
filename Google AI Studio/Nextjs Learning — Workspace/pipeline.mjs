@@ -1200,9 +1200,25 @@ function cmdValidateTranslate(inputs, flags) {
     actualUrlsFiltered.shift();
   }
 
-  if (actualUrlsFiltered.join("|") !== expected.urls.join("|")) {
-    const missingUrls = expected.urls.filter((u) => !actualUrlsFiltered.includes(u));
-    const extraUrls = actualUrlsFiltered.filter((u) => !expected.urls.includes(u));
+  const countMap = (arr) => {
+    const m = new Map();
+    for (const item of arr) m.set(item, (m.get(item) || 0) + 1);
+    return m;
+  };
+
+  const expUrlMap = countMap(expected.urls);
+  const actUrlMap = countMap(actualUrlsFiltered);
+  const missingUrls = [];
+  const extraUrls = [];
+  for (const [u, cnt] of expUrlMap.entries()) {
+    const actCnt = actUrlMap.get(u) || 0;
+    for (let k = actCnt; k < cnt; k++) missingUrls.push(u);
+  }
+  for (const [u, cnt] of actUrlMap.entries()) {
+    const expCnt = expUrlMap.get(u) || 0;
+    for (let k = expCnt; k < cnt; k++) extraUrls.push(u);
+  }
+  if (missingUrls.length > 0 || extraUrls.length > 0) {
     errors.push(
       `URL mismatch! Expected ${expected.urls.length} URL(s), got ${actualUrlsFiltered.length}.` +
       (missingUrls.length ? ` Missing: ${missingUrls.join(", ")}.` : "") +
@@ -1210,11 +1226,6 @@ function cmdValidateTranslate(inputs, flags) {
     );
   }
 
-  const countMap = (arr) => {
-    const m = new Map();
-    for (const item of arr) m.set(item, (m.get(item) || 0) + 1);
-    return m;
-  };
   const expCodeMap = countMap(expected.inlineCodes);
   const actCodeMap = countMap(actualTokens.inlineCodes);
   for (const [tok, cnt] of expCodeMap.entries()) {
