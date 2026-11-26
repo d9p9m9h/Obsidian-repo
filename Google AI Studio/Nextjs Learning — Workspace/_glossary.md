@@ -223,6 +223,27 @@ Status: approved
 - URL Path | KEEP | URL Path | URL လိပ်စာ၏ လမ်းကြောင်းအပိုင်း
 - simulate | KEEP | simulate (simulate လုပ်) | လက်တွေ့အခြေအနေကို နမူနာပုံဖော်စမ်းသပ်ခြင်း
 - uncomment | KEEP | uncomment (uncomment လုပ်) | Code comment အမှတ်အသားကို ဖြုတ်ပစ်ခြင်း
+- URLSearchParams | KEEP | URLSearchParams | URL query parameter များကို ကိုင်တွယ်သည့် Web API
+- Web API | KEEP | Web API | Browser တွင် ပါဝင်သော built-in API
+- query parameter / query string | KEEP | query parameter / query string | URL နောက်ဆက်တွဲ query parameter စာသား
+- search query | KEEP | search query | ရှာဖွေမှု စာသား/တောင်းဆိုချက်
+- search term | MY+EN | ရှာဖွေစာသား (search term) | User ရိုက်ထည့်ရှာဖွေသည့် စာသား
+- pathname | KEEP | pathname | URL ၏ path အပိုင်း
+- event listener | KEEP | event listener | DOM/UI event များကို စောင့်ဖမ်းသည့် function
+- console | KEEP | console | Browser dev tools ရှိ console
+- string literal | KEEP | string literal | String တန်ဖိုး တိုက်ရိုက်ရေးသားမှု
+- client-side navigation | KEEP | client-side navigation | Page reload မလုပ်ဘဲ client ဘက်မှ route ကူးပြောင်းမှု
+- controlled / uncontrolled component | KEEP | controlled / uncontrolled component | React input state ထိန်းချုပ်မှုပုံစံ
+- attribute | KEEP | attribute | HTML/JSX element ၏ attribute
+- native input | MY+EN | browser မူရင်း input (native input) | Browser မူရင်း HTML input element
+- keystroke | MY+EN | စာလုံးတစ်လုံး ရိုက်နှိပ်မှု (keystroke) | Keyboard ခလုတ်တစ်ချက် နှိပ်ခြင်း
+- filter | KEEP | filter | အချက်အလက် စစ်ထုတ်ခြင်း
+- bookmark | KEEP | bookmark | Browser တွင် URL မှတ်သိမ်းခြင်း
+- analytics | KEEP | analytics | အသုံးပြုမှု အချက်အလက် ခွဲခြမ်းစိတ်ဖြာမှု
+- tracking | KEEP | tracking | User အပြုအမူ ခြေရာခံစစ်ဆေးခြင်း
+- argument | KEEP | argument | Function ထဲသို့ ထည့်ပေးသော တန်ဖိုး
+- database secrets | MY+EN | database လျှို့ဝှက်အချက်အလက် (database secrets) | Database ချိတ်ဆက်မှုဆိုင်ရာ လျှို့ဝှက်အချက်အလက်များ
+- transition | KEEP | transition | Page/UI တစ်ခုမှ တစ်ခုသို့ ကူးပြောင်းမှု
 
 
 ## စာရေးပုံစံ (Register)

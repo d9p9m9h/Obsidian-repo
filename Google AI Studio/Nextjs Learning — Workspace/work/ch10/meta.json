@@ -1,0 +1,601 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\10 Adding Search and Pagination.md",
+  "chapter": "10",
+  "title": "Adding Search and Pagination",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/adding-search-and-pagination",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nimport Pagination from '@/app/ui/invoices/pagination';\nimport Search from '@/app/ui/search';\nimport Table from '@/app/ui/invoices/table';\nimport { CreateInvoice } from '@/app/ui/invoices/buttons';\nimport { lusitana } from '@/app/ui/fonts';\nimport { InvoicesTableSkeleton } from '@/app/ui/skeletons';\nimport { Suspense } from 'react';\n \nexport default async function Page() {\n  return (\n    <div className=\"w-full\">\n      <div className=\"flex w-full items-center justify-between\">\n        <h1 className={`${lusitana.className} text-2xl`}>Invoices</h1>\n      </div>\n      <div className=\"mt-4 flex items-center justify-between gap-2 md:mt-8\">\n        <Search placeholder=\"Search invoices...\" />\n        <CreateInvoice />\n      </div>\n      {/*  <Suspense key={query + currentPage} fallback={<InvoicesTableSkeleton />}>\n        <Table query={query} currentPage={currentPage} />\n      </Suspense> */}\n      <div className=\"mt-5 flex w-full justify-center\">\n        {/* <Pagination totalPages={totalPages} /> */}\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { MagnifyingGlassIcon } from '@heroicons/react/24/outline';\n \nexport default function Search({ placeholder }: { placeholder: string }) {\n  function handleSearch(term: string) {\n    console.log(term);\n  }\n \n  return (\n    <div className=\"relative flex flex-1 shrink-0\">\n      <label htmlFor=\"search\" className=\"sr-only\">\n        Search\n      </label>\n      <input\n        className=\"peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500\"\n        placeholder={placeholder}\n        onChange={(e) => {\n          handleSearch(e.target.value);\n        }}\n      />\n      <MagnifyingGlassIcon className=\"absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900\" />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { MagnifyingGlassIcon } from '@heroicons/react/24/outline';\nimport { useSearchParams } from 'next/navigation';\n \nexport default function Search() {\n  const searchParams = useSearchParams();\n \n  function handleSearch(term: string) {\n    console.log(term);\n  }\n  // ...\n}\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { MagnifyingGlassIcon } from '@heroicons/react/24/outline';\nimport { useSearchParams } from 'next/navigation';\n \nexport default function Search() {\n  const searchParams = useSearchParams();\n \n  function handleSearch(term: string) {\n    const params = new URLSearchParams(searchParams);\n  }\n  // ...\n}\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { MagnifyingGlassIcon } from '@heroicons/react/24/outline';\nimport { useSearchParams } from 'next/navigation';\n \nexport default function Search() {\n  const searchParams = useSearchParams();\n \n  function handleSearch(term: string) {\n    const params = new URLSearchParams(searchParams);\n    if (term) {\n      params.set('query', term);\n    } else {\n      params.delete('query');\n    }\n  }\n  // ...\n}\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { MagnifyingGlassIcon } from '@heroicons/react/24/outline';\nimport { useSearchParams, usePathname, useRouter } from 'next/navigation';\n \nexport default function Search() {\n  const searchParams = useSearchParams();\n  const pathname = usePathname();\n  const { replace } = useRouter();\n \n  function handleSearch(term: string) {\n    const params = new URLSearchParams(searchParams);\n    if (term) {\n      params.set('query', term);\n    } else {\n      params.delete('query');\n    }\n    replace(`${pathname}?${params.toString()}`);\n  }\n}\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\n<input\n  className=\"peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500\"\n  placeholder={placeholder}\n  onChange={(e) => {\n    handleSearch(e.target.value);\n  }}\n  defaultValue={searchParams.get('query')?.toString()}\n/>\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\nimport Pagination from '@/app/ui/invoices/pagination';\nimport Search from '@/app/ui/search';\nimport Table from '@/app/ui/invoices/table';\nimport { CreateInvoice } from '@/app/ui/invoices/buttons';\nimport { lusitana } from '@/app/ui/fonts';\nimport { Suspense } from 'react';\nimport { InvoicesTableSkeleton } from '@/app/ui/skeletons';\n \nexport default async function Page(props: {\n  searchParams?: Promise<{\n    query?: string;\n    page?: string;\n  }>;\n}) {\n  const searchParams = await props.searchParams;\n  const query = searchParams?.query || '';\n  const currentPage = Number(searchParams?.page) || 1;\n \n  return (\n    <div className=\"w-full\">\n      <div className=\"flex w-full items-center justify-between\">\n        <h1 className={`${lusitana.className} text-2xl`}>Invoices</h1>\n      </div>\n      <div className=\"mt-4 flex items-center justify-between gap-2 md:mt-8\">\n        <Search placeholder=\"Search invoices...\" />\n        <CreateInvoice />\n      </div>\n      <Suspense key={query + currentPage} fallback={<InvoicesTableSkeleton />}>\n        <Table query={query} currentPage={currentPage} />\n      </Suspense>\n      <div className=\"mt-5 flex w-full justify-center\">\n        {/* <Pagination totalPages={totalPages} /> */}\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "id": 9,
+      "placeholder": "@@CODE_9@@",
+      "info": "",
+      "raw": "```\n// ...\nexport default async function InvoicesTable({\n  query,\n  currentPage,\n}: {\n  query: string;\n  currentPage: number;\n}) {\n  const invoices = await fetchFilteredInvoices(query, currentPage);\n  // ...\n}\n```"
+    },
+    {
+      "id": 10,
+      "placeholder": "@@CODE_10@@",
+      "info": "",
+      "raw": "```\nfunction handleSearch(term: string) {\n  console.log(`Searching... ${term}`);\n \n  const params = new URLSearchParams(searchParams);\n  if (term) {\n    params.set('query', term);\n  } else {\n    params.delete('query');\n  }\n  replace(`${pathname}?${params.toString()}`);\n}\n```"
+    },
+    {
+      "id": 11,
+      "placeholder": "@@CODE_11@@",
+      "info": "",
+      "raw": "```\nSearching... D\nSearching... De\nSearching... Del\nSearching... Delb\nSearching... Delba\n```"
+    },
+    {
+      "id": 12,
+      "placeholder": "@@CODE_12@@",
+      "info": "",
+      "raw": "```\npnpm i use-debounce\n```"
+    },
+    {
+      "id": 13,
+      "placeholder": "@@CODE_13@@",
+      "info": "",
+      "raw": "```\n// ...\nimport { useDebouncedCallback } from 'use-debounce';\n \n// Inside the Search Component...\nconst handleSearch = useDebouncedCallback((term) => {\n  console.log(`Searching... ${term}`);\n \n  const params = new URLSearchParams(searchParams);\n  if (term) {\n    params.set('query', term);\n  } else {\n    params.delete('query');\n  }\n  replace(`${pathname}?${params.toString()}`);\n}, 300);\n```"
+    },
+    {
+      "id": 14,
+      "placeholder": "@@CODE_14@@",
+      "info": "",
+      "raw": "```\nSearching... Delba\n```"
+    },
+    {
+      "id": 15,
+      "placeholder": "@@CODE_15@@",
+      "info": "",
+      "raw": "```\n// ...\nimport { fetchInvoicesPages } from '@/app/lib/data';\n \nexport default async function Page(\n  props: {\n    searchParams?: Promise<{\n      query?: string;\n      page?: string;\n    }>;\n  }\n) {\n  const searchParams = await props.searchParams;\n  const query = searchParams?.query || '';\n  const currentPage = Number(searchParams?.page) || 1;\n  const totalPages = await fetchInvoicesPages(query);\n \n  return (\n    // ...\n  );\n}\n```"
+    },
+    {
+      "id": 16,
+      "placeholder": "@@CODE_16@@",
+      "info": "",
+      "raw": "```\n// ...\n \nexport default async function Page(props: {\n  searchParams?: Promise<{\n    query?: string;\n    page?: string;\n  }>;\n}) {\n  const searchParams = await props.searchParams;\n  const query = searchParams?.query || '';\n  const currentPage = Number(searchParams?.page) || 1;\n  const totalPages = await fetchInvoicesPages(query);\n \n  return (\n    <div className=\"w-full\">\n      <div className=\"flex w-full items-center justify-between\">\n        <h1 className={`${lusitana.className} text-2xl`}>Invoices</h1>\n      </div>\n      <div className=\"mt-4 flex items-center justify-between gap-2 md:mt-8\">\n        <Search placeholder=\"Search invoices...\" />\n        <CreateInvoice />\n      </div>\n      <Suspense key={query + currentPage} fallback={<InvoicesTableSkeleton />}>\n        <Table query={query} currentPage={currentPage} />\n      </Suspense>\n      <div className=\"mt-5 flex w-full justify-center\">\n        <Pagination totalPages={totalPages} />\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "id": 17,
+      "placeholder": "@@CODE_17@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/24/outline';\nimport clsx from 'clsx';\nimport Link from 'next/link';\nimport { generatePagination } from '@/app/lib/utils';\nimport { usePathname, useSearchParams } from 'next/navigation';\n \nexport default function Pagination({ totalPages }: { totalPages: number }) {\n  const pathname = usePathname();\n  const searchParams = useSearchParams();\n  const currentPage = Number(searchParams.get('page')) || 1;\n \n  // ...\n}\n```"
+    },
+    {
+      "id": 18,
+      "placeholder": "@@CODE_18@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/24/outline';\nimport clsx from 'clsx';\nimport Link from 'next/link';\nimport { generatePagination } from '@/app/lib/utils';\nimport { usePathname, useSearchParams } from 'next/navigation';\n \nexport default function Pagination({ totalPages }: { totalPages: number }) {\n  const pathname = usePathname();\n  const searchParams = useSearchParams();\n  const currentPage = Number(searchParams.get('page')) || 1;\n \n  const createPageURL = (pageNumber: number | string) => {\n    const params = new URLSearchParams(searchParams);\n    params.set('page', pageNumber.toString());\n    return `${pathname}?${params.toString()}`;\n  };\n \n  // ...\n}\n```"
+    },
+    {
+      "id": 19,
+      "placeholder": "@@CODE_19@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { MagnifyingGlassIcon } from '@heroicons/react/24/outline';\nimport { usePathname, useRouter, useSearchParams } from 'next/navigation';\nimport { useDebouncedCallback } from 'use-debounce';\n \nexport default function Search({ placeholder }: { placeholder: string }) {\n  const searchParams = useSearchParams();\n  const { replace } = useRouter();\n  const pathname = usePathname();\n \n  const handleSearch = useDebouncedCallback((term) => {\n    const params = new URLSearchParams(searchParams);\n    params.set('page', '1');\n    if (term) {\n      params.set('query', term);\n    } else {\n      params.delete('query');\n    }\n    replace(`${pathname}?${params.toString()}`);\n  }, 300);\n \n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": ""
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Adding Search and Pagination",
+        "text": "Adding Search and Pagination",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Starting code",
+        "text": "Starting code",
+        "hasEmptyLink": false,
+        "line": 14
+      },
+      {
+        "level": 2,
+        "rawLine": "## Why use URL search params?",
+        "text": "Why use URL search params?",
+        "hasEmptyLink": false,
+        "line": 30
+      },
+      {
+        "level": 2,
+        "rawLine": "## Adding the search functionality",
+        "text": "Adding the search functionality",
+        "hasEmptyLink": false,
+        "line": 40
+      },
+      {
+        "level": 3,
+        "rawLine": "### 1. Capture the user's input",
+        "text": "1. Capture the user's input",
+        "hasEmptyLink": false,
+        "line": 55
+      },
+      {
+        "level": 3,
+        "rawLine": "### 2. Update the URL with the search params",
+        "text": "2. Update the URL with the search params",
+        "hasEmptyLink": false,
+        "line": 72
+      },
+      {
+        "level": 3,
+        "rawLine": "### 3. Keeping the URL and input in sync",
+        "text": "3. Keeping the URL and input in sync",
+        "hasEmptyLink": false,
+        "line": 109
+      },
+      {
+        "level": 3,
+        "rawLine": "### 4. Updating the table",
+        "text": "4. Updating the table",
+        "hasEmptyLink": false,
+        "line": 123
+      },
+      {
+        "level": 3,
+        "rawLine": "### Best practice: Debouncing",
+        "text": "Best practice: Debouncing",
+        "hasEmptyLink": false,
+        "line": 152
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 202
+      },
+      {
+        "level": 2,
+        "rawLine": "## Adding pagination",
+        "text": "Adding pagination",
+        "hasEmptyLink": false,
+        "line": 224
+      },
+      {
+        "level": 2,
+        "rawLine": "## Summary",
+        "text": "Summary",
+        "hasEmptyLink": false,
+        "line": 272
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "/invoices",
+      "useSearchParams",
+      "usePathname",
+      "useRouter",
+      "/dashboard/invoices/page.tsx",
+      "<Search/>",
+      "<Pagination/>",
+      "<Table/>",
+      "useSearchParams",
+      "/dashboard/invoices?page=1&query=pending",
+      "{page: '1', query: 'pending'}",
+      "usePathname",
+      "/dashboard/invoices",
+      "usePathname",
+      "'/dashboard/invoices'",
+      "useRouter",
+      "<Search>",
+      "/app/ui/search.tsx",
+      "\"use client\"",
+      "<input>",
+      "handleSearch",
+      "onChange",
+      "<input>",
+      "onChange",
+      "handleSearch",
+      "useSearchParams",
+      "next/navigation",
+      "handleSearch,",
+      "searchParams",
+      "URLSearchParams",
+      "?page=1&query=a",
+      "set",
+      "delete",
+      "useRouter",
+      "usePathname",
+      "useRouter",
+      "usePathname",
+      "'next/navigation'",
+      "replace",
+      "useRouter()",
+      "handleSearch",
+      "${pathname}",
+      "\"/dashboard/invoices\"",
+      "params.toString()",
+      "replace(${pathname}?${params.toString()})",
+      "/dashboard/invoices?query=lee",
+      "defaultValue",
+      "searchParams",
+      "defaultValue",
+      "value",
+      "value",
+      "defaultValue",
+      "<Table>",
+      "<Table>",
+      "query",
+      "currentPage",
+      "fetchFilteredInvoices()",
+      "useSearchParams()",
+      "searchParams",
+      "<Search>",
+      "useSearchParams()",
+      "<Table>",
+      "searchParams",
+      "useSearchParams()",
+      "handleSearch",
+      "console.log",
+      "use-debounce",
+      "<Search>",
+      "useDebouncedCallback",
+      "handleSearch",
+      "fetchFilteredInvoices()",
+      "data.ts",
+      "<Pagination/>",
+      "/dashboard/invoices/page.tsx",
+      "fetchInvoicesPages",
+      "query",
+      "searchParams",
+      "fetchInvoicesPages",
+      "totalPages",
+      "<Pagination/>",
+      "<Pagination/>",
+      "usePathname",
+      "useSearchParams",
+      "<Pagination/>",
+      "<Pagination>",
+      "createPageURL",
+      "URLSearchParams",
+      "pathName",
+      "createPageURL",
+      "<Pagination>",
+      "createPageURL",
+      "handleSearch",
+      "<Search>",
+      "useRouter"
+    ],
+    "urls": [
+      "https://nextjs.org/docs/app/api-reference/functions/use-router#userouter",
+      "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams",
+      "https://nextjs.org/learn/dashboard-app/navigating-between-pages",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/page",
+      "https://www.npmjs.com/package/use-debounce"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 2,
+      "chars": 9629,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": ""
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Adding Search and Pagination",
+          "text": "Adding Search and Pagination",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Starting code",
+          "text": "Starting code",
+          "hasEmptyLink": false,
+          "line": 14
+        },
+        {
+          "level": 2,
+          "rawLine": "## Why use URL search params?",
+          "text": "Why use URL search params?",
+          "hasEmptyLink": false,
+          "line": 30
+        },
+        {
+          "level": 2,
+          "rawLine": "## Adding the search functionality",
+          "text": "Adding the search functionality",
+          "hasEmptyLink": false,
+          "line": 40
+        },
+        {
+          "level": 3,
+          "rawLine": "### 1. Capture the user's input",
+          "text": "1. Capture the user's input",
+          "hasEmptyLink": false,
+          "line": 55
+        },
+        {
+          "level": 3,
+          "rawLine": "### 2. Update the URL with the search params",
+          "text": "2. Update the URL with the search params",
+          "hasEmptyLink": false,
+          "line": 72
+        },
+        {
+          "level": 3,
+          "rawLine": "### 3. Keeping the URL and input in sync",
+          "text": "3. Keeping the URL and input in sync",
+          "hasEmptyLink": false,
+          "line": 109
+        },
+        {
+          "level": 3,
+          "rawLine": "### 4. Updating the table",
+          "text": "4. Updating the table",
+          "hasEmptyLink": false,
+          "line": 123
+        },
+        {
+          "level": 3,
+          "rawLine": "### Best practice: Debouncing",
+          "text": "Best practice: Debouncing",
+          "hasEmptyLink": false,
+          "line": 152
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 202
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "/invoices",
+        "useSearchParams",
+        "usePathname",
+        "useRouter",
+        "/dashboard/invoices/page.tsx",
+        "<Search/>",
+        "<Pagination/>",
+        "<Table/>",
+        "useSearchParams",
+        "/dashboard/invoices?page=1&query=pending",
+        "{page: '1', query: 'pending'}",
+        "usePathname",
+        "/dashboard/invoices",
+        "usePathname",
+        "'/dashboard/invoices'",
+        "useRouter",
+        "<Search>",
+        "/app/ui/search.tsx",
+        "\"use client\"",
+        "<input>",
+        "handleSearch",
+        "onChange",
+        "<input>",
+        "onChange",
+        "handleSearch",
+        "useSearchParams",
+        "next/navigation",
+        "handleSearch,",
+        "searchParams",
+        "URLSearchParams",
+        "?page=1&query=a",
+        "set",
+        "delete",
+        "useRouter",
+        "usePathname",
+        "useRouter",
+        "usePathname",
+        "'next/navigation'",
+        "replace",
+        "useRouter()",
+        "handleSearch",
+        "${pathname}",
+        "\"/dashboard/invoices\"",
+        "params.toString()",
+        "replace(${pathname}?${params.toString()})",
+        "/dashboard/invoices?query=lee",
+        "defaultValue",
+        "searchParams",
+        "defaultValue",
+        "value",
+        "value",
+        "defaultValue",
+        "<Table>",
+        "<Table>",
+        "query",
+        "currentPage",
+        "fetchFilteredInvoices()",
+        "useSearchParams()",
+        "searchParams",
+        "<Search>",
+        "useSearchParams()",
+        "<Table>",
+        "searchParams",
+        "useSearchParams()",
+        "handleSearch",
+        "console.log",
+        "use-debounce",
+        "<Search>",
+        "useDebouncedCallback",
+        "handleSearch"
+      ],
+      "urls": [
+        "https://nextjs.org/docs/app/api-reference/functions/use-router#userouter",
+        "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams",
+        "https://nextjs.org/learn/dashboard-app/navigating-between-pages",
+        "https://nextjs.org/docs/app/api-reference/file-conventions/page",
+        "https://www.npmjs.com/package/use-debounce"
+      ]
+    },
+    {
+      "part": 2,
+      "totalParts": 2,
+      "chars": 3202,
+      "codePlaceholders": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "imgPlaceholders": [],
+      "headings": [
+        {
+          "level": 2,
+          "rawLine": "## Adding pagination",
+          "text": "Adding pagination",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Summary",
+          "text": "Summary",
+          "hasEmptyLink": false,
+          "line": 48
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "fetchFilteredInvoices()",
+        "data.ts",
+        "<Pagination/>",
+        "/dashboard/invoices/page.tsx",
+        "fetchInvoicesPages",
+        "query",
+        "searchParams",
+        "fetchInvoicesPages",
+        "totalPages",
+        "<Pagination/>",
+        "<Pagination/>",
+        "usePathname",
+        "useSearchParams",
+        "<Pagination/>",
+        "<Pagination>",
+        "createPageURL",
+        "URLSearchParams",
+        "pathName",
+        "createPageURL",
+        "<Pagination>",
+        "createPageURL",
+        "handleSearch",
+        "<Search>",
+        "useRouter"
+      ],
+      "urls": []
+    }
+  ]
+}
