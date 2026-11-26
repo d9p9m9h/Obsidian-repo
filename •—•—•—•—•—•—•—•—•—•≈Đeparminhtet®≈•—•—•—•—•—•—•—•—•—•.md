@@ -1,10 +1,12 @@
 ```
 MODE: TEACH
-CHAPTER: 
-SOURCE: 
+CHAPTER: 12
+SOURCE: https://nextjs.org/learn/dashboard-app/error-handling
 ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
 ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
 ```
+
+---
 
 ```text
 MODE: TRANSLATE
