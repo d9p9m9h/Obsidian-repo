@@ -56,7 +56,7 @@ _Training Project_
 
 Certificate of Completion — 07 March 2026
 
-Topics included: Web Standards, JavaScript, React, React Nati.
+Topics included: Web Standards, JavaScript, React, PHP, Laravel, Blade, and Bootstrap.
 
 ### Professional Web Developer Course 1
 
