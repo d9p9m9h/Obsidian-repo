@@ -623,46 +623,17 @@ function packSectionsIntoParts(sections, maxChars) {
 // Glossary Parser
 // ============================================================================
 
-const VALID_DECISIONS = new Set(["KEEP", "MY", "MY+EN", "VERB"]);
-
-function normalizeDecision(raw) {
-  const s = String(raw ?? "").trim().toUpperCase().replace(/\s+/g, " ");
-  if (!s) return "";
-  if (s.startsWith("KEEP")) return "KEEP"; // "KEEP English" -> KEEP
-  if (/^MY\s*\+\s*EN/.test(s)) return "MY+EN";
-  if (s === "MY" || s.startsWith("မြန်မာ")) return "MY";
-  if (s.startsWith("VERB")) return "VERB";
-  return s;
-}
-
-function glossaryKey(english) {
-  return String(english).trim().toLowerCase();
-}
-
-function parseGlossaryFile(glossaryPath) {
+function parseGlossary(glossaryPath) {
+  if (!glossaryPath || !fs.existsSync(glossaryPath)) return null;
   const raw = readUtf8(glossaryPath);
-  const { body, fields } = extractYamlFrontmatter(raw);
+  const { body } = extractYamlFrontmatter(raw);
   const lines = body.split("\n");
   let mode = null;
   const terms = [];
   const fixedPhrases = [];
-  const issues = [];
-  const seen = new Map();
-  const addTerm = (t, where) => {
-    if (!VALID_DECISIONS.has(t.decision)) {
-      issues.push(`${path.basename(glossaryPath)}: "${t.english}" has unknown decision "${t.rawDecision}" (${where}). Use KEEP / MY / MY+EN / VERB.`);
-    }
-    const key = glossaryKey(t.english);
-    const prev = seen.get(key);
-    if (prev && prev.decision !== t.decision) {
-      issues.push(`${path.basename(glossaryPath)}: "${t.english}" appears twice with different decisions (${prev.decision} vs ${t.decision}).`);
-    }
-    seen.set(key, t);
-    terms.push(t);
-  };
 
   for (const line of lines) {
-    if (/^##\s+(ဝေါဟာရ|Glossary|Terms)/i.test(line)) {
+    if (/^##\s+ဝေါဟာရ/.test(line)) {
       mode = "terms";
       continue;
     }
@@ -670,91 +641,34 @@ function parseGlossaryFile(glossaryPath) {
       mode = "phrases";
       continue;
     }
-    if (/^##?\s+/.test(line)) {
+    if (/^##\s+/.test(line)) {
       mode = null;
       continue;
     }
-
-    // Bullet-style rows:  - English | Decision | မြန်မာ | note
-    const bullet = line.match(/^\s*[-*]\s+(.+\|.+)$/);
-    if (bullet) {
-      const f = bullet[1].split("|").map((c) => c.trim());
-      const decision = normalizeDecision(f[1]);
-      if (f.length >= 3 && VALID_DECISIONS.has(decision)) {
-        addTerm({ english: f[0], decision, rawDecision: f[1], myanmar: f[2], note: f[3] || "", status: "(bullet)", fromBullet: true }, "bullet");
-      }
-      continue;
-    }
-
     if (!line.trim().startsWith("|")) continue;
-    const cols = line.split("|").slice(1, -1).map((c) => c.trim());
+    const cols = line
+      .split("|")
+      .slice(1, -1)
+      .map((c) => c.trim());
     if (cols.length === 0 || cols.every((c) => /^[-:\s]+$/.test(c))) continue;
     if (cols[0] === "English") continue;
 
-    if (mode === "terms") {
-      if (cols.length >= 4) {
-        addTerm({ english: cols[0], decision: normalizeDecision(cols[1]), rawDecision: cols[1], myanmar: cols[2], note: cols[3], status: cols[4] || "" }, "table");
-      } else {
-        issues.push(`${path.basename(glossaryPath)}: row "${cols[0]}" has only ${cols.length} columns (need English | Decision | မြန်မာ | note | Status).`);
-      }
+    if (mode === "terms" && cols.length >= 5) {
+      terms.push({
+        english: cols[0],
+        decision: cols[1].toUpperCase().trim().split(/\s+/)[0], myanmar: cols[2],
+        note: cols[3],
+        status: cols[4],
+      });
     } else if (mode === "phrases" && cols.length >= 3) {
-      fixedPhrases.push({ english: cols[0], myanmar: cols[1], status: cols[2] });
+      fixedPhrases.push({
+        english: cols[0],
+        myanmar: cols[1],
+        status: cols[2],
+      });
     }
   }
-  return { terms, fixedPhrases, issues, version: fields?.version || "" };
-}
-
-// Accepts one path or an array of paths (e.g. core + project). Later files override earlier ones.
-function parseGlossary(glossaryArg) {
-  const paths = [].concat(glossaryArg || []).filter((p) => typeof p === "string");
-  if (paths.length === 0) return null;
-  const merged = { terms: [], fixedPhrases: [], issues: [], files: [], versions: [] };
-  const termIdx = new Map();
-  const phraseIdx = new Map();
-  for (const p of paths) {
-    if (!fs.existsSync(p)) {
-      merged.issues.push(`Glossary file not found: ${p}`);
-      continue;
-    }
-    const g = parseGlossaryFile(p);
-    merged.files.push(p);
-    merged.versions.push({ file: p, version: g.version });
-    merged.issues.push(...g.issues);
-    for (const t of g.terms) {
-      const key = glossaryKey(t.english);
-      if (termIdx.has(key)) merged.terms[termIdx.get(key)] = t;
-      else {
-        termIdx.set(key, merged.terms.length);
-        merged.terms.push(t);
-      }
-    }
-    for (const f of g.fixedPhrases) {
-      const key = glossaryKey(f.english);
-      if (phraseIdx.has(key)) merged.fixedPhrases[phraseIdx.get(key)] = f;
-      else {
-        phraseIdx.set(key, merged.fixedPhrases.length);
-        merged.fixedPhrases.push(f);
-      }
-    }
-  }
-  merged.issues = [...new Set(merged.issues)];
-  return merged.files.length === 0 && merged.issues.length === 0 ? null : merged;
-}
-
-// Adds `glossary: "<file>@<version>"` to the YAML frontmatter of a restored chapter file.
-function stampGlossaryVersion(text, glossaryArg) {
-  const paths = [].concat(glossaryArg || []).filter((p) => typeof p === "string" && fs.existsSync(p));
-  if (paths.length === 0) return text;
-  const stamp = paths
-    .map((p) => {
-      const { fields } = extractYamlFrontmatter(readUtf8(p));
-      return `${path.basename(p, ".md")}@${fields?.version || "unversioned"}`;
-    })
-    .join("+");
-  const m = text.match(/^---\n([\s\S]*?)\n---(\n|$)/);
-  if (!m) return text;
-  const fm = m[1].replace(/^glossary:.*\n?/m, "").replace(/\n+$/, "");
-  return `---\n${fm}\nglossary: "${stamp}"\n---${m[2]}` + text.slice(m[0].length);
+  return { terms, fixedPhrases };
 }
 
 // ============================================================================
@@ -1286,9 +1200,25 @@ function cmdValidateTranslate(inputs, flags) {
     actualUrlsFiltered.shift();
   }
 
-  if (actualUrlsFiltered.join("|") !== expected.urls.join("|")) {
-    const missingUrls = expected.urls.filter((u) => !actualUrlsFiltered.includes(u));
-    const extraUrls = actualUrlsFiltered.filter((u) => !expected.urls.includes(u));
+  const countMap = (arr) => {
+    const m = new Map();
+    for (const item of arr) m.set(item, (m.get(item) || 0) + 1);
+    return m;
+  };
+
+  const expUrlMap = countMap(expected.urls);
+  const actUrlMap = countMap(actualUrlsFiltered);
+  const missingUrls = [];
+  const extraUrls = [];
+  for (const [u, cnt] of expUrlMap.entries()) {
+    const actCnt = actUrlMap.get(u) || 0;
+    for (let k = actCnt; k < cnt; k++) missingUrls.push(u);
+  }
+  for (const [u, cnt] of actUrlMap.entries()) {
+    const expCnt = expUrlMap.get(u) || 0;
+    for (let k = expCnt; k < cnt; k++) extraUrls.push(u);
+  }
+  if (missingUrls.length > 0 || extraUrls.length > 0) {
     errors.push(
       `URL mismatch! Expected ${expected.urls.length} URL(s), got ${actualUrlsFiltered.length}.` +
       (missingUrls.length ? ` Missing: ${missingUrls.join(", ")}.` : "") +
@@ -1296,11 +1226,6 @@ function cmdValidateTranslate(inputs, flags) {
     );
   }
 
-  const countMap = (arr) => {
-    const m = new Map();
-    for (const item of arr) m.set(item, (m.get(item) || 0) + 1);
-    return m;
-  };
   const expCodeMap = countMap(expected.inlineCodes);
   const actCodeMap = countMap(actualTokens.inlineCodes);
   for (const [tok, cnt] of expCodeMap.entries()) {
@@ -1331,7 +1256,6 @@ function cmdValidateTranslate(inputs, flags) {
 
   // 8. Glossary KEEP & Fixed phrases check
   if (glossary) {
-    for (const issue of glossary.issues) warnings.push(`Glossary: ${issue}`);
     const sourceForPart = readPartSourceForGlossary(flags.meta, partIndex);
     if (sourceForPart) {
       const cleanSrc = sourceForPart.split("\n").map(stripInlineCode).join("\n");
@@ -1342,22 +1266,10 @@ function cmdValidateTranslate(inputs, flags) {
             .split(/\s+\/\s+/)
             .map((v) => v.replace(/\s*\([^)]*\)\s*$/, "").trim())
             .filter(Boolean);
-          // Variants where one contains the other ("lazy load" / "lazy loading") are alternates:
-          // it is enough that one of them is kept. Other slash-separated variants are a group: each is checked.
-          const groups = [];
           for (const v of variants) {
-            const g = groups.find((grp) =>
-              grp.some((x) => x.toLowerCase().includes(v.toLowerCase()) || v.toLowerCase().includes(x.toLowerCase()))
-            );
-            if (g) g.push(v);
-            else groups.push([v]);
-          }
-          for (const grp of groups) {
-            const res = grp.map((v) => new RegExp(`\\b${escapeRegExp(v)}\\b`, "i"));
-            const inSource = res.some((re) => re.test(cleanSrc));
-            const inTrans = res.some((re) => re.test(translatedBody));
-            if (inSource && !inTrans) {
-              warnings.push(`Glossary KEEP term "${grp.join(" / ")}" appears in source but was not kept in translation.`);
+            const re = new RegExp(`\\b${escapeRegExp(v)}\\b`, "i");
+            if (re.test(cleanSrc) && !re.test(translatedBody)) {
+              warnings.push(`Glossary KEEP term "${v}" appears in source but was not kept in translation.`);
             }
           }
         }
@@ -1391,7 +1303,7 @@ function printValidationReport(label, errors, warnings) {
 
 function cmdRestore(inputs, flags) {
   if (inputs.length < 1 || !flags.meta || !flags.out) {
-    console.error("Usage: node pipeline.mjs restore <translated1.md> [...] --meta <dir>/meta.json --out <final.md> [--extract-terms <terms.md>] [--fold-solutions] [--glossary _glossary.md]");
+    console.error("Usage: node pipeline.mjs restore <translated1.md> [...] --meta <dir>/meta.json --out <final.md> [--extract-terms <terms.md>] [--fold-solutions]");
     process.exit(1);
   }
   const meta = JSON.parse(readUtf8(flags.meta));
@@ -1475,7 +1387,7 @@ function cmdRestore(inputs, flags) {
   }
 
   ensureDir(path.dirname(path.resolve(flags.out)));
-  fs.writeFileSync(flags.out, stampGlossaryVersion(merged, flags.glossary).trimEnd() + "\n", "utf8");
+  fs.writeFileSync(flags.out, merged.trimEnd() + "\n", "utf8");
   console.log(`Restored file written -> ${flags.out}`);
   console.log(`- Code blocks verified byte-for-byte: ${restoredBlocks.length}/${meta.codeBlocks.length}`);
   console.log(`- Images restored: ${restoredImgIds.length}/${meta.images.length}`);
@@ -1511,16 +1423,16 @@ function convertSolutionsToObsidianCallouts(text) {
   return out.join("\n");
 }
 
-// ============================================================================
-// Command 4 & 5: validate-teach & inject-teach
-// ============================================================================
 
 function unquoteFolded(raw) {
-  // Inverse of convertSolutionsToObsidianCallouts: strip exactly one "> " level
   const lines = raw.split("\n");
   if (!lines.every((l) => l === ">" || l.startsWith("> "))) return raw;
   return lines.map((l) => (l === ">" ? "" : l.slice(2))).join("\n");
 }
+
+// ============================================================================
+// Command 4 & 5: validate-teach & inject-teach
+// ============================================================================
 
 function parseTeachCallouts(teachText) {
   const unwrapped = unwrapOuterMarkdownFence(teachText);
@@ -1768,6 +1680,7 @@ function cmdCheckCode(inputs, flags) {
   let finalBlocks = splitSegmentsByCodeBlocks(finalText)
     .filter((s) => s.type === "code")
     .map((s) => ({ ...s, raw: unquoteFolded(s.raw) }));
+
   if (flags["ignore-mermaid"]) {
     finalBlocks = finalBlocks.filter((s) => s.info !== "mermaid");
   }
@@ -1796,294 +1709,6 @@ function cmdCheckCode(inputs, flags) {
 // Main Entrypoint
 // ============================================================================
 
-
-// ============================================================================
-// Command 7: glossary-fix  (bullets -> table rows, normalize decisions)
-// ============================================================================
-
-function cmdGlossaryFix(inputs, flags) {
-  if (inputs.length < 1) {
-    console.error("Usage: node pipeline.mjs glossary-fix <_glossary.md> [--status approved|proposed] [--out <file> | --write]");
-    process.exit(1);
-  }
-  const file = inputs[0];
-  const status = typeof flags.status === "string" ? flags.status : "proposed";
-  const lines = readUtf8(file).replace(/\r\n/g, "\n").split("\n");
-
-  let start = 0;
-  if (lines[0]?.trim() === "---") {
-    const end = lines.findIndex((l, i) => i > 0 && l.trim() === "---");
-    if (end > 0) start = end + 1;
-  }
-
-  let mode = null;
-  let termsSections = 0;
-  let lastRow = -1;
-  const existing = new Map();
-  const bullets = [];
-  const hintBullets = [];
-  const normalized = [];
-  const unknown = [];
-
-  for (let i = start; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^##\s+(ဝေါဟာရ|Glossary|Terms)/i.test(line)) {
-      mode = "terms";
-      termsSections++;
-      continue;
-    }
-    if (/^##\s+Fixed phrases/i.test(line)) {
-      mode = "phrases";
-      continue;
-    }
-    if (/^##?\s+/.test(line)) {
-      mode = null;
-      continue;
-    }
-    const bullet = line.match(/^\s*[-*]\s+(.+\|.+)$/);
-    if (bullet) {
-      const f = bullet[1].split("|").map((c) => c.trim());
-      const decision = normalizeDecision(f[1]);
-      if (f.length >= 3 && VALID_DECISIONS.has(decision)) bullets.push({ idx: i, f, decision });
-      else if (f[0] === "English" && /decision/i.test(f[1] || "")) hintBullets.push(i);
-      continue;
-    }
-    if (mode !== "terms" || !line.trim().startsWith("|")) continue;
-    const cols = line.split("|").slice(1, -1).map((c) => c.trim());
-    if (cols.length === 0 || cols.every((c) => /^[-:\s]+$/.test(c)) || cols[0] === "English") continue;
-    const nd = normalizeDecision(cols[1]);
-    existing.set(glossaryKey(cols[0]), { decision: nd, idx: i });
-    if (termsSections === 1) lastRow = i;
-    if (VALID_DECISIONS.has(nd) && nd !== cols[1]) {
-      const rebuilt = [...cols];
-      rebuilt[1] = nd;
-      lines[i] = `| ${rebuilt.join(" | ")} |`;
-      normalized.push(`${cols[0]}: "${cols[1]}" -> ${nd}`);
-    } else if (!VALID_DECISIONS.has(nd)) {
-      unknown.push(`${cols[0]}: "${cols[1]}"`);
-    }
-  }
-
-  const converted = [];
-  const duplicates = [];
-  const conflicts = [];
-  const newRows = [];
-  const removeIdx = new Set(hintBullets);
-  const added = new Set();
-  for (const b of bullets) {
-    const key = glossaryKey(b.f[0]);
-    const ex = existing.get(key);
-    if (ex) {
-      if (ex.decision === b.decision) {
-        duplicates.push(b.f[0]);
-        removeIdx.add(b.idx);
-      } else {
-        conflicts.push(`${b.f[0]}: table=${ex.decision} vs bullet=${b.decision} (bullet kept for you to decide)`);
-      }
-      continue;
-    }
-    if (added.has(key)) {
-      duplicates.push(b.f[0]);
-      removeIdx.add(b.idx);
-      continue;
-    }
-    added.add(key);
-    newRows.push(`| ${b.f[0]} | ${b.decision} | ${b.f[2] || "—"} | ${b.f[3] || ""} | ${status} |`);
-    removeIdx.add(b.idx);
-    converted.push(b.f[0]);
-  }
-
-  const firstBullet = bullets.length ? bullets[0].idx : -1;
-  const out = [];
-  for (let i = 0; i < lines.length; i++) {
-    if (removeIdx.has(i)) {
-      if (lastRow < 0 && i === firstBullet && newRows.length) {
-        out.push("| English | Decision | မြန်မာ | မှတ်ချက် | Status |", "|---|---|---|---|---|", ...newRows);
-      }
-      continue;
-    }
-    out.push(lines[i]);
-    if (i === lastRow && newRows.length) out.push(...newRows);
-  }
-  const text = out.join("\n").replace(/\n{4,}/g, "\n\n\n").replace(/\s+$/, "") + "\n";
-
-  console.log(`\n=== glossary-fix: ${file} ===`);
-  console.log(`- Bullet rows converted to table rows: ${converted.length}`);
-  console.log(`- Duplicate bullets removed (already in table): ${duplicates.length}`);
-  console.log(`- Decision values normalized in existing rows: ${normalized.length}`);
-  const groups = new Map();
-  for (const n of normalized) {
-    const m = n.match(/^(.*): "(.*)" -> (.*)$/);
-    const k = m ? `"${m[2]}" -> ${m[3]}` : n;
-    groups.set(k, [...(groups.get(k) || []), m ? m[1] : n]);
-  }
-  for (const [k, names] of groups) {
-    console.log(`    ${k}: ${names.length} row(s)${names.length <= 4 ? " (" + names.join(", ") + ")" : ""}`);
-  }
-  if (conflicts.length) {
-    console.log(`- CONFLICTS (decide manually): ${conflicts.length}`);
-    for (const c of conflicts) console.log(`    ${c}`);
-  }
-  if (unknown.length) {
-    console.log(`- Rows with unknown decision (fix by hand; use KEEP / MY / MY+EN / VERB): ${unknown.length}`);
-    for (const u of unknown) console.log(`    ${u}`);
-  }
-  if (flags.out && typeof flags.out === "string") {
-    ensureDir(path.dirname(path.resolve(flags.out)));
-    fs.writeFileSync(flags.out, text, "utf8");
-    console.log(`Written -> ${flags.out}`);
-  } else if (flags.write) {
-    fs.copyFileSync(file, `${file}.bak`);
-    fs.writeFileSync(file, text, "utf8");
-    console.log(`Written in place (backup: ${file}.bak)`);
-  } else {
-    console.log("Dry run only. Add --write (in place, creates .bak) or --out <file> to save.");
-  }
-}
-
-// ============================================================================
-// Command 8: scan-terms  (candidate glossary terms from source chapters)
-// ============================================================================
-
-const SCAN_STOP = new Set(
-  ("a an the and or but if then else of to in on at by for with without from into onto over under above below about as is are was were be been being am do does did done have has had having it its this that these those there here you your yours we our us they them their he she his her i me my not no yes can could should would will may might must shall just also only very more most much many some any each every all both either neither than so such too out up down off again once ever never now how what when where which who whom whose why let lets get got make made need needs want wants like use used using one two three first second third next new other another same different").split(/\s+/)
-);
-const SCAN_GENERIC = new Set(
-  ("chapter chapters example examples following step steps time way thing things start started create creating created add adding added click see check look take know learn learned line lines left right able sure called name names code file files app application applications user users project content result results change changes part parts section sections work works working want try tried run running set setting go going come comes data").split(/\s+/)
-);
-const SCAN_LABELS = /^(note|good to know|hint|hints|practice|tip|important|reminder|warning|pro tip|quiz|solution)s?:?$/i;
-
-function scanNorm(str) {
-  return (
-    " " +
-    str
-      .toLowerCase()
-      .replace(/[^a-z0-9+#.\s-]/g, " ")
-      .split(/[\s-]+/)
-      .filter(Boolean)
-      .map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w))
-      .join(" ") +
-    " "
-  );
-}
-
-function cmdScanTerms(inputs, flags) {
-  if (inputs.length < 1) {
-    console.error("Usage: node pipeline.mjs scan-terms <chapter1.md> [...] [--glossary a.md [--glossary b.md]] [--min 3] [--limit 120] [--include-headings] [--out <candidates.md>]");
-    process.exit(1);
-  }
-  const glossary = parseGlossary(flags.glossary);
-  const min = Number(flags.min ?? 3);
-  const limit = Number(flags.limit ?? 120);
-  const known = [];
-  if (glossary) {
-    for (const t of glossary.terms) {
-      for (const v of t.english.split(/\s+\/\s+/)) {
-        const n = scanNorm(v.replace(/\s*\([^)]*\)\s*$/, "").trim()).trim();
-        if (n) known.push(" " + n + " ");
-      }
-    }
-  }
-  const isCovered = (cand) => {
-    const n = scanNorm(cand);
-    return known.some((k) => n.includes(k) || k.includes(n));
-  };
-
-  const stats = new Map();
-  const bump = (display, chapter, source, weight) => {
-    const key = scanNorm(display).trim();
-    if (!key) return;
-    let e = stats.get(key);
-    if (!e) {
-      e = { display, count: 0, chapters: new Set(), sources: new Set(), weight: 0 };
-      stats.set(key, e);
-    }
-    e.count++;
-    e.chapters.add(chapter);
-    e.sources.add(source);
-    e.weight = Math.max(e.weight, weight);
-  };
-
-  for (const file of inputs) {
-    const chapter = (path.basename(file).match(/^\d+/) || [path.basename(file)])[0];
-    const text = readUtf8(file).replace(/\r\n/g, "\n");
-    let prose = splitSegmentsByCodeBlocks(text)
-      .filter((seg) => seg.type !== "code")
-      .map((seg) => seg.raw)
-      .join("\n");
-    prose = prose
-      .replace(/<!--[\s\S]*?-->/g, " ")
-      .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-      .replace(/@@[^@]*@@/g, " ")
-      .replace(/`[^`\n]*`/g, " ");
-
-    if (flags["include-headings"]) {
-      for (const m of prose.matchAll(/^#{2,4}\s+(.+?)\s*$/gm)) {
-        const h = m[1].replace(/\*\*/g, "").trim();
-        if (h.length <= 60) bump(h, chapter, "heading", 3);
-      }
-    }
-    for (const m of prose.matchAll(/\*\*([^*\n]{2,60})\*\*/g)) {
-      const b = m[1].trim().replace(/:$/, "").trim();
-      if (!b || SCAN_LABELS.test(b) || /^\/|\.[a-z]{1,4}$/i.test(b) || /SOLUTION/.test(b)) continue;
-      bump(b, chapter, "bold", 3);
-    }
-    for (const m of prose.matchAll(/\b([A-Z][A-Za-z0-9]*(?:[-\s][A-Z][A-Za-z0-9]*)+)\b/g)) {
-      const first = m[1].split(/[-\s]/)[0].toLowerCase();
-      if (SCAN_STOP.has(first) || SCAN_GENERIC.has(first)) continue;
-      bump(m[1].replace(/\s+/g, " "), chapter, "proper", 2);
-    }
-    const sentences = prose.toLowerCase().split(/[.!?:;\n]+\s|[\n]+/);
-    for (const sent of sentences) {
-      const tokens = (sent.match(/[a-z][a-z0-9+#]*(?:[.-][a-z0-9+#]+)*/g) || []).map((t) => t.replace(/[.-]+$/, ""));
-      for (const n of [2, 3]) {
-        for (let i = 0; i + n <= tokens.length; i++) {
-          const gram = tokens.slice(i, i + n);
-          if (gram.some((t) => t.length < 3 || SCAN_STOP.has(t) || SCAN_GENERIC.has(t))) continue;
-          bump(gram.join(" "), chapter, "ngram", 1);
-        }
-      }
-    }
-  }
-
-  let list = [...stats.values()].filter((e) => {
-    if (isCovered(e.display)) return false;
-    if (e.sources.has("bold") || e.sources.has("heading")) return e.count >= 1;
-    if (e.sources.has("proper")) return e.count >= 2;
-    return e.count >= min;
-  });
-  // Drop n-grams that are just fragments of a longer, equally frequent candidate.
-  list = list.filter((e) => {
-    if (!e.sources.has("ngram") || e.sources.size > 1) return true;
-    const n = scanNorm(e.display);
-    return !list.some((o) => o !== e && o.display.length > e.display.length && scanNorm(o.display).includes(n) && o.count >= e.count * 0.7);
-  });
-  list.sort((a, b) => b.count * b.weight - a.count * a.weight || a.display.localeCompare(b.display));
-  list = list.slice(0, limit);
-
-  const rows = list.map(
-    (e) => `| ${e.display} | ${e.count} | ${[...e.chapters].sort().join(",")} | ${[...e.sources].join("+")} |  |  |  |`
-  );
-  const md = [
-    "# Candidate terms (scan-terms)",
-    "",
-    `Files scanned: ${inputs.length} | already-covered terms hidden: ${known.length ? "yes" : "no glossary given"} | min count (n-grams): ${min}`,
-    "",
-    "| Candidate | Count | Chapters | Source | Decision | မြန်မာ | မှတ်ချက် |",
-    "|---|---|---|---|---|---|---|",
-    ...rows,
-    "",
-  ].join("\n");
-  if (flags.out && typeof flags.out === "string") {
-    ensureDir(path.dirname(path.resolve(flags.out)));
-    fs.writeFileSync(flags.out, md, "utf8");
-    console.log(`Candidates: ${rows.length} -> ${flags.out}`);
-  } else {
-    console.log(md);
-  }
-}
-
 function printHelp() {
   console.log(`
 Next.js Learn (Myanmar) Preprocess / Validate / Restore CLI
@@ -2106,18 +1731,6 @@ Commands:
 
   check-code <original.md> <final.md> [--ignore-mermaid]
       Directly verifies all code blocks match byte-for-byte between original and final files.
-      (Solutions folded with --fold-solutions are un-quoted automatically.)
-
-  glossary-fix <_glossary.md> [--status approved|proposed] [--out <file> | --write]
-      Converts "- English | Decision | မြန်မာ | note" bullet rows into table rows, normalizes decisions
-      (KEEP English -> KEEP, မြန်မာ -> MY), removes duplicates and reports conflicts. Dry-run unless --write/--out.
-
-  scan-terms <chapter1.md> [...] [--glossary a.md [--glossary b.md]] [--min 3] [--limit 120] [--include-headings] [--out <candidates.md>]
-      Lists candidate glossary terms (bold text, capitalized phrases, frequent word pairs) not yet covered by the glossary.
-
-  Notes:
-    --glossary can be repeated (e.g. core + project); later files override earlier ones.
-    restore --glossary <file> stamps  glossary: "<file>@<version>"  into the chapter frontmatter.
 `);
 }
 
@@ -2140,12 +1753,6 @@ switch (command) {
     break;
   case "check-code":
     cmdCheckCode(inputs, flags);
-    break;
-  case "glossary-fix":
-    cmdGlossaryFix(inputs, flags);
-    break;
-  case "scan-terms":
-    cmdScanTerms(inputs, flags);
     break;
   default:
     printHelp();
