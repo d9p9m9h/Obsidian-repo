@@ -1,0 +1,499 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\09 Streaming.md",
+  "chapter": "09",
+  "title": "Streaming",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/streaming",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nexport default function Loading() {\n  return <div>Loading...</div>;\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nimport DashboardSkeleton from '@/app/ui/skeletons';\n \nexport default function Loading() {\n  return <DashboardSkeleton />;\n}\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchLatestInvoices, fetchCardData } from '@/app/lib/data'; // remove fetchRevenue\n \nexport default async function Page() {\n  const revenue = await fetchRevenue() // delete this line\n  const latestInvoices = await fetchLatestInvoices();\n  const {\n    numberOfInvoices,\n    numberOfCustomers,\n    totalPaidInvoices,\n    totalPendingInvoices,\n  } = await fetchCardData();\n \n  return (\n    // ...\n  );\n}\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchLatestInvoices, fetchCardData } from '@/app/lib/data';\nimport { Suspense } from 'react';\nimport { RevenueChartSkeleton } from '@/app/ui/skeletons';\n \nexport default async function Page() {\n  const latestInvoices = await fetchLatestInvoices();\n  const {\n    numberOfInvoices,\n    numberOfCustomers,\n    totalPaidInvoices,\n    totalPendingInvoices,\n  } = await fetchCardData();\n \n  return (\n    <main>\n      <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>\n        Dashboard\n      </h1>\n      <div className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        <Card title=\"Collected\" value={totalPaidInvoices} type=\"collected\" />\n        <Card title=\"Pending\" value={totalPendingInvoices} type=\"pending\" />\n        <Card title=\"Total Invoices\" value={numberOfInvoices} type=\"invoices\" />\n        <Card\n          title=\"Total Customers\"\n          value={numberOfCustomers}\n          type=\"customers\"\n        />\n      </div>\n      <div className=\"mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8\">\n        <Suspense fallback={<RevenueChartSkeleton />}>\n          <RevenueChart />\n        </Suspense>\n        <LatestInvoices latestInvoices={latestInvoices} />\n      </div>\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\nimport { generateYAxis } from '@/app/lib/utils';\nimport { CalendarIcon } from '@heroicons/react/24/outline';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchRevenue } from '@/app/lib/data';\n \n// ...\n \nexport default async function RevenueChart() { // Make component async, remove the props\n  const revenue = await fetchRevenue(); // Fetch data inside the component\n \n  const chartHeight = 350;\n  const { yAxisLabels, topLabel } = generateYAxis(revenue);\n \n  if (!revenue || revenue.length === 0) {\n    return <p className=\"mt-4 text-gray-400\">No data available.</p>;\n  }\n \n  return (\n    // ...\n  );\n}\n \n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchCardData } from '@/app/lib/data'; // Remove fetchLatestInvoices\nimport { Suspense } from 'react';\nimport {\n  RevenueChartSkeleton,\n  LatestInvoicesSkeleton,\n} from '@/app/ui/skeletons';\n \nexport default async function Page() {\n  // Remove `const latestInvoices = await fetchLatestInvoices()`\n  const {\n    numberOfInvoices,\n    numberOfCustomers,\n    totalPaidInvoices,\n    totalPendingInvoices,\n  } = await fetchCardData();\n \n  return (\n    <main>\n      <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>\n        Dashboard\n      </h1>\n      <div className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        <Card title=\"Collected\" value={totalPaidInvoices} type=\"collected\" />\n        <Card title=\"Pending\" value={totalPendingInvoices} type=\"pending\" />\n        <Card title=\"Total Invoices\" value={numberOfInvoices} type=\"invoices\" />\n        <Card\n          title=\"Total Customers\"\n          value={numberOfCustomers}\n          type=\"customers\"\n        />\n      </div>\n      <div className=\"mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8\">\n        <Suspense fallback={<RevenueChartSkeleton />}>\n          <RevenueChart />\n        </Suspense>\n        <Suspense fallback={<LatestInvoicesSkeleton />}>\n          <LatestInvoices />\n        </Suspense>\n      </div>\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\nimport { ArrowPathIcon } from '@heroicons/react/24/outline';\nimport clsx from 'clsx';\nimport Image from 'next/image';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchLatestInvoices } from '@/app/lib/data';\n \nexport default async function LatestInvoices() { // Remove props\n  const latestInvoices = await fetchLatestInvoices();\n \n  return (\n    // ...\n  );\n}\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\nimport CardWrapper from '@/app/ui/dashboard/cards';\n// ...\nimport {\n  RevenueChartSkeleton,\n  LatestInvoicesSkeleton,\n  CardsSkeleton,\n} from '@/app/ui/skeletons';\n \nexport default async function Page() {\n  return (\n    <main>\n      <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>\n        Dashboard\n      </h1>\n      <div className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        <Suspense fallback={<CardsSkeleton />}>\n          <CardWrapper />\n        </Suspense>\n      </div>\n      // ...\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 9,
+      "placeholder": "@@CODE_9@@",
+      "info": "",
+      "raw": "```\n// ...\nimport { fetchCardData } from '@/app/lib/data';\n \n// ...\n \nexport default async function CardWrapper() {\n  const {\n    numberOfInvoices,\n    numberOfCustomers,\n    totalPaidInvoices,\n    totalPendingInvoices,\n  } = await fetchCardData();\n \n  return (\n    <>\n      <Card title=\"Collected\" value={totalPaidInvoices} type=\"collected\" />\n      <Card title=\"Pending\" value={totalPendingInvoices} type=\"pending\" />\n      <Card title=\"Total Invoices\" value={numberOfInvoices} type=\"invoices\" />\n      <Card\n        title=\"Total Customers\"\n        value={numberOfCustomers}\n        type=\"customers\"\n      />\n    </>\n  );\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Diagram showing time with sequential data fetching and parallel data fetching@@",
+      "alt": "Diagram showing time with sequential data fetching and parallel data fetching",
+      "rawAlt": "Diagram showing time with sequential data fetching and parallel data fetching",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fserver-rendering-with-streaming.png&w=3840&q=75",
+      "raw": "![Diagram showing time with sequential data fetching and parallel data fetching](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fserver-rendering-with-streaming.png&w=3840&q=75)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=Diagram showing time with sequential data fetching and parallel data fetching@@",
+      "alt": "Diagram showing time with sequential data fetching and parallel data fetching",
+      "rawAlt": "Diagram showing time with sequential data fetching and parallel data fetching",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fserver-rendering-with-streaming-chart.png&w=3840&q=75",
+      "raw": "![Diagram showing time with sequential data fetching and parallel data fetching](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fserver-rendering-with-streaming-chart.png&w=3840&q=75)"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@IMG_3|alt=Dashboard page with 'Loading...' text@@",
+      "alt": "Dashboard page with 'Loading...' text",
+      "rawAlt": "Dashboard page with 'Loading...' text",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Floading-page.png&w=1920&q=75",
+      "raw": "![Dashboard page with 'Loading...' text](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Floading-page.png&w=1920&q=75)"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@IMG_4|alt=Dashboard page with loading skeletons@@",
+      "alt": "Dashboard page with loading skeletons",
+      "rawAlt": "Dashboard page with loading skeletons",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Floading-page-with-skeleton.png&w=1920&q=75",
+      "raw": "![Dashboard page with loading skeletons](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Floading-page-with-skeleton.png&w=1920&q=75)"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@IMG_5|alt=Folder structure showing how to create a route group using parentheses@@",
+      "alt": "Folder structure showing how to create a route group using parentheses",
+      "rawAlt": "Folder structure showing how to create a route group using parentheses",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Froute-group.png&w=3840&q=75",
+      "raw": "![Folder structure showing how to create a route group using parentheses](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Froute-group.png&w=3840&q=75)"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@IMG_6|alt=Dashboard page with revenue chart skeleton and loaded Card and Latest Invoices components@@",
+      "alt": "Dashboard page with revenue chart skeleton and loaded Card and Latest Invoices components",
+      "rawAlt": "Dashboard page with revenue chart skeleton and loaded Card and Latest Invoices components",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Floading-revenue-chart.png&w=1920&q=75",
+      "raw": "![Dashboard page with revenue chart skeleton and loaded Card and Latest Invoices components](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Floading-revenue-chart.png&w=1920&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Diagram showing time with sequential data fetching and parallel data fetching"
+      },
+      {
+        "id": 2,
+        "alt": "Diagram showing time with sequential data fetching and parallel data fetching"
+      },
+      {
+        "id": 3,
+        "alt": "Dashboard page with 'Loading...' text"
+      },
+      {
+        "id": 4,
+        "alt": "Dashboard page with loading skeletons"
+      },
+      {
+        "id": 5,
+        "alt": "Folder structure showing how to create a route group using parentheses"
+      },
+      {
+        "id": 6,
+        "alt": "Dashboard page with revenue chart skeleton and loaded Card and Latest Invoices components"
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Streaming",
+        "text": "Streaming",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## What is streaming?",
+        "text": "What is streaming?",
+        "hasEmptyLink": false,
+        "line": 18
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 37
+      },
+      {
+        "level": 2,
+        "rawLine": "## Streaming a whole page with `loading.tsx`",
+        "text": "Streaming a whole page with `loading.tsx`",
+        "hasEmptyLink": false,
+        "line": 55
+      },
+      {
+        "level": 3,
+        "rawLine": "### Adding loading skeletons",
+        "text": "Adding loading skeletons",
+        "hasEmptyLink": false,
+        "line": 75
+      },
+      {
+        "level": 3,
+        "rawLine": "### Fixing the loading skeleton bug with route groups",
+        "text": "Fixing the loading skeleton bug with route groups",
+        "hasEmptyLink": false,
+        "line": 89
+      },
+      {
+        "level": 3,
+        "rawLine": "### Streaming a component",
+        "text": "Streaming a component",
+        "hasEmptyLink": false,
+        "line": 105
+      },
+      {
+        "level": 3,
+        "rawLine": "### Practice: Streaming `<LatestInvoices>`",
+        "text": "Practice: Streaming `<LatestInvoices>`",
+        "hasEmptyLink": false,
+        "line": 137
+      },
+      {
+        "level": 2,
+        "rawLine": "## Grouping components",
+        "text": "Grouping components",
+        "hasEmptyLink": false,
+        "line": 158
+      },
+      {
+        "level": 2,
+        "rawLine": "## Deciding where to place your Suspense boundaries",
+        "text": "Deciding where to place your Suspense boundaries",
+        "hasEmptyLink": false,
+        "line": 186
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 206
+      },
+      {
+        "level": 2,
+        "rawLine": "## Looking ahead",
+        "text": "Looking ahead",
+        "hasEmptyLink": false,
+        "line": 228
+      }
+    ],
+    "markers": {
+      "solutionStart": 1,
+      "solutionEnd": 1,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "loading.tsx",
+      "loading.tsx",
+      "<Suspense>",
+      "<Suspense>",
+      "loading.tsx",
+      "/app/dashboard",
+      "loading.tsx",
+      "loading.tsx",
+      "<SideNav>",
+      "<SideNav>",
+      "Loading…",
+      "loading.tsx",
+      "loading.tsx",
+      "<DashboardSkeleton>",
+      "loading.tsx",
+      "/invoices/page.tsx",
+      "/customers/page.tsx",
+      "/(overview)",
+      "loading.tsx",
+      "page.tsx",
+      "loading.tsx",
+      "()",
+      "/dashboard/(overview)/page.tsx",
+      "/dashboard",
+      "loading.tsx",
+      "(marketing)",
+      "(shop)",
+      "fetchRevenue()",
+      "fetchRevenue()",
+      "/dashboard/(overview)/page.tsx",
+      "<Suspense>",
+      "<RevenueChart />",
+      "<RevenueChartSkeleton>",
+      "<RevenueChart>",
+      "<RevenueChart>",
+      "<LatestInvoices>",
+      "<LatestInvoices>",
+      "fetchLatestInvoices()",
+      "<LatestInvoices>",
+      "<Suspense>",
+      "<LatestInvoicesSkeleton>",
+      "<LatestInvoices>",
+      "<Card>",
+      "<SideNav/>",
+      "page.tsx",
+      "<Card>",
+      "fetchCardData()",
+      "<CardWrapper />",
+      "<CardsSkeleton />",
+      "<CardWrapper />",
+      "/app/ui/dashboard/cards.tsx",
+      "fetchCardData()",
+      "<CardWrapper/>",
+      "loading.tsx"
+    ],
+    "urls": [
+      "http://localhost:3000/dashboard",
+      "http://localhost:3000/dashboard",
+      "https://nextjs.org/docs/app/building-your-application/routing/route-groups"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 9988,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Diagram showing time with sequential data fetching and parallel data fetching"
+        },
+        {
+          "id": 2,
+          "alt": "Diagram showing time with sequential data fetching and parallel data fetching"
+        },
+        {
+          "id": 3,
+          "alt": "Dashboard page with 'Loading...' text"
+        },
+        {
+          "id": 4,
+          "alt": "Dashboard page with loading skeletons"
+        },
+        {
+          "id": 5,
+          "alt": "Folder structure showing how to create a route group using parentheses"
+        },
+        {
+          "id": 6,
+          "alt": "Dashboard page with revenue chart skeleton and loaded Card and Latest Invoices components"
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Streaming",
+          "text": "Streaming",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## What is streaming?",
+          "text": "What is streaming?",
+          "hasEmptyLink": false,
+          "line": 18
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 37
+        },
+        {
+          "level": 2,
+          "rawLine": "## Streaming a whole page with `loading.tsx`",
+          "text": "Streaming a whole page with `loading.tsx`",
+          "hasEmptyLink": false,
+          "line": 55
+        },
+        {
+          "level": 3,
+          "rawLine": "### Adding loading skeletons",
+          "text": "Adding loading skeletons",
+          "hasEmptyLink": false,
+          "line": 75
+        },
+        {
+          "level": 3,
+          "rawLine": "### Fixing the loading skeleton bug with route groups",
+          "text": "Fixing the loading skeleton bug with route groups",
+          "hasEmptyLink": false,
+          "line": 89
+        },
+        {
+          "level": 3,
+          "rawLine": "### Streaming a component",
+          "text": "Streaming a component",
+          "hasEmptyLink": false,
+          "line": 105
+        },
+        {
+          "level": 3,
+          "rawLine": "### Practice: Streaming `<LatestInvoices>`",
+          "text": "Practice: Streaming `<LatestInvoices>`",
+          "hasEmptyLink": false,
+          "line": 137
+        },
+        {
+          "level": 2,
+          "rawLine": "## Grouping components",
+          "text": "Grouping components",
+          "hasEmptyLink": false,
+          "line": 158
+        },
+        {
+          "level": 2,
+          "rawLine": "## Deciding where to place your Suspense boundaries",
+          "text": "Deciding where to place your Suspense boundaries",
+          "hasEmptyLink": false,
+          "line": 186
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 206
+        },
+        {
+          "level": 2,
+          "rawLine": "## Looking ahead",
+          "text": "Looking ahead",
+          "hasEmptyLink": false,
+          "line": 228
+        }
+      ],
+      "markers": {
+        "solutionStart": 1,
+        "solutionEnd": 1,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "loading.tsx",
+        "loading.tsx",
+        "<Suspense>",
+        "<Suspense>",
+        "loading.tsx",
+        "/app/dashboard",
+        "loading.tsx",
+        "loading.tsx",
+        "<SideNav>",
+        "<SideNav>",
+        "Loading…",
+        "loading.tsx",
+        "loading.tsx",
+        "<DashboardSkeleton>",
+        "loading.tsx",
+        "/invoices/page.tsx",
+        "/customers/page.tsx",
+        "/(overview)",
+        "loading.tsx",
+        "page.tsx",
+        "loading.tsx",
+        "()",
+        "/dashboard/(overview)/page.tsx",
+        "/dashboard",
+        "loading.tsx",
+        "(marketing)",
+        "(shop)",
+        "fetchRevenue()",
+        "fetchRevenue()",
+        "/dashboard/(overview)/page.tsx",
+        "<Suspense>",
+        "<RevenueChart />",
+        "<RevenueChartSkeleton>",
+        "<RevenueChart>",
+        "<RevenueChart>",
+        "<LatestInvoices>",
+        "<LatestInvoices>",
+        "fetchLatestInvoices()",
+        "<LatestInvoices>",
+        "<Suspense>",
+        "<LatestInvoicesSkeleton>",
+        "<LatestInvoices>",
+        "<Card>",
+        "<SideNav/>",
+        "page.tsx",
+        "<Card>",
+        "fetchCardData()",
+        "<CardWrapper />",
+        "<CardsSkeleton />",
+        "<CardWrapper />",
+        "/app/ui/dashboard/cards.tsx",
+        "fetchCardData()",
+        "<CardWrapper/>",
+        "loading.tsx"
+      ],
+      "urls": [
+        "http://localhost:3000/dashboard",
+        "http://localhost:3000/dashboard",
+        "https://nextjs.org/docs/app/building-your-application/routing/route-groups"
+      ]
+    }
+  ]
+}

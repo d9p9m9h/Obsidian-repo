@@ -1,0 +1,13 @@
+- chunk | KEEP | chunk | Data ကို streaming လုပ်ရာတွင် ခွဲပို့သည့် အစိတ်အပိုင်းငယ်
+- sequential data fetching | KEEP | sequential data fetching | တစ်ခုပြီးမှ တစ်ခု အစဉ်လိုက် data fetch လုပ်ခြင်း
+- parallel data fetching | KEEP | parallel data fetching | တစ်ပြိုင်တည်း data fetch လုပ်ခြင်း
+- fallback | KEEP | fallback | Content load မပြီးမီ အစားထိုးပြသသည့် UI/component
+- interruptable navigation | KEEP | interruptable navigation | Page load မပြီးမီ တခြား route သို့ ကြားဖြတ်သွားလာနိုင်ခြင်း
+- loading skeleton | KEEP | loading skeleton | Content load နေစဉ် ယာယီပြသသည့် UI ပုံကြမ်း
+- Route Groups | KEEP | Route Groups | URL path ကို မထိခိုက်ဘဲ ဖိုင်များကို အုပ်စုခွဲပေးသည့် Next.js feature
+- Suspense boundary | KEEP | Suspense boundary | Suspense ဖြင့် ခြုံပတ်ကန့်သတ်ထားသော ဧရိယာ
+- wrapper component | KEEP | wrapper component | တခြား component များကို အုပ်စုဖွဲ့ ခြုံပတ်ပေးသည့် component
+- loading state | KEEP | loading state | Data load နေဆဲ အခြေအနေ
+- error boundary | KEEP | error boundary | React တွင် error များကို ဖမ်းယူကိုင်တွယ်သည့် boundary
+- file system | KEEP | file system | Folder နှင့် ဖိုင် ဖွဲ့စည်းတည်ဆောက်ပုံ
+- parent component | KEEP | parent component | အပေါ်အဆင့် မိခင် component

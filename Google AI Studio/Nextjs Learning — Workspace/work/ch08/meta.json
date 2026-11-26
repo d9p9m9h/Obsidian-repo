@@ -1,0 +1,160 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\08 Static and Dynamic Rendering.md",
+  "chapter": "08",
+  "title": "Static and Dynamic Rendering",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nexport async function fetchRevenue() {\n  try {\n    // We artificially delay a response for demo purposes.\n    // Don't do this in production :)\n    console.log('Fetching revenue data...');\n    await new Promise((resolve) => setTimeout(resolve, 3000));\n \n    const data = await sql<Revenue[]>`SELECT * FROM revenue`;\n \n    console.log('Data fetch completed after 3 seconds.');\n \n    return data;\n  } catch (error) {\n    console.error('Database Error:', error);\n    throw new Error('Failed to fetch revenue data.');\n  }\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nFetching revenue data...\nData fetch completed after 3 seconds.\n```"
+    }
+  ],
+  "images": [],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2
+    ],
+    "imgPlaceholders": [],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Static and Dynamic Rendering",
+        "text": "Static and Dynamic Rendering",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 3,
+        "rawLine": "### What is Static Rendering?",
+        "text": "What is Static Rendering?",
+        "hasEmptyLink": false,
+        "line": 19
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 33
+      },
+      {
+        "level": 2,
+        "rawLine": "## What is Dynamic Rendering?",
+        "text": "What is Dynamic Rendering?",
+        "hasEmptyLink": false,
+        "line": 55
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 63
+      },
+      {
+        "level": 2,
+        "rawLine": "## Simulating a Slow Data Fetch",
+        "text": "Simulating a Slow Data Fetch",
+        "hasEmptyLink": false,
+        "line": 81
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "app/lib/data.ts",
+      "console.log",
+      "setTimeout",
+      "fetchRevenue()"
+    ],
+    "urls": [
+      "https://nextjs.org/docs/app/building-your-application/data-fetching/fetching-caching-and-revalidating#revalidating-data",
+      "https://vercel.com/",
+      "http://localhost:3000/dashboard/"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 4142,
+      "codePlaceholders": [
+        1,
+        2
+      ],
+      "imgPlaceholders": [],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Static and Dynamic Rendering",
+          "text": "Static and Dynamic Rendering",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 3,
+          "rawLine": "### What is Static Rendering?",
+          "text": "What is Static Rendering?",
+          "hasEmptyLink": false,
+          "line": 19
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 33
+        },
+        {
+          "level": 2,
+          "rawLine": "## What is Dynamic Rendering?",
+          "text": "What is Dynamic Rendering?",
+          "hasEmptyLink": false,
+          "line": 55
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 63
+        },
+        {
+          "level": 2,
+          "rawLine": "## Simulating a Slow Data Fetch",
+          "text": "Simulating a Slow Data Fetch",
+          "hasEmptyLink": false,
+          "line": 81
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "app/lib/data.ts",
+        "console.log",
+        "setTimeout",
+        "fetchRevenue()"
+      ],
+      "urls": [
+        "https://nextjs.org/docs/app/building-your-application/data-fetching/fetching-caching-and-revalidating#revalidating-data",
+        "https://vercel.com/",
+        "http://localhost:3000/dashboard/"
+      ]
+    }
+  ]
+}
