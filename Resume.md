@@ -14,13 +14,13 @@ Entry-level Web Developer with practical training in web development using PHP, 
 
 ## TECHNICAL SKILLS
 
-**Web Technologies:** HTML, CSS, JavaScript
+**Web Technologies:** HTML, CSS, JavaScript, Typescript 
 
-**Backend & Frameworks:** PHP, Laravel, Blade, Express
+**Backend & Frameworks:** PHP, Laravel, Blade
 
-**Frontend & Mobile:** React, React Native, Next.js, Tailwind CSS
+**Frontend & Mobile:** React, Next.js, Bootstrap, Tailwind CSS
 
-**Databases:** MySQL, PostgreSQL
+**Databases:** MySQL
 
 **Tools & Platforms:** Git, GitHub, Vercel, Neon
 
