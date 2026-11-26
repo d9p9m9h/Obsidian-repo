@@ -417,13 +417,13 @@ node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --o
 node pipeline.mjs restore ./work/ch/out-part-1.md ./work/ch/out-part-2.md ./work/ch/out-part-3.md --meta ./work/ch/meta.json --out ./translated/.md --fold-solutions
 ```
 
-   ```text
-   MODE: TEACH
-   CHAPTER: 
-   SOURCE: 
-   ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
-   ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
-   ```
+```text
+MODE: TEACH
+CHAPTER: 
+SOURCE: 
+ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
+ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
+```
 
 ```bash
 node pipeline.mjs validate-teach ./work/ch/teach.md --translated ./translated/0.md
