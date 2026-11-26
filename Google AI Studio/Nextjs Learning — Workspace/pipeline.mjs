@@ -656,8 +656,7 @@ function parseGlossary(glossaryPath) {
     if (mode === "terms" && cols.length >= 5) {
       terms.push({
         english: cols[0],
-        decision: cols[1].toUpperCase(),
-        myanmar: cols[2],
+        decision: cols[1].toUpperCase().trim().split(/\s+/)[0], myanmar: cols[2],
         note: cols[3],
         status: cols[4],
       });
@@ -1361,7 +1360,7 @@ function cmdRestore(inputs, flags) {
 
   const restoredBlocks = splitSegmentsByCodeBlocks(merged)
     .filter((s) => s.type === "code")
-    .map((s) => s.raw);
+    .map((s) => unquoteFolded(s.raw));
 
   if (restoredBlocks.length !== meta.codeBlocks.length) {
     console.error(
@@ -1411,6 +1410,13 @@ function convertSolutionsToObsidianCallouts(text) {
     }
   }
   return out.join("\n");
+}
+
+
+function unquoteFolded(raw) {
+  const lines = raw.split("\n");
+  if (!lines.every((l) => l === ">" || l.startsWith("> "))) return raw;
+  return lines.map((l) => (l === ">" ? "" : l.slice(2))).join("\n");
 }
 
 // ============================================================================
@@ -1660,7 +1666,10 @@ function cmdCheckCode(inputs, flags) {
   const finalText = extractYamlFrontmatter(readUtf8(inputs[1])).body;
 
   const origBlocks = splitSegmentsByCodeBlocks(origText).filter((s) => s.type === "code");
-  let finalBlocks = splitSegmentsByCodeBlocks(finalText).filter((s) => s.type === "code");
+  let finalBlocks = splitSegmentsByCodeBlocks(finalText)
+    .filter((s) => s.type === "code")
+    .map((s) => ({ ...s, raw: unquoteFolded(s.raw) }));
+
   if (flags["ignore-mermaid"]) {
     finalBlocks = finalBlocks.filter((s) => s.info !== "mermaid");
   }
