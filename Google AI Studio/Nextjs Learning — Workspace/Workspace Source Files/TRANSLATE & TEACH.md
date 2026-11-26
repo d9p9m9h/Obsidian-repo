@@ -1,3 +1,5 @@
+#
+
 ဒီ ၃ ခုကို အောက်ပါ ဒီဇိုင်းနဲ့ ရေးထားပါတယ်။
 
 - **MODE နှစ်မျိုး** (TRANSLATE / TEACH) ကို system instruction တစ်ခုတည်းမှာ ထားထားပါတယ်။ ဘာသာပြန်ကို စစ်ပြီးမှ ရှင်းလင်းချက် callout တွေ ထုတ်မှာမို့ ဘာသာပြန်ထဲ ရှင်းလင်းချက် မရောပါဘူး။ Pilot မှာ ပြဿနာမရှိရင် နောက်မှ ပေါင်းလို့ရပါတယ်။
@@ -7,7 +9,7 @@
 
 ## ၁။ System Instructions
 
-```
+```markdown
 # အခန်းကဏ္ဍ
 သင်ဟာ official "Next.js Learn — App Router Dashboard Course" ကို မြန်မာလို ပြင်ဆင်ပေးတဲ့ ဘာသာပြန်သူနဲ့ သင်ကြားမှု ရေးသားသူ ဖြစ်တယ်။ ဖတ်မယ့်သူက web development အခြေခံရှိပြီး English ဖတ်ရာမှာ အခက်အခဲရှိတယ်။ ရလဒ်အားလုံးကို Obsidian ထဲ ထည့်သုံးမယ့် markdown ဖိုင်အဖြစ်သာ ထုတ်ပေးရတယ်။
 
@@ -147,7 +149,7 @@ MY: Server Components တွေက server ပေါ်မှာ run တာမိ
 
 **ဘာသာပြန် စတင်ရန်** (chapter တစ်ခုအတွက် chat တစ်ခု၊ `_glossary.md` ကို ပူးတွဲပါ):
 
-```
+```text
 MODE: TRANSLATE
 CHAPTER: 07
 TITLE: Fetching Data
@@ -165,7 +167,7 @@ Markdown ရလဒ်ကို fence တစ်ခုထဲမှာပဲ ထု
 
 **နောက်အပိုင်း (chapter ကို ခွဲထားရင်)**:
 
-```
+```text
 MODE: TRANSLATE
 PART: 2/3
 နောက်အပိုင်းပါ။ Frontmatter/H1 မထည့်ဘဲ ဆက်ပါ။ ပထမအပိုင်းနဲ့ ဝေါဟာရ တစ်သမတ်တည်း ထားပါ။
@@ -177,13 +179,13 @@ PART: 2/3
 
 **ဖြတ်ကျသွားရင်**:
 
-```
+```text
 CONTINUE
 ```
 
 **ဘာသာပြန်ပြီး၊ စစ်ပြီးမှ — Teaching callout ထုတ်ရန်** (ဘာသာပြန်ခဲ့တဲ့ chat အတူတူမှာ):
 
-```
+```text
 MODE: TEACH
 CHAPTER: 0
 SOURCE: 
@@ -208,53 +210,53 @@ version: 0.1
 
 ## ဝေါဟာရ
 
-| English | Decision | မြန်မာ | မှတ်ချက် / ကိုးကား URL | Status |
-|---|---|---|---|---|
-| Server Component | KEEP | — | | proposed |
-| Client Component | KEEP | — | | proposed |
-| Server Action | KEEP | — | | proposed |
-| Route Handler | KEEP | — | | proposed |
-| Suspense | KEEP | — | | proposed |
-| layout / page (file) | KEEP | — | layout.tsx, page.tsx | proposed |
-| props / hook | KEEP | — | | proposed |
-| cache | KEEP | — | | proposed |
-| metadata | KEEP | — | | proposed |
-| Proxy (Next.js) | KEEP | — | | proposed |
-| URL search params | KEEP | — | | proposed |
-| API layer / ORM / SQL injection | KEEP | — | | proposed |
-| static rendering / dynamic rendering | KEEP | — | course concept နာမည် | proposed |
-| streaming | KEEP | — | | proposed |
-| route segment | MY+EN | route အပိုင်း | | proposed |
-| nested routing | MY+EN | ထပ်ဆင့် route | | proposed |
-| file-system routing | MY+EN | ဖိုင်စနစ်အခြေပြု routing | | proposed |
-| request waterfall | MY+EN | တစ်ဆင့်ပြီးမှ တစ်ဆင့် တောင်းဆိုမှု | | proposed |
-| parallel data fetching | MY+EN | တစ်ပြိုင်နက် data ယူခြင်း | | proposed |
-| prerender | MY+EN | ကြိုတင် render လုပ်ခြင်း | | proposed |
-| revalidate | MY+EN | cache ကို ပြန်လည်မွမ်းမံခြင်း | | proposed |
-| placeholder data | MY+EN | ယာယီ နမူနာ data | | proposed |
-| seed (the database) | MY+EN | database ထဲ အစပိုင်း data ဖြည့်ခြင်း | | proposed |
-| colocation | MY+EN | ဆက်စပ်ဖိုင်တွေကို အနီးအနားမှာ ထားခြင်း | | proposed |
-| debouncing | MY+EN | ရိုက်ပြီးမှ ခဏစောင့်ပြီးမှ အလုပ်လုပ်စေခြင်း | | proposed |
-| mutate data | MY+EN | data ကို ပြောင်းလဲခြင်း | | proposed |
-| fallback UI | MY+EN | အစားထိုးပြသတဲ့ UI | | proposed |
-| authentication | MY+EN | အထောက်အထား စစ်ဆေးခြင်း | | proposed |
-| authorization | MY+EN | ခွင့်ပြုချက် သတ်မှတ်ခြင်း | | proposed |
-| accessibility | MY+EN | လူတိုင်း အသုံးပြုနိုင်မှု | | proposed |
+| English                              | Decision | မြန်မာ                        | မှတ်ချက် / ကိုးကား URL     | Status   |
+| ------------------------------------ | -------- | --------------------------- | -------------------- | -------- |
+| Server Component                     | KEEP     | —                           |                      | proposed |
+| Client Component                     | KEEP     | —                           |                      | proposed |
+| Server Action                        | KEEP     | —                           |                      | proposed |
+| Route Handler                        | KEEP     | —                           |                      | proposed |
+| Suspense                             | KEEP     | —                           |                      | proposed |
+| layout / page (file)                 | KEEP     | —                           | layout.tsx, page.tsx | proposed |
+| props / hook                         | KEEP     | —                           |                      | proposed |
+| cache                                | KEEP     | —                           |                      | proposed |
+| metadata                             | KEEP     | —                           |                      | proposed |
+| Proxy (Next.js)                      | KEEP     | —                           |                      | proposed |
+| URL search params                    | KEEP     | —                           |                      | proposed |
+| API layer / ORM / SQL injection      | KEEP     | —                           |                      | proposed |
+| static rendering / dynamic rendering | KEEP     | —                           | course concept နာမည်  | proposed |
+| streaming                            | KEEP     | —                           |                      | proposed |
+| route segment                        | MY+EN    | route အပိုင်း                  |                      | proposed |
+| nested routing                       | MY+EN    | ထပ်ဆင့် route                  |                      | proposed |
+| file-system routing                  | MY+EN    | ဖိုင်စနစ်အခြေပြု routing            |                      | proposed |
+| request waterfall                    | MY+EN    | တစ်ဆင့်ပြီးမှ တစ်ဆင့် တောင်းဆိုမှု         |                      | proposed |
+| parallel data fetching               | MY+EN    | တစ်ပြိုင်နက် data ယူခြင်း            |                      | proposed |
+| prerender                            | MY+EN    | ကြိုတင် render လုပ်ခြင်း            |                      | proposed |
+| revalidate                           | MY+EN    | cache ကို ပြန်လည်မွမ်းမံခြင်း         |                      | proposed |
+| placeholder data                     | MY+EN    | ယာယီ နမူနာ data               |                      | proposed |
+| seed (the database)                  | MY+EN    | database ထဲ အစပိုင်း data ဖြည့်ခြင်း |                      | proposed |
+| colocation                           | MY+EN    | ဆက်စပ်ဖိုင်တွေကို အနီးအနားမှာ ထားခြင်း   |                      | proposed |
+| debouncing                           | MY+EN    | ရိုက်ပြီးမှ ခဏစောင့်ပြီးမှ အလုပ်လုပ်စေခြင်း    |                      | proposed |
+| mutate data                          | MY+EN    | data ကို ပြောင်းလဲခြင်း             |                      | proposed |
+| fallback UI                          | MY+EN    | အစားထိုးပြသတဲ့ UI                |                      | proposed |
+| authentication                       | MY+EN    | အထောက်အထား စစ်ဆေးခြင်း            |                      | proposed |
+| authorization                        | MY+EN    | ခွင့်ပြုချက် သတ်မှတ်ခြင်း               |                      | proposed |
+| accessibility                        | MY+EN    | လူတိုင်း အသုံးပြုနိုင်မှု                |                      | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
-| English | မြန်မာ | Status |
-|---|---|---|
-| In this chapter... | ဒီအခန်းမှာ... | proposed |
-| Here are the topics we'll cover | လေ့လာမယ့် ခေါင်းစဉ်များ | proposed |
-| It's time to take a quiz! | Quiz လေး ဖြေကြည့်ရအောင်! | proposed |
-| Test your knowledge and see what you've just learned. | လေ့လာပြီးတာတွေကို စမ်းသပ်ကြည့်ပါ။ | proposed |
-| Practice: | လေ့ကျင့်ခန်း: | proposed |
-| Hint | အရိပ်အမြွက် (Hint) | proposed |
-| Note | မှတ်ချက် | proposed |
-| Good to know | သိထားသင့်တာ | proposed |
+| English                                                     | မြန်မာ                    | Status   |
+| ----------------------------------------------------------- | ----------------------- | -------- |
+| In this chapter...                                          | ဒီအခန်းမှာ...              | proposed |
+| Here are the topics we'll cover                             | လေ့လာမယ့် ခေါင်းစဉ်များ         | proposed |
+| It's time to take a quiz!                                   | Quiz လေး ဖြေကြည့်ရအောင်!        | proposed |
+| Test your knowledge and see what you've just learned.       | လေ့လာပြီးတာတွေကို စမ်းသပ်ကြည့်ပါ။    | proposed |
+| Practice:                                                   | လေ့ကျင့်ခန်း:                 | proposed |
+| Hint                                                        | အရိပ်အမြွက် (Hint)           | proposed |
+| Note                                                        | မှတ်ချက်                    | proposed |
+| Good to know                                                | သိထားသင့်တာ                | proposed |
 | Once you're ready, expand the toggle below for the solution | အဆင်သင့်ဖြစ်ရင် အောက်က အဖြေကို ကြည့်ပါ | proposed |
-| Recommended reading / Further reading | ထပ်ဆင့်ဖတ်ရန် | proposed |
+| Recommended reading / Further reading                       | ထပ်ဆင့်ဖတ်ရန်                | proposed |
 
 ## ဆုံးဖြတ်ချက် မှတ်တမ်း
 - (NEW-TERMS comment တွေက ဝေါဟာရအသစ်တွေကို ဒီမှာ စုပြီး ဆုံးဖြတ်ပါ)
@@ -266,7 +268,8 @@ version: 0.1
 
 ဒီ chat တစ်ခုတည်းမှာပဲ **URL context ကို ဖွင့်ပါ**။ ဘာသာပြန် chat တွေမှာတော့ tools အကုန်ပိတ်ထားပါ။ မဟုတ်ရင် AI က မူရင်းမဟုတ်တာတွေ ရောထည့်လာနိုင်ပါတယ်။
 
-```
+```text
+
 သင်က မြန်မာ web development စာပေက ဝေါဟာရ ထုတ်ယူသူ ဖြစ်တယ်။ အောက်က URL တွေကို ဖတ်ပါ:
 - (URL 1)
 - (URL 2)
@@ -296,6 +299,7 @@ version: 0.1
 ---
 
 ## အစအဆုံး Process အစဉ်လိုက်
+
 တစ်ခုချင်း စိတ်ရှုပ်မနေဘဲ လိုက်လုပ်ရုံပဲ ဖြစ်အောင် **အစအဆုံး Process အစဉ်လိုက်** စီပေးထားပါတယ်။
 
 ---
@@ -315,13 +319,17 @@ version: 0.1
 ### အပိုင်း (၂) — Chapter တစ်ခုချင်းစီအတွက် လုပ်ရမယ့် Process (ဥပမာ Chapter 07)
 
 #### Step 1: `preprocess` (မူရင်းဖိုင်ကို Prompt အဖြစ် ပြောင်း)
+
 VS Code Terminal မှာ Run ပါ:
+
 ```bash
 node pipeline.mjs preprocess "chapters/.md" --out ./work/ch0
 ```
+
 - `./work/ch07/` ထဲမှာ **`prompt-part-1.txt`** (ဖိုင်ရှည်ရင် `prompt-part-2.txt` ပါ) ထွက်လာပါမယ်။
 
 #### Step 2: AI Studio မှာ ဘာသာပြန် (`MODE: TRANSLATE`)
+
 1. Chat အသစ်တစ်ခု ဖွင့်ပြီး **`_glossary.md`** ကို Attach တင်ပါ။
 2. `prompt-part-1.txt` ထဲက စာအကုန် Copy → Paste လုပ်ပြီး Run ပါ။
 3. AI ထုတ်ပေးတဲ့ ````markdown` block ကို Copy နှိပ်ပြီး `./work/ch07/out-part-1.md` အဖြစ် သိမ်းပါ။
@@ -329,6 +337,7 @@ node pipeline.mjs preprocess "chapters/.md" --out ./work/ch0
    - *(`prompt-part-2.txt` ရှိသေးရင် Chat အတူတူမှာပဲ ဆက်ထည့်ပြီး `out-part-2.md` အဖြစ် သိမ်းပါ။)*
 
 #### Step 3: ဘာသာပြန် စစ်ဆေးခြင်း (`validate-translate`)
+
 ```bash
 # ၁ ပိုင်းတည်းဆိုရင်:
 node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/meta.json --glossary _glossary.md
@@ -336,17 +345,23 @@ node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/
 # ၂ ပိုင်းခွဲထားရင် ပေါင်းစစ်ရန်:
 node pipeline.mjs validate-translate ./work/ch0/out-part-1.md ./work/ch0/out-part-2.md --meta ./work/ch0/meta.json --glossary _glossary.md
 ```
+
 - `PASS` ဖြစ်ရင် Step 4 သွားပါ။ `[ERROR]` ပြရင် ပြတဲ့လိုင်းကို ပြင်ပြီး ပြန်စစ်ပါ။
 
 #### Step 4: Code Block နဲ့ Image ပြန်ထည့်ခြင်း (`restore`)
+
 ```bash
 node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json --out ./translated/0.md --fold-solutions
 ```
+
 *(2 parts ဆိုရင် `out-part-1.md out-part-2.md` နှစ်ဖိုင်လုံး ဆက်ရေးပေးပါ။ Solution toggle ကို Obsidian callout အဖြစ် တစ်ခါတည်း ခေါက်သိမ်းချင်ရင် နောက်ဆုံးမှာ `--fold-solutions` ထည့်နိုင်ပါတယ်။)*
+
 - ဒီအဆင့်မှာ `./translated/07-fetching-data.md.new-terms.md` ထွက်လာရင် ဝေါဟာရအသစ်တွေကို `_glossary.md` ထဲ မှတ်ထားပါ။
 
 #### Step 5: AI Studio မှာ ရှင်းလင်းချက် Callout ထုတ် (`MODE: TEACH`)
+
 1. **ခုနက ဘာသာပြန်ခဲ့တဲ့ Chat အတူတူ** ထဲမှာပဲ `TRANSLATE & TEACH.md` အပိုင်း (၂) က `MODE: TEACH` prompt ကို Paste လုပ်ပြီး Run ပါ:
+
    ```text
    MODE: TEACH
    CHAPTER: 0
@@ -354,20 +369,25 @@ node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json
    ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
    ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
    ```
+
 2. ထွက်လာတဲ့ ````markdown` block ကို Copy နှိပ်ပြီး `./work/ch0/teach.md` အဖြစ် သိမ်းပါ။
 
 #### Step 6: Callout စစ်ပြီး ပေါင်းထည့်ခြင်း (`validate-teach` + `inject-teach`)
+
 ```bash
 node pipeline.mjs validate-teach ./work/ch0/teach.md --translated ./translated/0.md
 ```
+
 ```bash
 node pipeline.mjs inject-teach ./translated/0.md --teach ./work/ch0/teach.md --out ./obsidian/0.md
 ```
 
 #### Step 7: နောက်ဆုံး စိတ်ချရအောင် Code Block စစ် (`check-code`)
+
 ```bash
 node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
 ```
+
 - `PASS` ပြပြီဆိုရင် `./obsidian/0.md` ကို Obsidian Vault ထဲ ထည့်ဖတ်လို့ ရပါပြီ!
 
 ---
@@ -375,6 +395,7 @@ node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
 ```bash
 node pipeline.mjs preprocess "chapters/.md" --out ./work/ch0
 ```
+
 ```bash
 # ၁ ပိုင်းတည်းဆိုရင်:
 node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/meta.json --glossary _glossary.md
@@ -382,6 +403,7 @@ node pipeline.mjs validate-translate ./work/ch0/out-part-1.md --meta ./work/ch0/
 # ၂ ပိုင်းခွဲထားရင် ပေါင်းစစ်ရန်:
 node pipeline.mjs validate-translate ./work/ch0/out-part-1.md ./work/ch0/out-part-2.md --meta ./work/ch0/meta.json --glossary _glossary.md
 ```
+
 ```bash
 node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json --out ./translated/0.md --fold-solutions
 ```
@@ -397,9 +419,11 @@ node pipeline.mjs restore ./work/ch00/out-part-1.md --meta ./work/ch00/meta.json
 ```bash
 node pipeline.mjs validate-teach ./work/ch0/teach.md --translated ./translated/0.md
 ```
+
 ```bash
 node pipeline.mjs inject-teach ./translated/0.md --teach ./work/ch0/teach.md --out ./obsidian/0.md
 ```
+
 ```bash
 node pipeline.mjs check-code "chapters/0.md" ./obsidian/0.md --ignore-mermaid
 ```

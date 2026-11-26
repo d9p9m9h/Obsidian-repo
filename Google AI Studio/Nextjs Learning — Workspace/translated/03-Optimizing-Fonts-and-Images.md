@@ -109,42 +109,41 @@ Application ထဲက သတ်မှတ်ထားတဲ့ element တွေ�
 > - [Font အများအပြား ထည့်သွင်းခြင်း](https://nextjs.org/docs/app/building-your-application/optimizing/fonts#using-multiple-fonts) နဲ့ [option စာရင်းအပြည့်အစုံ](https://nextjs.org/docs/app/api-reference/components/font#font-function-arguments) အတွက် documentation ကို ကြည့်ပါ။
 
 
-**`[SOLUTION-START]`** 
-/app/ui/fonts.ts
-```
-import { Inter, Lusitana } from 'next/font/google';
- 
-export const inter = Inter({ subsets: ['latin'] });
- 
-export const lusitana = Lusitana({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-});
-```
-/app/page.tsx
-```
-import AcmeLogo from '@/app/ui/acme-logo';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import { lusitana } from '@/app/ui/fonts';
- 
-export default function Page() {
-  return (
-    // ...
-    <p
-      className={`${lusitana.className} text-xl text-gray-800 md:text-3xl md:leading-normal`}
-    >
-      <strong>Welcome to Acme.</strong> This is the example for the{' '}
-      <a href="https://nextjs.org/learn/" className="text-blue-500">
-        Next.js Learn Course
-      </a>
-      , brought to you by Vercel.
-    </p>
-    // ...
-  );
-}
-```
-**`[SOLUTION-END]`**
+> [!tip]- အဖြေကြည့်ရန် (Solution)
+> /app/ui/fonts.ts
+> ```
+> import { Inter, Lusitana } from 'next/font/google';
+>  
+> export const inter = Inter({ subsets: ['latin'] });
+>  
+> export const lusitana = Lusitana({
+>   weight: ['400', '700'],
+>   subsets: ['latin'],
+> });
+> ```
+> /app/page.tsx
+> ```
+> import AcmeLogo from '@/app/ui/acme-logo';
+> import { ArrowRightIcon } from '@heroicons/react/24/outline';
+> import Link from 'next/link';
+> import { lusitana } from '@/app/ui/fonts';
+>  
+> export default function Page() {
+>   return (
+>     // ...
+>     <p
+>       className={`${lusitana.className} text-xl text-gray-800 md:text-3xl md:leading-normal`}
+>     >
+>       <strong>Welcome to Acme.</strong> This is the example for the{' '}
+>       <a href="https://nextjs.org/learn/" className="text-blue-500">
+>         Next.js Learn Course
+>       </a>
+>       , brought to you by Vercel.
+>     </p>
+>     // ...
+>   );
+> }
+> ```
 
 နောက်ဆုံးအနေနဲ့ `<AcmeLogo />` component မှာလည်း Lusitana ကို သုံးထားပါတယ်။ Error မတက်အောင် comment ပိတ်ထားခဲ့တာဖြစ်လို့ အခု ပြန်ဖွင့် (uncomment လုပ်) ပေးလို့ ရပါပြီ:
 
@@ -247,39 +246,38 @@ Mobile screen တွေမှာ ပုံကို DOM ထဲကနေ ဖယ�
 - Mobile screen တွေမှာ ပြသပြီး desktop မှာ ဖျောက်ထားရပါမယ် - desktop နဲ့ mobile ပုံတွေ မှန်မှန်ကန်ကန် ပြောင်းလဲပြသမှု ရှိမရှိ စစ်ဆေးဖို့ dev tools ကို သုံးကြည့်နိုင်ပါတယ်။
 
 အဆင်သင့်ဖြစ်ရင် အဖြေကို ကြည့်ဖို့ အောက်က code snippet ကို ချဲ့ကြည့်ပါ။
-**`[SOLUTION-START]`** 
-```typescript
-import AcmeLogo from '@/app/ui/acme-logo';
-import { ArrowRightIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import { lusitana } from '@/app/ui/fonts';
-import Image from 'next/image';
- 
-export default function Page() {
-  return (
-    // ...
-    <div className="flex items-center justify-center p-6 md:w-3/5 md:px-28 md:py-12">
-      {/* Add Hero Images Here */}
-      <Image
-        src="/hero-desktop.png"
-        width={1000}
-        height={760}
-        className="hidden md:block"
-        alt="Screenshots of the dashboard project showing desktop version"
-      />
-      <Image
-        src="/hero-mobile.png"
-        width={560}
-        height={620}
-        className="block md:hidden"
-        alt="Screenshot of the dashboard project showing mobile version"
-      />
-    </div>
-    //...
-  );
-}
-```
-**`[SOLUTION-END]`**
+> [!tip]- အဖြေကြည့်ရန် (Solution)
+> ```typescript
+> import AcmeLogo from '@/app/ui/acme-logo';
+> import { ArrowRightIcon } from '@heroicons/react/24/outline';
+> import Link from 'next/link';
+> import { lusitana } from '@/app/ui/fonts';
+> import Image from 'next/image';
+>  
+> export default function Page() {
+>   return (
+>     // ...
+>     <div className="flex items-center justify-center p-6 md:w-3/5 md:px-28 md:py-12">
+>       {/* Add Hero Images Here */}
+>       <Image
+>         src="/hero-desktop.png"
+>         width={1000}
+>         height={760}
+>         className="hidden md:block"
+>         alt="Screenshots of the dashboard project showing desktop version"
+>       />
+>       <Image
+>         src="/hero-mobile.png"
+>         width={560}
+>         height={620}
+>         className="block md:hidden"
+>         alt="Screenshot of the dashboard project showing mobile version"
+>       />
+>     </div>
+>     //...
+>   );
+> }
+> ```
 
 ကောင်းလိုက်တာ! အခုဆိုရင် home page မှာ custom font နဲ့ hero image တွေ စုံစုံလင်လင် ရှိနေပါပြီ။
 
