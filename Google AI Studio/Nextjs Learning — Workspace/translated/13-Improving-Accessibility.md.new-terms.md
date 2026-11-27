@@ -9,7 +9,6 @@
 - assistive technologies (AT) | MY+EN | အထောက်အကူပြု နည်းပညာတွေ (assistive technologies - AT) | Screen reader ကဲ့သို့ အသုံးပြုရလွယ်ကူစေရန် ကူညီသည့် နည်းပညာများ
 - Labelling | MY+EN | Label ပေးခြင်း (Labelling) | Form field များအတွက် label သတ်မှတ်ခြင်း
 - usability | MY+EN | အသုံးပြုရအဆင်ပြေမှု (usability) | Application/UI အသုံးပြုရ အဆင်ပြေလွယ်ကူမှု
-
 - source of truth | MY+EN | တစ်ခုတည်းသော မှီငြမ်းရာ (source of truth) | Data မှန်ကန်မှုအတွက် တစ်ခုတည်းသော ပင်မအတည်ပြုရာနေရာ
 - Tip | MY+EN | အကြံပြုချက် (Tip) | Callout/Blockquote ခေါင်းစဉ်
 - parameter | KEEP | parameter | Function တွင် လက်ခံသည့် parameter

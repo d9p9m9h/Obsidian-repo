@@ -273,6 +273,21 @@ Status: approved
 | instance                                             | KEEP     | instance                                                  | Class/Object တစ်ခုကနေ ဖန်တီးထားတဲ့ ကိုယ်ပွား object                                                                                                  | proposed |
 | documentation                                        | KEEP     | documentation                                             | နည်းပညာဆိုင်ရာ အညွှန်းစာရွက်စာတမ်း                                                                                                                   | proposed |
 | API Reference                                        | KEEP     | API ကိုးကားချက် (API Reference)                           | Documentation အညွှန်းစာမျက်နှာ                                                                                                                       | proposed |
+| fallback | KEEP | fallback | Error ဖြစ်ချိန်တွင် အစားထိုးပြသသည့် အရာ (Glossary တွင် fallback UI နှင့် fallback font သာ ရှိ) | proposed |
+| keyboard navigation | KEEP | keyboard navigation | Keyboard ဖြင့် page/form ကို လှည့်ပတ်အသုံးပြုခြင်း | proposed |
+| ESLint / linter | KEEP | ESLint / linter | Code နှင့် accessibility စစ်ဆေးသည့် tool | proposed |
+| plugin | KEEP | plugin | ဖြည့်စွက်လုပ်ဆောင်ချက် ထည့်သွင်းပေးသည့် tool | proposed |
+| configuration / configure | KEEP | configuration / configure လုပ် | စနစ်/tool ချိန်ညှိသတ်မှတ်ခြင်း | proposed |
+| script | KEEP | script | package.json ရှိ command script | proposed |
+| lint / linting error | KEEP | lint / linting error | Linter မှ စစ်ဆေးတွေ့ရှိသည့် error | proposed |
+| warning | KEEP | သတိပေးချက် (warning) | Terminal/Linter မှ ပြသသည့် သတိပေးစာ | proposed |
+| assistive technologies (AT) | KEEP | အထောက်အကူပြု နည်းပညာတွေ (assistive technologies - AT) | Screen reader ကဲ့သို့ အသုံးပြုရလွယ်ကူစေရန် ကူညီသည့် နည်းပညာများ | proposed |
+| Labelling | KEEP | Label ပေးခြင်း (Labelling) | Form field များအတွက် label သတ်မှတ်ခြင်း | proposed |
+| usability | KEEP | အသုံးပြုရအဆင်ပြေမှု (usability) | Application/UI အသုံးပြုရ အဆင်ပြေလွယ်ကူမှု | proposed |
+| parameter | KEEP | parameter | Function တွင် လက်ခံသည့် parameter | proposed |
+| conditional | KEEP | conditional | if/else ကဲ့သို့ အခြေအနေစစ်ဆေးချက် | proposed |
+| code snippet | KEEP | code snippet | Code အစိတ်အပိုင်း | proposed |
+| container | KEEP | container | UI/HTML element များ ထည့်သွင်းထားသည့် element | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
