@@ -1,0 +1,5 @@
+- side project | KEEP | side project | ကိုယ်ပိုင် အပို project ငယ်
+- startup | KEEP | startup | Startup လုပ်ငန်း
+- template | KEEP | template | အသင့်သုံး ပုံစံတူ project ဖွဲ့စည်းပုံ
+- repository | KEEP | repository | Code သိမ်းဆည်းရာ နေရာ (Glossary တွင် Repo ဟု ရှိ)
+- ship | MY+EN | ထုတ်လွှင့် (ship လုပ်) | App ကို အသုံးပြုသူများထံ အပြီးသတ် ထုတ်လွှင့်ခြင်း

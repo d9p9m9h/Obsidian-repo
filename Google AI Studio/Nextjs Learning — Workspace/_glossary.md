@@ -1,6 +1,6 @@
 ---
 type: glossary
-version: 2.3
+version: 2.4
 Status: approved
 ---
 # Glossary — Next.js Dashboard App Course
@@ -305,6 +305,8 @@ Status: approved
 | crawling | KEEP | crawling | Search engine များက website data ကောက်ယူခြင်း | proposed |
 | programmatically | MY+EN | code နဲ့ (programmatically) | Code ရေးသား၍ အလိုအလျောက် ဖန်တီး/လုပ်ဆောင်ခြင်း | proposed |
 | nested page | KEEP | nested page | Parent route အောက်ရှိ အထပ်လိုက် page | proposed |
+| template | KEEP | template | အသင့်သုံး ပုံစံတူ project ဖွဲ့စည်းပုံ | proposed |
+| repository | KEEP | repository | Code သိမ်းဆည်းရာ နေရာ (Glossary တွင် Repo ဟု ရှိ) | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
