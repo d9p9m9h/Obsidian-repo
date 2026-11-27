@@ -264,3 +264,24 @@ Status: approved
 - encode | KEEP | encode (encode လုပ်) | Data ကို သတ်မှတ်ပုံစံသို့ ပြောင်းလဲကုဒ်သွင်းခြင်း
 - sensitive data | MY+EN | အရေးကြီးတဲ့ လျှို့ဝှက် data (sensitive data) | ပေါက်ကြား၍မရသော လျှို့ဝှက်အချက်အလက်
 - re-render | KEEP | re-render (re-render လုပ်) | UI/Component ကို ပြန်လည် render လုပ်ခြင်း
+- API layer | KEEP | API layer | Application code နှင့် database ကြားရှိ API အလွှာ
+- Open Graph | KEEP | Open Graph | Social sharing metadata စနစ်
+- Semantic HTML | KEEP | Semantic HTML | အဓိပ္ပာယ်ပေါ်လွင်သော HTML tag များ
+- Focus Outline | KEEP | Focus Outline | Keyboard focus ပြသည့် ဘောင်အနားသတ်
+- loading skeleton / skeleton | KEEP | loading skeleton / skeleton | Data load နေစဉ် ယာယီပြသသည့် UI ပုံကြမ်း
+- screen reader | KEEP | screen reader | အမြင်အာရုံအားနည်းသူများသုံး ဖန်သားပြင်စာဖတ်စနစ်
+- aria labels / aria-* | KEEP | aria labels / aria-* | Accessibility အတွက် ARIA attribute များ
+- Credentials provider | KEEP | Credentials provider | NextAuth.js email/password login provider
+- ternary operator | KEEP | ternary operator | condition ? a : b JavaScript operator
+- URL segment | KEEP | URL segment | URL လိပ်စာ၏ အပိုင်းတစ်ပိုင်း
+- relational database | KEEP | relational database | Table ဆက်စပ်မှုအခြေပြု database (ဥပမာ Postgres)
+- database query | KEEP | database query | Database သို့ မေးမြန်းလုပ်ဆောင်ချက်
+- uncaught exception | KEEP | uncaught exception | try/catch ဖြင့် မဖမ်းမိသော error
+- catch-all | KEEP | catch-all | Error/route အားလုံးကို ခြုံငုံဖမ်းယူခြင်း
+- hash | KEEP | hash (hash လုပ်) | Password စသည်တို့ကို ဖတ်မရအောင် ပြောင်းလဲသိမ်းဆည်းခြင်း
+- wrapper | KEEP | wrapper (wrapper component) | အခြား component များကို စုစည်းအုပ်ပေးသည့် component
+- HTML element | KEEP | HTML element | HTML tag အစိတ်အပိုင်း
+- error message | KEEP | error message | Error အကြောင်းကြားစာ
+- form errors | KEEP | form errors | Form input မှားယွင်းမှု error များ
+- overview page | KEEP | overview page | Dashboard ပင်မ အကျဉ်းချုပ်စာမျက်နှာ
+- Config-based / File-based | KEEP | Config-based / File-based | Configuration object ဖြင့် / ဖိုင်အမည်ဖြင့် သတ်မှတ်ခြင်း
