@@ -1,0 +1,527 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\14 Adding Authentication.md",
+  "chapter": "14",
+  "title": "Adding Authentication",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/adding-authentication",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport LoginForm from '@/app/ui/login-form';\nimport { Suspense } from 'react';\n \nexport default function LoginPage() {\n  return (\n    <main className=\"flex items-center justify-center md:h-screen\">\n      <div className=\"relative mx-auto flex w-full max-w-[400px] flex-col space-y-2.5 p-4 md:-mt-32\">\n        <div className=\"flex h-20 w-full items-end rounded-lg bg-blue-500 p-3 md:h-36\">\n          <div className=\"w-32 text-white md:w-36\">\n            <AcmeLogo />\n          </div>\n        </div>\n        <Suspense>\n          <LoginForm />\n        </Suspense>\n      </div>\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\npnpm i next-auth@beta\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\n# macOS\nopenssl rand -base64 32\n# Windows can use https://generate-secret.vercel.app/32\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\nAUTH_SECRET=your-secret-key\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\nimport type { NextAuthConfig } from 'next-auth';\n \nexport const authConfig = {\n  pages: {\n    signIn: '/login',\n  },\n} satisfies NextAuthConfig;\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\nimport type { NextAuthConfig } from 'next-auth';\n \nexport const authConfig = {\n  pages: {\n    signIn: '/login',\n  },\n  callbacks: {\n    authorized({ auth, request: { nextUrl } }) {\n      const isLoggedIn = !!auth?.user;\n      const isOnDashboard = nextUrl.pathname.startsWith('/dashboard');\n      if (isOnDashboard) {\n        if (isLoggedIn) return true;\n        return false; // Redirect unauthenticated users to login page\n      } else if (isLoggedIn) {\n        return Response.redirect(new URL('/dashboard', nextUrl));\n      }\n      return true;\n    },\n  },\n  providers: [], // Add providers with an empty array for now\n} satisfies NextAuthConfig;\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\nimport NextAuth from 'next-auth';\nimport { authConfig } from './auth.config';\n \nexport default NextAuth(authConfig).auth;\n \nexport const config = {\n  // https://nextjs.org/docs/app/api-reference/file-conventions/proxy#matcher\n  matcher: ['/((?!api|_next/static|_next/image|.*\\\\.png$).*)'],\n};\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\nimport NextAuth from 'next-auth';\nimport { authConfig } from './auth.config';\n \nexport const { auth, signIn, signOut } = NextAuth({\n  ...authConfig,\n});\n```"
+    },
+    {
+      "id": 9,
+      "placeholder": "@@CODE_9@@",
+      "info": "",
+      "raw": "```\nimport NextAuth from 'next-auth';\nimport { authConfig } from './auth.config';\nimport Credentials from 'next-auth/providers/credentials';\n \nexport const { auth, signIn, signOut } = NextAuth({\n  ...authConfig,\n  providers: [Credentials({})],\n});\n```"
+    },
+    {
+      "id": 10,
+      "placeholder": "@@CODE_10@@",
+      "info": "",
+      "raw": "```\nimport NextAuth from 'next-auth';\nimport { authConfig } from './auth.config';\nimport Credentials from 'next-auth/providers/credentials';\nimport { z } from 'zod';\n \nexport const { auth, signIn, signOut } = NextAuth({\n  ...authConfig,\n  providers: [\n    Credentials({\n      async authorize(credentials) {\n        const parsedCredentials = z\n          .object({ email: z.string().email(), password: z.string().min(6) })\n          .safeParse(credentials);\n      },\n    }),\n  ],\n});\n```"
+    },
+    {
+      "id": 11,
+      "placeholder": "@@CODE_11@@",
+      "info": "",
+      "raw": "```\nimport NextAuth from 'next-auth';\nimport Credentials from 'next-auth/providers/credentials';\nimport { authConfig } from './auth.config';\nimport { z } from 'zod';\nimport type { User } from '@/app/lib/definitions';\nimport bcrypt from 'bcrypt';\nimport postgres from 'postgres';\n \nconst sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });\n \nasync function getUser(email: string): Promise<User | undefined> {\n  try {\n    const user = await sql<User[]>`SELECT * FROM users WHERE email=${email}`;\n    return user[0];\n  } catch (error) {\n    console.error('Failed to fetch user:', error);\n    throw new Error('Failed to fetch user.');\n  }\n}\n \nexport const { auth, signIn, signOut } = NextAuth({\n  ...authConfig,\n  providers: [\n    Credentials({\n      async authorize(credentials) {\n        const parsedCredentials = z\n          .object({ email: z.string().email(), password: z.string().min(6) })\n          .safeParse(credentials);\n \n        if (parsedCredentials.success) {\n          const { email, password } = parsedCredentials.data;\n          const user = await getUser(email);\n          if (!user) return null;\n        }\n \n        return null;\n      },\n    }),\n  ],\n});\n```"
+    },
+    {
+      "id": 12,
+      "placeholder": "@@CODE_12@@",
+      "info": "",
+      "raw": "```\nimport NextAuth from 'next-auth';\nimport Credentials from 'next-auth/providers/credentials';\nimport { authConfig } from './auth.config';\nimport { z } from 'zod';\nimport type { User } from '@/app/lib/definitions';\nimport bcrypt from 'bcrypt';\nimport postgres from 'postgres';\n \nconst sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });\n \n// ...\n \nexport const { auth, signIn, signOut } = NextAuth({\n  ...authConfig,\n  providers: [\n    Credentials({\n      async authorize(credentials) {\n        // ...\n \n        if (parsedCredentials.success) {\n          const { email, password } = parsedCredentials.data;\n          const user = await getUser(email);\n          if (!user) return null;\n          const passwordsMatch = await bcrypt.compare(password, user.password);\n \n          if (passwordsMatch) return user;\n        }\n \n        console.log('Invalid credentials');\n        return null;\n      },\n    }),\n  ],\n});\n```"
+    },
+    {
+      "id": 13,
+      "placeholder": "@@CODE_13@@",
+      "info": "",
+      "raw": "```\n'use server';\n \nimport { signIn } from '@/auth';\nimport { AuthError } from 'next-auth';\n \n// ...\n \nexport async function authenticate(\n  prevState: string | undefined,\n  formData: FormData,\n) {\n  try {\n    await signIn('credentials', formData);\n  } catch (error) {\n    if (error instanceof AuthError) {\n      switch (error.type) {\n        case 'CredentialsSignin':\n          return 'Invalid credentials.';\n        default:\n          return 'Something went wrong.';\n      }\n    }\n    throw error;\n  }\n}\n```"
+    },
+    {
+      "id": 14,
+      "placeholder": "@@CODE_14@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport { lusitana } from '@/app/ui/fonts';\nimport {\n  AtSymbolIcon,\n  KeyIcon,\n  ExclamationCircleIcon,\n} from '@heroicons/react/24/outline';\nimport { ArrowRightIcon } from '@heroicons/react/20/solid';\nimport { Button } from '@/app/ui/button';\nimport { useActionState } from 'react';\nimport { authenticate } from '@/app/lib/actions';\nimport { useSearchParams } from 'next/navigation';\n \nexport default function LoginForm() {\n  const searchParams = useSearchParams();\n  const callbackUrl = searchParams.get('callbackUrl') || '/dashboard';\n  const [errorMessage, formAction, isPending] = useActionState(\n    authenticate,\n    undefined,\n  );\n \n  return (\n    <form action={formAction} className=\"space-y-3\">\n      <div className=\"flex-1 rounded-lg bg-gray-50 px-6 pb-4 pt-8\">\n        <h1 className={`${lusitana.className} mb-3 text-2xl`}>\n          Please log in to continue.\n        </h1>\n        <div className=\"w-full\">\n          <div>\n            <label\n              className=\"mb-3 mt-5 block text-xs font-medium text-gray-900\"\n              htmlFor=\"email\"\n            >\n              Email\n            </label>\n            <div className=\"relative\">\n              <input\n                className=\"peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500\"\n                id=\"email\"\n                type=\"email\"\n                name=\"email\"\n                placeholder=\"Enter your email address\"\n                required\n              />\n              <AtSymbolIcon className=\"pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900\" />\n            </div>\n          </div>\n          <div className=\"mt-4\">\n            <label\n              className=\"mb-3 mt-5 block text-xs font-medium text-gray-900\"\n              htmlFor=\"password\"\n            >\n              Password\n            </label>\n            <div className=\"relative\">\n              <input\n                className=\"peer block w-full rounded-md border border-gray-200 py-[9px] pl-10 text-sm outline-2 placeholder:text-gray-500\"\n                id=\"password\"\n                type=\"password\"\n                name=\"password\"\n                placeholder=\"Enter password\"\n                required\n                minLength={6}\n              />\n              <KeyIcon className=\"pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500 peer-focus:text-gray-900\" />\n            </div>\n          </div>\n        </div>\n        <input type=\"hidden\" name=\"redirectTo\" value={callbackUrl} />\n        <Button className=\"mt-4 w-full\" aria-disabled={isPending}>\n          Log in <ArrowRightIcon className=\"ml-auto h-5 w-5 text-gray-50\" />\n        </Button>\n        <div\n          className=\"flex h-8 items-end space-x-1\"\n          aria-live=\"polite\"\n          aria-atomic=\"true\"\n        >\n          {errorMessage && (\n            <>\n              <ExclamationCircleIcon className=\"h-5 w-5 text-red-500\" />\n              <p className=\"text-sm text-red-500\">{errorMessage}</p>\n            </>\n          )}\n        </div>\n      </div>\n    </form>\n  );\n}\n```"
+    },
+    {
+      "id": 15,
+      "placeholder": "@@CODE_15@@",
+      "info": "",
+      "raw": "```\nimport Link from 'next/link';\nimport NavLinks from '@/app/ui/dashboard/nav-links';\nimport AcmeLogo from '@/app/ui/acme-logo';\nimport { PowerIcon } from '@heroicons/react/24/outline';\nimport { signOut } from '@/auth';\n \nexport default function SideNav() {\n  return (\n    <div className=\"flex h-full flex-col px-3 py-4 md:px-2\">\n      // ...\n      <div className=\"flex grow flex-row justify-between space-x-2 md:flex-col md:space-x-0 md:space-y-2\">\n        <NavLinks />\n        <div className=\"hidden h-auto w-full grow rounded-md bg-gray-50 md:block\"></div>\n        <form\n          action={async () => {\n            'use server';\n            await signOut({ redirectTo: '/' });\n          }}\n        >\n          <button className=\"flex h-[48px] grow items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:flex-none md:justify-start md:p-2 md:px-3\">\n            <PowerIcon className=\"w-6\" />\n            <div className=\"hidden md:block\">Sign Out</div>\n          </button>\n        </form>\n      </div>\n    </div>\n  );\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-react-dark.1kumm5o_446uk.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-react-dark.1kumm5o_446uk.svg)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": ""
+      },
+      {
+        "id": 2,
+        "alt": ""
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Adding Authentication",
+        "text": "Adding Authentication",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## What is authentication?",
+        "text": "What is authentication?",
+        "hasEmptyLink": false,
+        "line": 20
+      },
+      {
+        "level": 3,
+        "rawLine": "### Authentication vs. Authorization",
+        "text": "Authentication vs. Authorization",
+        "hasEmptyLink": false,
+        "line": 26
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 35
+      },
+      {
+        "level": 2,
+        "rawLine": "## Creating the login route",
+        "text": "Creating the login route",
+        "hasEmptyLink": false,
+        "line": 57
+      },
+      {
+        "level": 2,
+        "rawLine": "## NextAuth.js",
+        "text": "NextAuth.js",
+        "hasEmptyLink": false,
+        "line": 67
+      },
+      {
+        "level": 2,
+        "rawLine": "## Setting up NextAuth.js",
+        "text": "Setting up NextAuth.js",
+        "hasEmptyLink": false,
+        "line": 71
+      },
+      {
+        "level": 3,
+        "rawLine": "### Adding the pages option",
+        "text": "Adding the pages option",
+        "hasEmptyLink": false,
+        "line": 95
+      },
+      {
+        "level": 2,
+        "rawLine": "## Protecting your routes with Next.js Proxy",
+        "text": "Protecting your routes with Next.js Proxy",
+        "hasEmptyLink": false,
+        "line": 105
+      },
+      {
+        "level": 3,
+        "rawLine": "### Password hashing",
+        "text": "Password hashing",
+        "hasEmptyLink": false,
+        "line": 127
+      },
+      {
+        "level": 3,
+        "rawLine": "### Adding the Credentials provider",
+        "text": "Adding the Credentials provider",
+        "hasEmptyLink": false,
+        "line": 139
+      },
+      {
+        "level": 3,
+        "rawLine": "### Adding the sign in functionality",
+        "text": "Adding the sign in functionality",
+        "hasEmptyLink": false,
+        "line": 153
+      },
+      {
+        "level": 3,
+        "rawLine": "### Updating the login form",
+        "text": "Updating the login form",
+        "hasEmptyLink": false,
+        "line": 175
+      },
+      {
+        "level": 2,
+        "rawLine": "## Adding the logout functionality",
+        "text": "Adding the logout functionality",
+        "hasEmptyLink": false,
+        "line": 191
+      },
+      {
+        "level": 2,
+        "rawLine": "## Try it out",
+        "text": "Try it out",
+        "hasEmptyLink": false,
+        "line": 199
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "useActionState",
+      "/login",
+      "<LoginForm />",
+      "<Suspense>",
+      "beta",
+      ".env",
+      "AUTH_SECRET",
+      "auth.config.ts",
+      "authConfig",
+      "pages",
+      "pages",
+      "signIn: '/login'",
+      "pages",
+      "authorized",
+      "auth",
+      "request",
+      "auth",
+      "request",
+      "providers",
+      "authConfig",
+      "proxy.ts",
+      "authConfig",
+      "auth",
+      "matcher",
+      "bcrypt",
+      "bcrypt",
+      "bcrypt",
+      "auth.ts",
+      "authConfig",
+      "providers",
+      "providers",
+      "authorize",
+      "zod",
+      "getUser",
+      "bcrypt.compare",
+      "null",
+      "actions.ts",
+      "authenticate",
+      "signIn",
+      "auth.ts",
+      "'CredentialsSignin'",
+      "login-form.tsx",
+      "useActionState",
+      "<SideNav />",
+      "signOut",
+      "auth.ts",
+      "<form>",
+      "user@nextmail.com",
+      "123456"
+    ],
+    "urls": [
+      "https://nextjs.authjs.dev/",
+      "https://vercel.com/docs/environment-variables",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+      "https://nextjs.org/learn/dashboard-app/adding-authentication#adding-the-credentials-provider",
+      "https://authjs.dev/getting-started/providers/credentials-tutorial",
+      "https://authjs.dev/getting-started/providers/oauth-tutorial",
+      "https://authjs.dev/getting-started/providers/email-tutorial",
+      "https://authjs.dev/getting-started/providers",
+      "https://errors.authjs.dev/"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 8921,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": ""
+        },
+        {
+          "id": 2,
+          "alt": ""
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Adding Authentication",
+          "text": "Adding Authentication",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## What is authentication?",
+          "text": "What is authentication?",
+          "hasEmptyLink": false,
+          "line": 20
+        },
+        {
+          "level": 3,
+          "rawLine": "### Authentication vs. Authorization",
+          "text": "Authentication vs. Authorization",
+          "hasEmptyLink": false,
+          "line": 26
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 35
+        },
+        {
+          "level": 2,
+          "rawLine": "## Creating the login route",
+          "text": "Creating the login route",
+          "hasEmptyLink": false,
+          "line": 57
+        },
+        {
+          "level": 2,
+          "rawLine": "## NextAuth.js",
+          "text": "NextAuth.js",
+          "hasEmptyLink": false,
+          "line": 67
+        },
+        {
+          "level": 2,
+          "rawLine": "## Setting up NextAuth.js",
+          "text": "Setting up NextAuth.js",
+          "hasEmptyLink": false,
+          "line": 71
+        },
+        {
+          "level": 3,
+          "rawLine": "### Adding the pages option",
+          "text": "Adding the pages option",
+          "hasEmptyLink": false,
+          "line": 95
+        },
+        {
+          "level": 2,
+          "rawLine": "## Protecting your routes with Next.js Proxy",
+          "text": "Protecting your routes with Next.js Proxy",
+          "hasEmptyLink": false,
+          "line": 105
+        },
+        {
+          "level": 3,
+          "rawLine": "### Password hashing",
+          "text": "Password hashing",
+          "hasEmptyLink": false,
+          "line": 127
+        },
+        {
+          "level": 3,
+          "rawLine": "### Adding the Credentials provider",
+          "text": "Adding the Credentials provider",
+          "hasEmptyLink": false,
+          "line": 139
+        },
+        {
+          "level": 3,
+          "rawLine": "### Adding the sign in functionality",
+          "text": "Adding the sign in functionality",
+          "hasEmptyLink": false,
+          "line": 153
+        },
+        {
+          "level": 3,
+          "rawLine": "### Updating the login form",
+          "text": "Updating the login form",
+          "hasEmptyLink": false,
+          "line": 175
+        },
+        {
+          "level": 2,
+          "rawLine": "## Adding the logout functionality",
+          "text": "Adding the logout functionality",
+          "hasEmptyLink": false,
+          "line": 191
+        },
+        {
+          "level": 2,
+          "rawLine": "## Try it out",
+          "text": "Try it out",
+          "hasEmptyLink": false,
+          "line": 199
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "useActionState",
+        "/login",
+        "<LoginForm />",
+        "<Suspense>",
+        "beta",
+        ".env",
+        "AUTH_SECRET",
+        "auth.config.ts",
+        "authConfig",
+        "pages",
+        "pages",
+        "signIn: '/login'",
+        "pages",
+        "authorized",
+        "auth",
+        "request",
+        "auth",
+        "request",
+        "providers",
+        "authConfig",
+        "proxy.ts",
+        "authConfig",
+        "auth",
+        "matcher",
+        "bcrypt",
+        "bcrypt",
+        "bcrypt",
+        "auth.ts",
+        "authConfig",
+        "providers",
+        "providers",
+        "authorize",
+        "zod",
+        "getUser",
+        "bcrypt.compare",
+        "null",
+        "actions.ts",
+        "authenticate",
+        "signIn",
+        "auth.ts",
+        "'CredentialsSignin'",
+        "login-form.tsx",
+        "useActionState",
+        "<SideNav />",
+        "signOut",
+        "auth.ts",
+        "<form>",
+        "user@nextmail.com",
+        "123456"
+      ],
+      "urls": [
+        "https://nextjs.authjs.dev/",
+        "https://vercel.com/docs/environment-variables",
+        "https://nextjs.org/docs/app/api-reference/file-conventions/proxy",
+        "https://nextjs.org/learn/dashboard-app/adding-authentication#adding-the-credentials-provider",
+        "https://authjs.dev/getting-started/providers/credentials-tutorial",
+        "https://authjs.dev/getting-started/providers/oauth-tutorial",
+        "https://authjs.dev/getting-started/providers/email-tutorial",
+        "https://authjs.dev/getting-started/providers",
+        "https://errors.authjs.dev/"
+      ]
+    }
+  ]
+}
