@@ -1,0 +1,124 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\16 Next Steps.md",
+  "chapter": "16",
+  "title": "Next Steps",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/next-steps",
+  "codeBlocks": [],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Certificate@@",
+      "alt": "Certificate",
+      "rawAlt": "Certificate",
+      "dest": "https://nextjs.org/api/learn-certificate-og?course=dashboard-app&user=173665&mode=dark&name=Depar&dpl=dpl_dXgSBAnjJ6FVMm7GARpEV5bqKYAR",
+      "raw": "![Certificate](https://nextjs.org/api/learn-certificate-og?course=dashboard-app&user=173665&mode=dark&name=Depar&dpl=dpl_dXgSBAnjJ6FVMm7GARpEV5bqKYAR)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Certificate"
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Next Steps",
+        "text": "Next Steps",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Share your Next.js app",
+        "text": "Share your Next.js app",
+        "hasEmptyLink": false,
+        "line": 19
+      },
+      {
+        "level": 2,
+        "rawLine": "## You‘ve Completed the Course!",
+        "text": "You‘ve Completed the Course!",
+        "hasEmptyLink": false,
+        "line": 25
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [],
+    "urls": [
+      "https://nextjs.org/docs",
+      "https://vercel.com/templates/next.js",
+      "https://vercel.com/templates/next.js/admin-dashboard-tailwind-postgres-react-nextjs",
+      "https://vercel.com/templates/next.js/nextjs-commerce",
+      "https://vercel.com/templates/next.js/blog-starter-kit",
+      "https://vercel.com/templates/next.js/chatbot",
+      "https://vercel.com/templates/next.js/image-gallery-starter",
+      "https://github.com/vercel/next.js",
+      "https://www.youtube.com/@VercelHQ/videos",
+      "https://www.reddit.com/r/vercel/",
+      "https://twitter.com/nextjs"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 1721,
+      "codePlaceholders": [],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Certificate"
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Next Steps",
+          "text": "Next Steps",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Share your Next.js app",
+          "text": "Share your Next.js app",
+          "hasEmptyLink": false,
+          "line": 19
+        },
+        {
+          "level": 2,
+          "rawLine": "## You‘ve Completed the Course!",
+          "text": "You‘ve Completed the Course!",
+          "hasEmptyLink": false,
+          "line": 25
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [],
+      "urls": [
+        "https://nextjs.org/docs",
+        "https://vercel.com/templates/next.js",
+        "https://vercel.com/templates/next.js/admin-dashboard-tailwind-postgres-react-nextjs",
+        "https://vercel.com/templates/next.js/nextjs-commerce",
+        "https://vercel.com/templates/next.js/blog-starter-kit",
+        "https://vercel.com/templates/next.js/chatbot",
+        "https://vercel.com/templates/next.js/image-gallery-starter",
+        "https://github.com/vercel/next.js",
+        "https://www.youtube.com/@VercelHQ/videos",
+        "https://www.reddit.com/r/vercel/",
+        "https://twitter.com/nextjs"
+      ]
+    }
+  ]
+}
