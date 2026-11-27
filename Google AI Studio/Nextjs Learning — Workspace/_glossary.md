@@ -288,6 +288,18 @@ Status: approved
 | conditional | KEEP | conditional | if/else ကဲ့သို့ အခြေအနေစစ်ဆေးချက် | proposed |
 | code snippet | KEEP | code snippet | Code အစိတ်အပိုင်း | proposed |
 | container | KEEP | container | UI/HTML element များ ထည့်သွင်းထားသည့် element | proposed |
+| 2-factor authentication (2FA) | KEEP | 2-factor authentication (2FA) | လုံခြုံရေးနှစ်ဆင့် စစ်ဆေးမှု | proposed |
+| verification code | KEEP | verification code | အတည်ပြုကုဒ် | proposed |
+| token | KEEP | token | Authentication token | proposed |
+| identity | MY+EN | ကိုယ်ပိုင်အထောက်အထား (identity) | User မည်သူမည်ဝါဖြစ်ကြောင်း အထောက်အထား | proposed |
+| session | KEEP | session | User login session | proposed |
+| environment variables | KEEP | environment variables | .env ဖိုင်နှင့် hosting ရှိ variable များ | proposed |
+| production | KEEP | production | တကယ့်အသုံးပြုသူများအတွက် deploy လုပ်ထားသော အခြေအနေ | proposed |
+| secret key | KEEP | secret key | Cookie encrypt လုပ်ရန် လျှို့ဝှက် key | proposed |
+| encrypt | KEEP | encrypt (encrypt လုပ်) | Data ကို ကုဒ်သွင်းကာကွယ်ခြင်း | proposed |
+| callback | KEEP | callback | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function | proposed |
+| credentials | KEEP | credentials | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password) | proposed |
+| pending state | KEEP | pending state | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
