@@ -1,0 +1,168 @@
+## ဝေါဟာရ အသစ်များ (New Glossary)
+
+- English | Decision | မြန်မာ | မှတ်ချက်
+- App Router | KEEP | App Router | Next.js routing architecture နာမည်
+- Full-stack | KEEP | full-stack | Front-end နဲ့ back-end နှစ်ခုလုံး ပါဝင်တဲ့ application ပုံစံ
+- Dashboard | KEEP | dashboard | အချက်အလက်တွေ စုစည်းပြသတဲ့ interface
+- Invoice | MY+EN | ငွေတောင်းခံလွှာ (invoice) | ငွေတောင်းခံလွှာ
+- Styling | KEEP | styling | UI ကို အလှဆင်ခြင်း
+- Optimization | KEEP | optimization / optimize လုပ် | စွမ်းဆောင်ရည် အကောင်းဆုံးဖြစ်အောင် ပြုပြင်ခြင်း
+- Routing | KEEP | routing | Page လမ်းကြောင်းသတ်မှတ်ခြင်း
+- File-system routing | KEEP | file-system routing | ဖိုင်ဖွဲ့စည်းပုံအပေါ် အခြေခံတဲ့ routing စနစ်
+- Nested layout | KEEP | nested layout | အထပ်လိုက် ထည့်သွင်းထားတဲ့ layout များ
+- Postgres | KEEP | Postgres | Database စနစ် နာမည်
+- Vercel | KEEP | Vercel | Cloud hosting/deployment platform နာမည်
+- Streaming | KEEP | streaming | Data ကို အပိုင်းလိုက် ပေးပို့ပြသခြင်း
+- Pagination | MY+EN | စာမျက်နှာခွဲပြသမှု (pagination) | Data များကို စာမျက်နှာအလိုက် ခွဲပြခြင်း
+- URL search params | KEEP | URL search params | URL ထဲက query parameter များ
+- Mutate | MY+EN | ပြောင်းလဲပြင်ဆင် (mutate) | Data အသစ်ထည့်၊ ပြင်၊ ဖျက်ခြင်း
+- Cache | KEEP | cache | Data ယာယီသိမ်းဆည်းမှု
+- Revalidate | KEEP | revalidate လုပ် | Cache ထဲက data ကို ပြန်လည်စစ်ဆေး အသစ်ပြုလုပ်ခြင်း
+- Error Handling | KEEP | Error Handling | Error များကို ကိုင်တွယ်ဖြေရှင်းခြင်း
+- Form Validation | KEEP | form validation | Form အချက်အလက် မှန်မမှန် စစ်ဆေးခြင်း
+- Accessibility | MY+EN | အသုံးပြုရလွယ်ကူမှု (accessibility) | လူတိုင်း အလွယ်တကူ အသုံးပြုနိုင်စွမ်း
+- NextAuth.js | KEEP | NextAuth.js | Authentication library နာမည်
+- Proxy | KEEP | Proxy | Next.js request proxy feature
+- Metadata | KEEP | metadata | Page နဲ့ SEO ဆိုင်ရာ အချက်အလက်များ
+- Suspense | KEEP | Suspense | React loading state feature
+- WSL | KEEP | WSL | Windows Subsystem for Linux
+- package manager | KEEP | package manager | Package များကို စီမံခန့်ခွဲသည့် tool (ဥပမာ npm, yarn, pnpm)
+- Command Line Interface (CLI) | KEEP | Command Line Interface (CLI) | Terminal command ဖြင့် အသုံးပြုသည့် tool
+- codebase | KEEP | codebase | Project တစ်ခုလုံး၏ source code အစုအဝေး
+- route | KEEP | route | Application ၏ URL လမ်းကြောင်း
+- utility function | KEEP | utility function | နေရာအများတွင် ပြန်လည်အသုံးပြုနိုင်သော အကူ function
+- static asset | KEEP | static asset | ပုံများကဲ့သို့ မပြောင်းလဲဘဲ တိုက်ရိုက်သုံးသည့် ဖိုင်များ
+- root | KEEP | root | Project folder structure ၏ အပေါ်ဆုံး ပင်မနေရာ
+- placeholder data | MY+EN | ယာယီအစားထိုး data (placeholder data) | Database/API မရှိသေးမီ အစားထိုးသုံးသည့် နမူနာ data
+- seed | KEEP | seed (seed လုပ်) | Database ထဲသို့ ကနဦး data ထည့်သွင်းခြင်း
+- type-safety | KEEP | type-safety | Data type မှန်ကန်မှုကို စစ်ဆေးကာကွယ်ပေးနိုင်စွမ်း
+- database schema | KEEP | database schema | Database ၏ table နှင့် data ဖွဲ့စည်းပုံ
+- development server | KEEP | development server | Code ရေးသားစဉ် စက်ထဲ၌ စမ်းသပ် run သည့် server
+- port | KEEP | port | Network/server ချိတ်ဆက်သည့် နံပါတ် (ဥပမာ 3000)
+- global CSS / global style | KEEP | global CSS / global style | Application တစ်ခုလုံးဆိုင်ရာ CSS style များ
+- root layout | KEEP | root layout | Next.js application ၏ အပေါ်ဆုံးအဆင့် layout component
+- CSS rule | KEEP | CSS rule | CSS စည်းမျဉ်းသတ်မှတ်ချက်
+- CSS reset | KEEP | CSS reset | Browser default style များကို ပြန်လည်ညှိပေးသည့် CSS စည်းမျဉ်းများ
+- directive | KEEP | directive | `@tailwind` ကဲ့သို့ CSS framework ညွှန်ကြားချက်
+- utility class | KEEP | utility class | Tailwind တွင် သုံးသည့် အသင့်သုံး CSS class များ
+- stylesheet | KEEP | stylesheet | CSS style များ ရေးသားထားသော ဖိုင်
+- style collision | MY+EN | style ချင်း ထပ်တာ (style collision) | CSS class name တူညီမှုကြောင့် style ချင်း ထပ်ခြင်း
+- styling conflict | KEEP | styling conflict | CSS class style ချင်း ငြိစွန်းမှု
+- CSS bundle | KEEP | CSS bundle | Build လုပ်ပြီး ထွက်လာသော CSS ဖိုင်အစုအဝေး
+- CSS Modules | KEEP | CSS Modules | Component အလိုက် scope သီးသန့်ခွဲပေးသော CSS စနစ်
+- scope (locally scoped / global scope) | KEEP | scope / locally scoped / global scope | CSS class သက်ရောက်မှု ဧရိယာ
+- clsx | KEEP | clsx | Class name များကို အခြေအနေအလိုက် toggle လုပ်သည့် library
+- toggle | KEEP | toggle (toggle လုပ်) | အခြေအနေအလိုက် အဖွင့်အပိတ်/အပြောင်းအလဲ ပြုလုပ်ခြင်း
+- conditionally | MY+EN | အခြေအနေအလိုက် (conditionally) | အခြေအနေတစ်ခုခုပေါ် မူတည်၍ လုပ်ဆောင်ခြင်း
+- Sass | KEEP | Sass | CSS preprocessor (`.scss` ဖိုင်များ သုံးနိုင်)
+- CSS-in-JS | KEEP | CSS-in-JS | JavaScript ထဲတွင် CSS ရေးသားသည့် library ပုံစံ
+- styled-jsx / styled-components / emotion | KEEP | styled-jsx / styled-components / emotion | CSS-in-JS library နာမည်များ
+- compress / minify | KEEP | compress / minify | ဖိုင်အရွယ်အစား သေးငယ်အောင် ချုံ့ခြင်း
+- browser | KEEP | browser | Web စာမျက်နှာများ ကြည့်ရှုသည့် software
+- custom font | KEEP | custom font | စနစ်မူရင်းမဟုတ်သော Google Fonts ကဲ့သို့ font များ
+- hero image | KEEP | hero image | စာမျက်နှာ၏ အဓိက မျက်နှာစာပုံ
+- performance | MY+EN | စွမ်းဆောင်ရည် (performance) | Website/Application စွမ်းဆောင်ရည်
+- Cumulative Layout Shift | KEEP | Cumulative Layout Shift | Google Core Web Vitals တိုင်းတာချက် နာမည်
+- layout shift | KEEP | layout shift | Element များ မမျှော်လင့်ဘဲ နေရာရွေ့သွားခြင်း
+- metric | MY+EN | တိုင်းတာချက် (metric) | စွမ်းဆောင်ရည် တိုင်းတာသည့် စံနှုန်း
+- user experience | MY+EN | အသုံးပြုသူအတွေ့အကြုံ (user experience) | User ၏ အသုံးပြုရမှု အတွေ့အကြုံ
+- fallback font | KEEP | fallback font | Custom font load မပြီးမီ အစားထိုးပြသည့် font
+- system font | KEEP | system font | စက်/OS တွင် မူရင်းပါဝင်သည့် font
+- build time | KEEP | build time | Application ကို build လုပ်ချိန်
+- runtime | KEEP | runtime | Application ကို run နေချိန်
+- network request | KEEP | network request | Server သို့ ပေးပို့သော network တောင်းဆိုမှု
+- subset | KEEP | subset | Font တစ်ခုထဲမှ လိုအပ်သော စာလုံးအစုအဝေး (ဥပမာ latin)
+- dev tools | KEEP | dev tools | Browser developer tools
+- font weight | KEEP | font weight | စာလုံးအထူအပါး (ဥပမာ 400, 700)
+- responsive | KEEP | responsive | Screen အရွယ်အစားအလိုက် လိုက်လျောညီထွေ ပြောင်းလဲနိုင်မှု
+- viewport | KEEP | viewport | Browser တွင် လက်ရှိမြင်နေရသော မျက်နှာပြင်ဧရိယာ
+- lazy load / lazy loading | KEEP | lazy load / lazy loading | Viewport ထဲ ဝင်လာမှ load လုပ်ခြင်း
+- aspect ratio | KEEP | aspect ratio | ပုံ၏ အလျားနှင့် အနံ အချိုးအစား
+- DOM | KEEP | DOM | Document Object Model
+- WebP / AVIF | KEEP | WebP / AVIF | ခေတ်မီပုံ file format များ
+- static rendering | KEEP | static rendering | Build time သို့မဟုတ် revalidate လုပ်ချိန်တွင် render လုပ်သည့် ပုံစံ
+- dynamic rendering | KEEP | dynamic rendering | Request time တွင် user အလိုက် render လုပ်သည့် ပုံစံ
+- waterfall | KEEP | waterfall | ရှေ့ request ပြီးမှ နောက် request စနိုင်သည့် request အစဉ်လိုက်
+- deploy | KEEP | deploy (deploy လုပ်) | Application ကို server/platform ပေါ်သို့ တင်ခြင်း
+- prerender | KEEP | prerender (prerender လုပ်) | User မဝင်မီ ကြိုတင် render လုပ်ထားခြင်း
+- SEO | KEEP | SEO | Search Engine Optimization
+- search engine crawler | KEEP | search engine crawler | Search engine များက website data ကောက်ယူသည့် bot
+- index | KEEP | index (index လုပ်) | Search engine database ထဲသို့ စာရင်းသွင်းခြင်း
+- Content Delivery Network | KEEP | Content Delivery Network | ကမ္ဘာအနှံ့ content ဖြန့်ဝေပေးသည့် server ကွန်ရက် (CDN)
+- request time | KEEP | request time | User က page တောင်းဆိုဝင်ရောက်သည့်အချိန်
+- real-time data | KEEP | real-time data | အချိန်နှင့်တစ်ပြေးညီ ပြောင်းလဲနေသော data
+- cookie | KEEP | cookie | Browser တွင် သိမ်းဆည်းထားသည့် သေးငယ်သော data
+- URL Path | KEEP | URL Path | URL လိပ်စာ၏ လမ်းကြောင်းအပိုင်း
+- simulate | KEEP | simulate (simulate လုပ်) | လက်တွေ့အခြေအနေကို နမူနာပုံဖော်စမ်းသပ်ခြင်း
+- uncomment | KEEP | uncomment (uncomment လုပ်) | Code comment အမှတ်အသားကို ဖြုတ်ပစ်ခြင်း
+- static rendering | KEEP | static rendering | Build time သို့မဟုတ် revalidate လုပ်ချိန်တွင် render လုပ်သည့် ပုံစံ
+- dynamic rendering | KEEP | dynamic rendering | Request time တွင် user အလိုက် render လုပ်သည့် ပုံစံ
+- waterfall | KEEP | waterfall | ရှေ့ request ပြီးမှ နောက် request စနိုင်သည့် request အစဉ်လိုက်
+- deploy | KEEP | deploy (deploy လုပ်) | Application ကို server/platform ပေါ်သို့ တင်ခြင်း
+- prerender | KEEP | prerender (prerender လုပ်) | User မဝင်မီ ကြိုတင် render လုပ်ထားခြင်း
+- SEO | KEEP | SEO | Search Engine Optimization
+- search engine crawler | KEEP | search engine crawler | Search engine များက website data ကောက်ယူသည့် bot
+- index | KEEP | index (index လုပ်) | Search engine database ထဲသို့ စာရင်းသွင်းခြင်း
+- Content Delivery Network | KEEP | Content Delivery Network | ကမ္ဘာအနှံ့ content ဖြန့်ဝေပေးသည့် server ကွန်ရက် (CDN)
+- request time | KEEP | request time | User က page တောင်းဆိုဝင်ရောက်သည့်အချိန်
+- real-time data | KEEP | real-time data | အချိန်နှင့်တစ်ပြေးညီ ပြောင်းလဲနေသော data
+- cookie | KEEP | cookie | Browser တွင် သိမ်းဆည်းထားသည့် သေးငယ်သော data
+- URL Path | KEEP | URL Path | URL လိပ်စာ၏ လမ်းကြောင်းအပိုင်း
+- simulate | KEEP | simulate (simulate လုပ်) | လက်တွေ့အခြေအနေကို နမူနာပုံဖော်စမ်းသပ်ခြင်း
+- uncomment | KEEP | uncomment (uncomment လုပ်) | Code comment အမှတ်အသားကို ဖြုတ်ပစ်ခြင်း
+- URLSearchParams | KEEP | URLSearchParams | URL query parameter များကို ကိုင်တွယ်သည့် Web API
+- Web API | KEEP | Web API | Browser တွင် ပါဝင်သော built-in API
+- query parameter / query string | KEEP | query parameter / query string | URL နောက်ဆက်တွဲ query parameter စာသား
+- search query | KEEP | search query | ရှာဖွေမှု စာသား/တောင်းဆိုချက်
+- search term | MY+EN | ရှာဖွေစာသား (search term) | User ရိုက်ထည့်ရှာဖွေသည့် စာသား
+- pathname | KEEP | pathname | URL ၏ path အပိုင်း
+- event listener | KEEP | event listener | DOM/UI event များကို စောင့်ဖမ်းသည့် function
+- console | KEEP | console | Browser dev tools ရှိ console
+- string literal | KEEP | string literal | String တန်ဖိုး တိုက်ရိုက်ရေးသားမှု
+- client-side navigation | KEEP | client-side navigation | Page reload မလုပ်ဘဲ client ဘက်မှ route ကူးပြောင်းမှု
+- controlled / uncontrolled component | KEEP | controlled / uncontrolled component | React input state ထိန်းချုပ်မှုပုံစံ
+- attribute | KEEP | attribute | HTML/JSX element ၏ attribute
+- native input | MY+EN | browser မူရင်း input (native input) | Browser မူရင်း HTML input element
+- keystroke | MY+EN | စာလုံးတစ်လုံး ရိုက်နှိပ်မှု (keystroke) | Keyboard ခလုတ်တစ်ချက် နှိပ်ခြင်း
+- filter | KEEP | filter | အချက်အလက် စစ်ထုတ်ခြင်း
+- bookmark | KEEP | bookmark | Browser တွင် URL မှတ်သိမ်းခြင်း
+- analytics | KEEP | analytics | အသုံးပြုမှု အချက်အလက် ခွဲခြမ်းစိတ်ဖြာမှု
+- tracking | KEEP | tracking | User အပြုအမူ ခြေရာခံစစ်ဆေးခြင်း
+- argument | KEEP | argument | Function ထဲသို့ ထည့်ပေးသော တန်ဖိုး
+- database secrets | MY+EN | database လျှို့ဝှက်အချက်အလက် (database secrets) | Database ချိတ်ဆက်မှုဆိုင်ရာ လျှို့ဝှက်အချက်အလက်များ
+- transition | KEEP | transition | Page/UI တစ်ခုမှ တစ်ခုသို့ ကူးပြောင်းမှု
+- API endpoint | KEEP | API endpoint | Server API လမ်းကြောင်း
+- security | MY+EN | လုံခြုံရေး (security) | Application လုံခြုံရေး
+- encrypted closures | KEEP | encrypted closures | Server Actions လုံခြုံရေး feature
+- strict input checks | MY+EN | တင်းကျပ်တဲ့ input စစ်ဆေးမှု (strict input checks) | Server Actions လုံခြုံရေး feature
+- error message hashing | KEEP | error message hashing | Server Actions လုံခြုံရေး feature
+- host restrictions | MY+EN | host ကန့်သတ်ချက် (host restrictions) | Server Actions လုံခြုံရေး feature
+- progressive enhancement | KEEP | progressive enhancement | JavaScript load မပြီးမီကတည်းက အလုပ်လုပ်နိုင်စွမ်း
+- type validation | KEEP | type validation | Data type မှန်မမှန် စစ်ဆေးခြင်း
+- dynamic route segment | KEEP | dynamic route segment | ID ကဲ့သို့ ပြောင်းလဲနိုင်သော route အပိုင်း
+- best practices | MY+EN | အကောင်းဆုံး နည်းလမ်းများ (best practices) | အကြံပြုထားသည့် စံနှုန်းနည်းလမ်းများ
+- submit | KEEP | submit (submit လုပ်) | Form ပေးပို့ခြင်း
+- feature | KEEP | feature | လုပ်ဆောင်ချက်/အင်္ဂါရပ်
+- route segment | KEEP | route segment | Route လမ်းကြောင်းအပိုင်း
+- coerce / coercion | MY+EN | အမျိုးအစား ပြောင်းလဲခြင်း (coercion) / ပြောင်းလဲ (coerce) | Data type တစ်ခုမှ တစ်ခုသို့ ပြောင်းလဲခြင်း
+- schema | KEEP | schema | Zod ကဲ့သို့ validation ဖွဲ့စည်းပုံ
+- validate / validation | KEEP | validate (validate လုပ်) / validation | Data မှန်ကန်မှု စစ်ဆေးခြင်း
+- prop | KEEP | prop | React component/element property
+- field | KEEP | field | Form သို့မဟုတ် object အတွင်းရှိ အကွက်/အစိတ်အပိုင်း
+- library | KEEP | library | ပြန်လည်အသုံးပြုနိုင်သော code စုစည်းမှု
+- floating-point error | KEEP | floating-point error | JavaScript ဒသမဂဏန်း တွက်ချက်မှု အမှား
+- prefetching | KEEP | prefetching | Route data များကို ကြိုတင်ရယူထားခြင်း
+- redirect | KEEP | redirect (redirect လုပ်) | အခြား route/URL သို့ လမ်းကြောင်းပြောင်းပို့ခြင်း
+- SQL query | KEEP | SQL query | Database သို့ မေးမြန်း/လုပ်ဆောင်သည့် SQL ညွှန်ကြားချက်
+- bundle | KEEP | bundle | Build လုပ်ပြီး ထွက်လာသော application ဖိုင်အစုအဝေး
+- record | KEEP | record | Database table အတွင်းရှိ အချက်အလက်တစ်ကြောင်း
+- pre-populate | MY+EN | ကြိုတင်ဖြည့်သွင်း (pre-populate) | Form field များထဲသို့ မူလတန်ဖိုး ကြိုတင်ထည့်သွင်းထားခြင်း
+- template literals | KEEP | template literals | Backtick (`) သုံးပြီး string နှင့် variable တွဲရေးသည့် JavaScript syntax
+- in parallel | MY+EN | တစ်ပြိုင်နက်တည်း (in parallel) | လုပ်ငန်းများကို တစ်ချိန်တည်း အပြိုင်လုပ်ဆောင်ခြင်း
+- UUID | KEEP | UUID | Universally Unique Identifier
+- auto-incrementing key | KEEP | auto-incrementing key | 1, 2, 3 စသည်ဖြင့် အလိုအလျောက် တိုးသွားသော key
+- ID collision | MY+EN | ID ချင်း ထပ်တာ (ID collision) | ID တန်ဖိုးချင်း တူညီထပ်နေခြင်း
+- enumeration attack | KEEP | enumeration attack | ID များကို အစဉ်လိုက် ခန့်မှန်းတိုက်ခိုက်ခြင်း
+- encode | KEEP | encode (encode လုပ်) | Data ကို သတ်မှတ်ပုံစံသို့ ပြောင်းလဲကုဒ်သွင်းခြင်း
+- sensitive data | MY+EN | အရေးကြီးတဲ့ လျှို့ဝှက် data (sensitive data) | ပေါက်ကြား၍မရသော လျှို့ဝှက်အချက်အလက်
+- re-render | KEEP | re-render (re-render လုပ်) | UI/Component ကို ပြန်လည် render လုပ်ခြင်း
