@@ -1,4 +1,4 @@
-[Chapter 12](https://nextjs.org/learn/dashboard-app/error-handling)
+[Chapter 12](https://nextj12 Handling Errorss.org/learn/dashboard-app/error-handling)
 
 # Handling Errors
 
