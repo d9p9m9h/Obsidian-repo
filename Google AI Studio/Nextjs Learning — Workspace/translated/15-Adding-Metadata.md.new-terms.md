@@ -1,0 +1,11 @@
+- shareability | MY+EN | မျှဝေနိုင်စွမ်း (shareability) | Social media စသည်တို့တွင် မျှဝေနိုင်စွမ်း
+- favicon | KEEP | favicon | Browser address bar နှင့် tab တွင် ပြသသည့် icon အသေး
+- search engine | KEEP | search engine | Google ကဲ့သို့ ရှာဖွေရေးစနစ်
+- keyword | KEEP | keyword | SEO နှင့် webpage အကြောင်းအရာဆိုင်ရာ အဓိကစကားလုံး
+- crawling | KEEP | crawling | Search engine များက website data ကောက်ယူခြင်း
+- programmatically | MY+EN | code နဲ့ (programmatically) | Code ရေးသား၍ အလိုအလျောက် ဖန်တီး/လုပ်ဆောင်ခြင်း
+- constructor | KEEP | constructor | ImageResponse ကဲ့သို့ object/response အသစ်ဖန်တီးသည့် function
+- inherit | MY+EN | ဆက်ခံ (inherit) | Parent layout မှ metadata ကို child page များက ဆက်ခံရရှိခြင်း
+- nested page | KEEP | nested page | Parent route အောက်ရှိ အထပ်လိုက် page
+- override | MY+EN | အစားထိုးလွှမ်းမိုး (override) | Parent မှ metadata ကို nested page မှ အစားထိုးပြောင်းလဲခြင်း
+- template | KEEP | template | Page title စသည်တို့အတွက် ကြိုတင်သတ်မှတ်ထားသော ပုံစံ
