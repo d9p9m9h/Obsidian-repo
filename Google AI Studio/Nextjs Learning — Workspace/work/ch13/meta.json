@@ -1,0 +1,539 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\13 Improving Accessibility.md",
+  "chapter": "13",
+  "title": "Improving Accessibility",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/improving-accessibility",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\npnpm add -D eslint eslint-config-next\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nimport { defineConfig, globalIgnores } from 'eslint/config';\nimport nextVitals from 'eslint-config-next/core-web-vitals';\n \nconst eslintConfig = defineConfig([\n  ...nextVitals,\n  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts']),\n]);\n \nexport default eslintConfig;\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\n\"scripts\": {\n    \"build\": \"next build\",\n    \"dev\": \"next dev\",\n    \"start\": \"next start\",\n    \"lint\": \"eslint .\"\n},\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\npnpm lint\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\n<Image\n  src={invoice.image_url}\n  className=\"rounded-full\"\n  width={28}\n  height={28}\n  alt={`${invoice.name}'s profile picture`} // Delete this line\n/>\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\n./app/ui/invoices/table.tsx\n45:25  Warning: Image elements must have an alt prop,\neither with meaningful text, or an empty string for decorative images. jsx-a11y/alt-text\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\n<input\n  id=\"amount\"\n  name=\"amount\"\n  type=\"number\"\n  placeholder=\"Enter USD amount\"\n  className=\"peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500\"\n  required\n/>\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\n'use client';\n \n// ...\nimport { useActionState } from 'react';\n```"
+    },
+    {
+      "id": 9,
+      "placeholder": "@@CODE_9@@",
+      "info": "",
+      "raw": "```\n// ...\nimport { useActionState } from 'react';\n \nexport default function Form({ customers }: { customers: CustomerField[] }) {\n  const [state, formAction] = useActionState(createInvoice, initialState);\n \n  return <form action={formAction}>...</form>;\n}\n```"
+    },
+    {
+      "id": 10,
+      "placeholder": "@@CODE_10@@",
+      "info": "",
+      "raw": "```\n// ...\nimport { createInvoice, State } from '@/app/lib/actions';\nimport { useActionState } from 'react';\n \nexport default function Form({ customers }: { customers: CustomerField[] }) {\n  const initialState: State = { message: null, errors: {} };\n  const [state, formAction] = useActionState(createInvoice, initialState);\n \n  return <form action={formAction}>...</form>;\n}\n```"
+    },
+    {
+      "id": 11,
+      "placeholder": "@@CODE_11@@",
+      "info": "",
+      "raw": "```\nconst FormSchema = z.object({\n  id: z.string(),\n  customerId: z.string({\n    invalid_type_error: 'Please select a customer.',\n  }),\n  amount: z.coerce\n    .number()\n    .gt(0, { message: 'Please enter an amount greater than $0.' }),\n  status: z.enum(['pending', 'paid'], {\n    invalid_type_error: 'Please select an invoice status.',\n  }),\n  date: z.string(),\n});\n```"
+    },
+    {
+      "id": 12,
+      "placeholder": "@@CODE_12@@",
+      "info": "",
+      "raw": "```\nexport type State = {\n  errors?: {\n    customerId?: string[];\n    amount?: string[];\n    status?: string[];\n  };\n  message?: string | null;\n};\n \nexport async function createInvoice(prevState: State, formData: FormData) {\n  // ...\n}\n```"
+    },
+    {
+      "id": 13,
+      "placeholder": "@@CODE_13@@",
+      "info": "",
+      "raw": "```\nexport async function createInvoice(prevState: State, formData: FormData) {\n  // Validate form fields using Zod\n  const validatedFields = CreateInvoice.safeParse({\n    customerId: formData.get('customerId'),\n    amount: formData.get('amount'),\n    status: formData.get('status'),\n  });\n \n  // ...\n}\n```"
+    },
+    {
+      "id": 14,
+      "placeholder": "@@CODE_14@@",
+      "info": "",
+      "raw": "```\nexport async function createInvoice(prevState: State, formData: FormData) {\n  // Validate form fields using Zod\n  const validatedFields = CreateInvoice.safeParse({\n    customerId: formData.get('customerId'),\n    amount: formData.get('amount'),\n    status: formData.get('status'),\n  });\n \n  // If form validation fails, return errors early. Otherwise, continue.\n  if (!validatedFields.success) {\n    return {\n      errors: validatedFields.error.flatten().fieldErrors,\n      message: 'Missing Fields. Failed to Create Invoice.',\n    };\n  }\n \n  // ...\n}\n```"
+    },
+    {
+      "id": 15,
+      "placeholder": "@@CODE_15@@",
+      "info": "",
+      "raw": "```\nexport async function createInvoice(prevState: State, formData: FormData) {\n  // Validate form using Zod\n  const validatedFields = CreateInvoice.safeParse({\n    customerId: formData.get('customerId'),\n    amount: formData.get('amount'),\n    status: formData.get('status'),\n  });\n \n  // If form validation fails, return errors early. Otherwise, continue.\n  if (!validatedFields.success) {\n    return {\n      errors: validatedFields.error.flatten().fieldErrors,\n      message: 'Missing Fields. Failed to Create Invoice.',\n    };\n  }\n \n  // Prepare data for insertion into the database\n  const { customerId, amount, status } = validatedFields.data;\n  const amountInCents = amount * 100;\n  const date = new Date().toISOString().split('T')[0];\n \n  // Insert data into the database\n  try {\n    await sql`\n      INSERT INTO invoices (customer_id, amount, status, date)\n      VALUES (${customerId}, ${amountInCents}, ${status}, ${date})\n    `;\n  } catch (error) {\n    // If a database error occurs, return a more specific error.\n    return {\n      message: 'Database Error: Failed to Create Invoice.',\n    };\n  }\n \n  // Revalidate the cache for the invoices page and redirect the user.\n  revalidatePath('/dashboard/invoices');\n  redirect('/dashboard/invoices');\n}\n```"
+    },
+    {
+      "id": 16,
+      "placeholder": "@@CODE_16@@",
+      "info": "",
+      "raw": "```\n<form action={formAction}>\n  <div className=\"rounded-md bg-gray-50 p-4 md:p-6\">\n    {/* Customer Name */}\n    <div className=\"mb-4\">\n      <label htmlFor=\"customer\" className=\"mb-2 block text-sm font-medium\">\n        Choose customer\n      </label>\n      <div className=\"relative\">\n        <select\n          id=\"customer\"\n          name=\"customerId\"\n          className=\"peer block w-full rounded-md border border-gray-200 py-2 pl-10 text-sm outline-2 placeholder:text-gray-500\"\n          defaultValue=\"\"\n          aria-describedby=\"customer-error\"\n        >\n          <option value=\"\" disabled>\n            Select a customer\n          </option>\n          {customers.map((name) => (\n            <option key={name.id} value={name.id}>\n              {name.name}\n            </option>\n          ))}\n        </select>\n        <UserCircleIcon className=\"pointer-events-none absolute left-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-gray-500\" />\n      </div>\n      <div id=\"customer-error\" aria-live=\"polite\" aria-atomic=\"true\">\n        {state.errors?.customerId &&\n          state.errors.customerId.map((error: string) => (\n            <p className=\"mt-2 text-sm text-red-500\" key={error}>\n              {error}\n            </p>\n          ))}\n      </div>\n    </div>\n    // ...\n  </div>\n</form>\n```"
+    },
+    {
+      "id": 17,
+      "placeholder": "@@CODE_17@@",
+      "info": "",
+      "raw": "```\n// ...\nimport { updateInvoice, State } from '@/app/lib/actions';\nimport { useActionState } from 'react';\n \nexport default function EditInvoiceForm({\n  invoice,\n  customers,\n}: {\n  invoice: InvoiceForm;\n  customers: CustomerField[];\n}) {\n  const initialState: State = { message: null, errors: {} };\n  const updateInvoiceWithId = updateInvoice.bind(null, invoice.id);\n  const [state, formAction] = useActionState(updateInvoiceWithId, initialState);\n \n  return <form action={formAction}>{/* ... */}</form>;\n}\n```"
+    },
+    {
+      "id": 18,
+      "placeholder": "@@CODE_18@@",
+      "info": "",
+      "raw": "```\nexport async function updateInvoice(\n  id: string,\n  prevState: State,\n  formData: FormData,\n) {\n  const validatedFields = UpdateInvoice.safeParse({\n    customerId: formData.get('customerId'),\n    amount: formData.get('amount'),\n    status: formData.get('status'),\n  });\n \n  if (!validatedFields.success) {\n    return {\n      errors: validatedFields.error.flatten().fieldErrors,\n      message: 'Missing Fields. Failed to Update Invoice.',\n    };\n  }\n \n  const { customerId, amount, status } = validatedFields.data;\n  const amountInCents = amount * 100;\n \n  try {\n    await sql`\n      UPDATE invoices\n      SET customer_id = ${customerId}, amount = ${amountInCents}, status = ${status}\n      WHERE id = ${id}\n    `;\n  } catch (error) {\n    return { message: 'Database Error: Failed to Update Invoice.' };\n  }\n \n  revalidatePath('/dashboard/invoices');\n  redirect('/dashboard/invoices');\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-react-dark.1kumm5o_446uk.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-react-dark.1kumm5o_446uk.svg)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=Create invoice form showing error messages for each field.@@",
+      "alt": "Create invoice form showing error messages for each field.",
+      "rawAlt": "Create invoice form showing error messages for each field.",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fform-validation-page.png&w=1920&q=75",
+      "raw": "![Create invoice form showing error messages for each field.](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fform-validation-page.png&w=1920&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": ""
+      },
+      {
+        "id": 2,
+        "alt": "Create invoice form showing error messages for each field."
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Improving Accessibility",
+        "text": "Improving Accessibility",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## What is accessibility?",
+        "text": "What is accessibility?",
+        "hasEmptyLink": false,
+        "line": 16
+      },
+      {
+        "level": 2,
+        "rawLine": "## Using the ESLint accessibility plugin in Next.js",
+        "text": "Using the ESLint accessibility plugin in Next.js",
+        "hasEmptyLink": false,
+        "line": 24
+      },
+      {
+        "level": 2,
+        "rawLine": "## Improving form accessibility",
+        "text": "Improving form accessibility",
+        "hasEmptyLink": false,
+        "line": 70
+      },
+      {
+        "level": 2,
+        "rawLine": "## Form validation",
+        "text": "Form validation",
+        "hasEmptyLink": false,
+        "line": 80
+      },
+      {
+        "level": 3,
+        "rawLine": "### Client-Side validation",
+        "text": "Client-Side validation",
+        "hasEmptyLink": false,
+        "line": 86
+      },
+      {
+        "level": 3,
+        "rawLine": "### Server-Side validation",
+        "text": "Server-Side validation",
+        "hasEmptyLink": false,
+        "line": 100
+      },
+      {
+        "level": 1,
+        "rawLine": "# Practice: Adding aria labels",
+        "text": "Practice: Adding aria labels",
+        "hasEmptyLink": false,
+        "line": 192
+      }
+    ],
+    "markers": {
+      "solutionStart": 1,
+      "solutionEnd": 1,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "eslint-plugin-jsx-a11y",
+      "useActionState",
+      "alt",
+      "aria-*",
+      "role",
+      "eslint.config.mjs",
+      "eslint-config-next/core-web-vitals",
+      "lint",
+      "package.json",
+      "pnpm lint",
+      "alt",
+      "/app/ui/invoices/table.tsx",
+      "alt",
+      "<Image>",
+      "pnpm lint",
+      "<input>",
+      "<option>",
+      "<div>",
+      "<label>",
+      "htmlFor",
+      "tab",
+      "required",
+      "<input>",
+      "<select>",
+      "required",
+      "create-form.tsx",
+      "useActionState",
+      "react",
+      "useActionState",
+      "\"use client\"",
+      "useActionState",
+      "(action, initialState)",
+      "[state, formAction]",
+      "createInvoice",
+      "useActionState",
+      "<form action={}>",
+      "formAction",
+      "initialState",
+      "message",
+      "errors",
+      "State",
+      "actions.ts",
+      "State",
+      "action.ts",
+      "FormSchema",
+      "customerId",
+      "string",
+      "amount",
+      "string",
+      "number",
+      ".gt()",
+      "status",
+      "createInvoice",
+      "prevState",
+      "formData",
+      "formData",
+      "prevState",
+      "useActionState",
+      "parse()",
+      "safeParse()",
+      "safeParse()",
+      "success",
+      "error",
+      "try/catch",
+      "validatedFields",
+      "validatedFields",
+      "create-form.tsx",
+      "state",
+      "state",
+      "aria-describedby=\"customer-error\"",
+      "select",
+      "id=\"customer-error\"",
+      "select",
+      "select",
+      "id=\"customer-error\"",
+      "id",
+      "select",
+      "aria-describedby",
+      "aria-live=\"polite\"",
+      "div",
+      "pnpm lint",
+      "edit-form.tsx",
+      "useActionState",
+      "edit-form.tsx",
+      "updateInvoice"
+    ],
+    "urls": [
+      "https://react.dev/reference/react/useActionState",
+      "https://web.dev/learn/accessibility/",
+      "https://web.dev/",
+      "https://www.npmjs.com/package/eslint-plugin-jsx-a11y",
+      "https://www.npmjs.com/package/eslint-plugin-jsx-a11y",
+      "http://localhost:3000/dashboard/invoices/create"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 2,
+      "chars": 4007,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": ""
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Improving Accessibility",
+          "text": "Improving Accessibility",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## What is accessibility?",
+          "text": "What is accessibility?",
+          "hasEmptyLink": false,
+          "line": 16
+        },
+        {
+          "level": 2,
+          "rawLine": "## Using the ESLint accessibility plugin in Next.js",
+          "text": "Using the ESLint accessibility plugin in Next.js",
+          "hasEmptyLink": false,
+          "line": 24
+        },
+        {
+          "level": 2,
+          "rawLine": "## Improving form accessibility",
+          "text": "Improving form accessibility",
+          "hasEmptyLink": false,
+          "line": 70
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "eslint-plugin-jsx-a11y",
+        "useActionState",
+        "alt",
+        "aria-*",
+        "role",
+        "eslint.config.mjs",
+        "eslint-config-next/core-web-vitals",
+        "lint",
+        "package.json",
+        "pnpm lint",
+        "alt",
+        "/app/ui/invoices/table.tsx",
+        "alt",
+        "<Image>",
+        "pnpm lint",
+        "<input>",
+        "<option>",
+        "<div>",
+        "<label>",
+        "htmlFor",
+        "tab"
+      ],
+      "urls": [
+        "https://react.dev/reference/react/useActionState",
+        "https://web.dev/learn/accessibility/",
+        "https://web.dev/",
+        "https://www.npmjs.com/package/eslint-plugin-jsx-a11y",
+        "https://www.npmjs.com/package/eslint-plugin-jsx-a11y"
+      ]
+    },
+    {
+      "part": 2,
+      "totalParts": 2,
+      "chars": 6633,
+      "codePlaceholders": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 2,
+          "alt": "Create invoice form showing error messages for each field."
+        }
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "rawLine": "## Form validation",
+          "text": "Form validation",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 3,
+          "rawLine": "### Client-Side validation",
+          "text": "Client-Side validation",
+          "hasEmptyLink": false,
+          "line": 6
+        },
+        {
+          "level": 3,
+          "rawLine": "### Server-Side validation",
+          "text": "Server-Side validation",
+          "hasEmptyLink": false,
+          "line": 20
+        },
+        {
+          "level": 1,
+          "rawLine": "# Practice: Adding aria labels",
+          "text": "Practice: Adding aria labels",
+          "hasEmptyLink": false,
+          "line": 112
+        }
+      ],
+      "markers": {
+        "solutionStart": 1,
+        "solutionEnd": 1,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "required",
+        "<input>",
+        "<select>",
+        "required",
+        "create-form.tsx",
+        "useActionState",
+        "react",
+        "useActionState",
+        "\"use client\"",
+        "useActionState",
+        "(action, initialState)",
+        "[state, formAction]",
+        "createInvoice",
+        "useActionState",
+        "<form action={}>",
+        "formAction",
+        "initialState",
+        "message",
+        "errors",
+        "State",
+        "actions.ts",
+        "State",
+        "action.ts",
+        "FormSchema",
+        "customerId",
+        "string",
+        "amount",
+        "string",
+        "number",
+        ".gt()",
+        "status",
+        "createInvoice",
+        "prevState",
+        "formData",
+        "formData",
+        "prevState",
+        "useActionState",
+        "parse()",
+        "safeParse()",
+        "safeParse()",
+        "success",
+        "error",
+        "try/catch",
+        "validatedFields",
+        "validatedFields",
+        "create-form.tsx",
+        "state",
+        "state",
+        "aria-describedby=\"customer-error\"",
+        "select",
+        "id=\"customer-error\"",
+        "select",
+        "select",
+        "id=\"customer-error\"",
+        "id",
+        "select",
+        "aria-describedby",
+        "aria-live=\"polite\"",
+        "div",
+        "pnpm lint",
+        "edit-form.tsx",
+        "useActionState",
+        "edit-form.tsx",
+        "updateInvoice"
+      ],
+      "urls": [
+        "http://localhost:3000/dashboard/invoices/create"
+      ]
+    }
+  ]
+}
