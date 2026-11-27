@@ -1,6 +1,6 @@
 ---
 type: glossary
-version: 2.1
+version: 2.2
 Status: approved
 ---
 # Glossary — Next.js Dashboard App Course
@@ -288,6 +288,18 @@ Status: approved
 | conditional | KEEP | conditional | if/else ကဲ့သို့ အခြေအနေစစ်ဆေးချက် | proposed |
 | code snippet | KEEP | code snippet | Code အစိတ်အပိုင်း | proposed |
 | container | KEEP | container | UI/HTML element များ ထည့်သွင်းထားသည့် element | proposed |
+| 2-factor authentication (2FA) | KEEP | 2-factor authentication (2FA) | လုံခြုံရေးနှစ်ဆင့် စစ်ဆေးမှု | proposed |
+| verification code | KEEP | verification code | အတည်ပြုကုဒ် | proposed |
+| token | KEEP | token | Authentication token | proposed |
+| identity | MY+EN | ကိုယ်ပိုင်အထောက်အထား (identity) | User မည်သူမည်ဝါဖြစ်ကြောင်း အထောက်အထား | proposed |
+| session | KEEP | session | User login session | proposed |
+| environment variables | KEEP | environment variables | .env ဖိုင်နှင့် hosting ရှိ variable များ | proposed |
+| production | KEEP | production | တကယ့်အသုံးပြုသူများအတွက် deploy လုပ်ထားသော အခြေအနေ | proposed |
+| secret key | KEEP | secret key | Cookie encrypt လုပ်ရန် လျှို့ဝှက် key | proposed |
+| encrypt | KEEP | encrypt (encrypt လုပ်) | Data ကို ကုဒ်သွင်းကာကွယ်ခြင်း | proposed |
+| callback | KEEP | callback | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function | proposed |
+| credentials | KEEP | credentials | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password) | proposed |
+| pending state | KEEP | pending state | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
@@ -308,15 +320,8 @@ Status: approved
 
 ## ဝေါဟာရ အသစ်များ (New Glossary)
 
-- 2-factor authentication (2FA) | KEEP | 2-factor authentication (2FA) | လုံခြုံရေးနှစ်ဆင့် စစ်ဆေးမှု
-- verification code | KEEP | verification code | အတည်ပြုကုဒ်
-- token | KEEP | token | Authentication token
-- identity | MY+EN | ကိုယ်ပိုင်အထောက်အထား (identity) | User မည်သူမည်ဝါဖြစ်ကြောင်း အထောက်အထား
-- session | KEEP | session | User login session
-- environment variables | KEEP | environment variables | .env ဖိုင်နှင့် hosting ရှိ variable များ
-- production | KEEP | production | တကယ့်အသုံးပြုသူများအတွက် deploy လုပ်ထားသော အခြေအနေ
-- secret key | KEEP | secret key | Cookie encrypt လုပ်ရန် လျှို့ဝှက် key
-- encrypt | KEEP | encrypt (encrypt လုပ်) | Data ကို ကုဒ်သွင်းကာကွယ်ခြင်း
-- callback | KEEP | callback | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function
-- credentials | KEEP | credentials | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password)
-- pending state | KEEP | pending state | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ
+- favicon | KEEP | favicon | Browser address bar နှင့် tab တွင် ပြသသည့် icon အသေး
+- search engine | KEEP | search engine | Google ကဲ့သို့ ရှာဖွေရေးစနစ်
+- crawling | KEEP | crawling | Search engine များက website data ကောက်ယူခြင်း
+- programmatically | MY+EN | code နဲ့ (programmatically) | Code ရေးသား၍ အလိုအလျောက် ဖန်တီး/လုပ်ဆောင်ခြင်း
+- nested page | KEEP | nested page | Parent route အောက်ရှိ အထပ်လိုက် page

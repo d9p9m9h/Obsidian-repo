@@ -300,6 +300,11 @@ Status: approved
 | callback | KEEP | callback | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function | proposed |
 | credentials | KEEP | credentials | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password) | proposed |
 | pending state | KEEP | pending state | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ | proposed |
+| favicon | KEEP | favicon | Browser address bar နှင့် tab တွင် ပြသသည့် icon အသေး | proposed |
+| search engine | KEEP | search engine | Google ကဲ့သို့ ရှာဖွေရေးစနစ် | proposed |
+| crawling | KEEP | crawling | Search engine များက website data ကောက်ယူခြင်း | proposed |
+| programmatically | MY+EN | code နဲ့ (programmatically) | Code ရေးသား၍ အလိုအလျောက် ဖန်တီး/လုပ်ဆောင်ခြင်း | proposed |
+| nested page | KEEP | nested page | Parent route အောက်ရှိ အထပ်လိုက် page | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
