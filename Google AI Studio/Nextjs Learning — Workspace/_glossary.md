@@ -1,6 +1,6 @@
 ---
 type: glossary
-version: 2.1
+version: 2.2
 Status: approved
 ---
 # Glossary — Next.js Dashboard App Course
