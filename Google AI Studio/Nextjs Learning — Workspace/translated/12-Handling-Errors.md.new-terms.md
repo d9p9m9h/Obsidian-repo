@@ -1,0 +1,13 @@
+- fallback UI | KEEP | fallback UI | Error ဖြစ်ချိန်မှာ အစားထိုးပြသတဲ့ UI
+- UI boundary | KEEP | UI boundary | Route segment အတွက် error ထိန်းချုပ်တဲ့ UI နယ်နိမိတ်
+- error boundary | KEEP | error boundary | Error တွေကို ဖမ်းယူထိန်းချုပ်တဲ့ boundary
+- Client Component | KEEP | Client Component | "use client" နဲ့ client ဘက်မှာ run တဲ့ component
+- child route | KEEP | child route | Parent route အောက်က လမ်းကြောင်းခွဲ
+- resource | KEEP | resource | ဝင်ရောက်ကြည့်ရှု/fetch လုပ်တဲ့ data ဒါမှမဟုတ် route အရင်းအမြစ်
+- statement | KEEP | statement | try/catch လိုမျိုး code စာကြောင်း/ဖွဲ့စည်းပုံ
+- instance | KEEP | instance | Class/Object တစ်ခုကနေ ဖန်တီးထားတဲ့ ကိုယ်ပွား object
+- conditional | KEEP | conditional | if လိုမျိုး အခြေအနေစစ်ဆေးတဲ့ ဖွဲ့စည်းပုံ
+- localhost | KEEP | localhost | စက်အတွင်း စမ်းသပ်အသုံးပြုတဲ့ local server လိပ်စာ
+- production | KEEP | production | အသုံးပြုသူအစစ်တွေဆီ လွှင့်တင်ထားတဲ့ ပတ်ဝန်းကျင်
+- documentation | KEEP | documentation | နည်းပညာဆိုင်ရာ အညွှန်းစာရွက်စာတမ်း
+- API Reference | MY+EN | API ကိုးကားချက် (API Reference) | Documentation အညွှန်းစာမျက်နှာ
