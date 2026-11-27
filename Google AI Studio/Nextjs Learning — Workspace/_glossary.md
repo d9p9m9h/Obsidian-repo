@@ -89,7 +89,7 @@ Status: approved
 | Storybook | KEEP English | Storybook | UI Component စမ်းသပ်မှု / <https://storybook.js.org> | approved |
 | Framer Motion / React Native Reanimated | KEEP English | Framer Motion / React Native Reanimated | Animation Libraries / <https://www.framer.com/motion/> , <https://docs.swmansion.com/react-native-reanimated/> | approved |
 | TMDB | KEEP English | TMDB | Movie API / <https://www.themoviedb.org/> | approved |
-| Button | EN | Button | "Button" ဟုသာ သုံးပါ / URL: မတွေ့ | approved |
+| Button | KEEP | Button | "Button" ဟုသာ သုံးပါ / URL: မတွေ့ | approved |
 | Link | MY+EN | Link | URL ကို "URL လိပ်စာ" ဟုလည်း သုံး / URL: မတွေ့ | approved |
 | Font | KEEP English | Font | Font ဟု အသံဖလှယ်သုံး / URL: မတွေ့ | approved |
 | GitHub Repo | KEEP English | Repo | Chapter 8 source: <https://github.com/eimg/rsd25/tree/main/chapter-8/> | approved |
