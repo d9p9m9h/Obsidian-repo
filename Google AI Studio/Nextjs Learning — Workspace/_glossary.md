@@ -54,7 +54,7 @@ Status: approved
 | Synchronous / Asynchronous | KEEP English | Synchronous / Asynchronous | URL: မတွေ့ | approved |
 | Promises / async / await | KEEP English | Promises / async / await | URL: မတွေ့ | approved |
 | ORM (Object Relational Mapping) | KEEP English | ORM | Prisma ရှင်းလင်းချက် / URL: မတွေ့ | approved |
-| Prisma | KEEP English | Prisma | ORM / <https://www.prisma.io/docs/orm/prisma-client/queries/excluding-fields> | proposed |
+| Prisma | KEEP English | Prisma | ORM / <https://www.prisma.io/docs/orm/prisma-client/queries/excluding-fields> | approved |
 | SQLite | KEEP English | SQLite | Standalone Database / URL: မတွေ့ | approved |
 | Relationship | KEEP English | Relationship | One to Many, Foreign Key / URL: မတွေ့ | approved |
 | Cascade Delete | KEEP English | Cascade Delete | onDelete: Cascade / URL: မတွေ့ | approved |
