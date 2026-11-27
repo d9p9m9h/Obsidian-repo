@@ -1,0 +1,14 @@
+- 2-factor authentication (2FA) | KEEP | 2-factor authentication (2FA) | လုံခြုံရေးနှစ်ဆင့် စစ်ဆေးမှု
+- verification code | KEEP | verification code | အတည်ပြုကုဒ်
+- token | KEEP | token | Authentication token
+- identity | MY+EN | ကိုယ်ပိုင်အထောက်အထား (identity) | User မည်သူမည်ဝါဖြစ်ကြောင်း အထောက်အထား
+- session | KEEP | session | User login session
+- environment variables | KEEP | environment variables | .env ဖိုင်နှင့် hosting ရှိ variable များ
+- production | KEEP | production | တကယ့်အသုံးပြုသူများအတွက် deploy လုပ်ထားသော အခြေအနေ
+- secret key | KEEP | secret key | Cookie encrypt လုပ်ရန် လျှို့ဝှက် key
+- encrypt | KEEP | encrypt (encrypt လုပ်) | Data ကို ကုဒ်သွင်းကာကွယ်ခြင်း
+- callback | KEEP | callback | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function
+- credentials | KEEP | credentials | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password)
+- pending state | KEEP | pending state | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ
+- initialize | MY+EN | စတင်သတ်မှတ် (initialize လုပ်) | Library/object ကို စတင်အသုံးပြုရန် ပြင်ဆင်ခြင်း
+- spread | MY+EN | ဖြန့်ထည့် (spread လုပ်) | JavaScript spread syntax ဖြင့် object property များ ထည့်သွင်းခြင်း
