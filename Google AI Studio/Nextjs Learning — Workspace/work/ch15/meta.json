@@ -1,0 +1,335 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\15 Adding Metadata.md",
+  "chapter": "15",
+  "title": "Adding Metadata",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/adding-metadata",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\n<title>Page Title</title>\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\n<meta name=\"description\" content=\"A brief description of the page content.\" />\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\n<meta name=\"keywords\" content=\"keyword1, keyword2, keyword3\" />\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\n<meta property=\"og:title\" content=\"Title Here\" />\n<meta property=\"og:description\" content=\"Description Here\" />\n<meta property=\"og:image\" content=\"image_url_here\" />\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\n<link rel=\"icon\" href=\"path/to/favicon.ico\" />\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\nimport { Metadata } from 'next';\n \nexport const metadata: Metadata = {\n  title: 'Acme Dashboard',\n  description: 'The official Next.js Course Dashboard, built with App Router.',\n  metadataBase: new URL('https://next-learn-dashboard.vercel.sh'),\n};\n \nexport default function RootLayout() {\n  // ...\n}\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\nimport { Metadata } from 'next';\n \nexport const metadata: Metadata = {\n  title: 'Invoices | Acme Dashboard',\n};\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\nimport { Metadata } from 'next';\n \nexport const metadata: Metadata = {\n  title: {\n    template: '%s | Acme Dashboard',\n    default: 'Acme Dashboard',\n  },\n  description: 'The official Next.js Learn Dashboard built with App Router.',\n  metadataBase: new URL('https://next-learn-dashboard.vercel.sh'),\n};\n```"
+    },
+    {
+      "id": 9,
+      "placeholder": "@@CODE_9@@",
+      "info": "",
+      "raw": "```\nexport const metadata: Metadata = {\n  title: 'Invoices',\n};\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": ""
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Adding Metadata",
+        "text": "Adding Metadata",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## What is metadata?",
+        "text": "What is metadata?",
+        "hasEmptyLink": false,
+        "line": 18
+      },
+      {
+        "level": 2,
+        "rawLine": "## Why is metadata important?",
+        "text": "Why is metadata important?",
+        "hasEmptyLink": false,
+        "line": 22
+      },
+      {
+        "level": 2,
+        "rawLine": "## Types of metadata",
+        "text": "Types of metadata",
+        "hasEmptyLink": false,
+        "line": 26
+      },
+      {
+        "level": 2,
+        "rawLine": "## Adding metadata",
+        "text": "Adding metadata",
+        "hasEmptyLink": false,
+        "line": 50
+      },
+      {
+        "level": 3,
+        "rawLine": "### Favicon and Open Graph image",
+        "text": "Favicon and Open Graph image",
+        "hasEmptyLink": false,
+        "line": 65
+      },
+      {
+        "level": 3,
+        "rawLine": "### Page title and descriptions",
+        "text": "Page title and descriptions",
+        "hasEmptyLink": false,
+        "line": 75
+      },
+      {
+        "level": 2,
+        "rawLine": "## Practice: Adding metadata",
+        "text": "Practice: Adding metadata",
+        "hasEmptyLink": false,
+        "line": 115
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "<head>",
+      "layout.js",
+      "page.js",
+      "favicon.ico",
+      "apple-icon.jpg",
+      "icon.jpg",
+      "opengraph-image.jpg",
+      "twitter-image.jpg",
+      "robots.txt",
+      "sitemap.xml",
+      "<head>",
+      "/public",
+      "favicon.ico",
+      "opengraph-image.jpg",
+      "/app",
+      "<head>",
+      "layout.js",
+      "page.js",
+      "layout.js",
+      "metadata",
+      "metadata",
+      "/dashboard/invoices",
+      "title.template",
+      "metadata",
+      "metadata",
+      "%s",
+      "/dashboard/invoices",
+      "/dashboard/invoices",
+      "<head>",
+      "Invoices | Acme Dashboard",
+      "/login",
+      "/dashboard/",
+      "/dashboard/customers",
+      "/dashboard/invoices/create",
+      "/dashboard/invoices/[id]/edit",
+      "keywords",
+      "robots",
+      "canonical"
+    ],
+    "urls": [
+      "https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadata-object",
+      "https://nextjs.org/docs/app/api-reference/functions/generate-metadata#generatemetadata-function",
+      "https://nextjs.org/docs/app/api-reference/functions/image-response",
+      "https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadata-fields",
+      "https://nextjs.org/docs/app/api-reference/functions/generate-metadata"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 6177,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": ""
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Adding Metadata",
+          "text": "Adding Metadata",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## What is metadata?",
+          "text": "What is metadata?",
+          "hasEmptyLink": false,
+          "line": 18
+        },
+        {
+          "level": 2,
+          "rawLine": "## Why is metadata important?",
+          "text": "Why is metadata important?",
+          "hasEmptyLink": false,
+          "line": 22
+        },
+        {
+          "level": 2,
+          "rawLine": "## Types of metadata",
+          "text": "Types of metadata",
+          "hasEmptyLink": false,
+          "line": 26
+        },
+        {
+          "level": 2,
+          "rawLine": "## Adding metadata",
+          "text": "Adding metadata",
+          "hasEmptyLink": false,
+          "line": 50
+        },
+        {
+          "level": 3,
+          "rawLine": "### Favicon and Open Graph image",
+          "text": "Favicon and Open Graph image",
+          "hasEmptyLink": false,
+          "line": 65
+        },
+        {
+          "level": 3,
+          "rawLine": "### Page title and descriptions",
+          "text": "Page title and descriptions",
+          "hasEmptyLink": false,
+          "line": 75
+        },
+        {
+          "level": 2,
+          "rawLine": "## Practice: Adding metadata",
+          "text": "Practice: Adding metadata",
+          "hasEmptyLink": false,
+          "line": 115
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "<head>",
+        "layout.js",
+        "page.js",
+        "favicon.ico",
+        "apple-icon.jpg",
+        "icon.jpg",
+        "opengraph-image.jpg",
+        "twitter-image.jpg",
+        "robots.txt",
+        "sitemap.xml",
+        "<head>",
+        "/public",
+        "favicon.ico",
+        "opengraph-image.jpg",
+        "/app",
+        "<head>",
+        "layout.js",
+        "page.js",
+        "layout.js",
+        "metadata",
+        "metadata",
+        "/dashboard/invoices",
+        "title.template",
+        "metadata",
+        "metadata",
+        "%s",
+        "/dashboard/invoices",
+        "/dashboard/invoices",
+        "<head>",
+        "Invoices | Acme Dashboard",
+        "/login",
+        "/dashboard/",
+        "/dashboard/customers",
+        "/dashboard/invoices/create",
+        "/dashboard/invoices/[id]/edit",
+        "keywords",
+        "robots",
+        "canonical"
+      ],
+      "urls": [
+        "https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadata-object",
+        "https://nextjs.org/docs/app/api-reference/functions/generate-metadata#generatemetadata-function",
+        "https://nextjs.org/docs/app/api-reference/functions/image-response",
+        "https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadata-fields",
+        "https://nextjs.org/docs/app/api-reference/functions/generate-metadata"
+      ]
+    }
+  ]
+}
