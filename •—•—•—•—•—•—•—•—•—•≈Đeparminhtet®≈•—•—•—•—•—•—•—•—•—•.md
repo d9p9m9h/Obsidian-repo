@@ -27,6 +27,14 @@ node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --o
 **Step 5: AI Studio မှာ ရှင်းလင်းချက် Callout ထုတ် (`MODE: TEACH`)**
 - ခုနက Chapter ဘာသာပြန်ခဲ့တဲ့ Chat အတူတူထဲမှာပဲ `MODE: TEACH` prompt ပို့ပြီး `./work/ch11/teach.md` အဖြစ် သိမ်းပါ။
 
+```text
+MODE: TEACH
+CHAPTER: 12
+SOURCE: https://nextjs.org/learn/dashboard-app/error-handling
+ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
+ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
+```
+
 **Step 6: Callout စစ်ပြီး Obsidian ဖိုင်ထုတ် (`validate-teach` + `inject-teach`)**
 ```powershell
 node pipeline.mjs validate-teach ./work/ch/teach.md --translated ./translated/.md
