@@ -50,6 +50,7 @@ node pipeline.mjs check-code "chapters/.md" ./obsidian/.md --ignore-mermaid
 ```
 - `PASS` ပြပြီဆိုရင် `./obsidian/11-mutating-data.md` ကို Obsidian Vault ထဲ ထည့်သုံးလို့ ရပါပြီ!
 ---
+# Prompt 1
 
 ```text
 MODE: TRANSLATE
