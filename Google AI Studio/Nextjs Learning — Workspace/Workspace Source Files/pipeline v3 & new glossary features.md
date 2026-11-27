@@ -65,6 +65,66 @@ node pipeline.mjs check-code "chapters/11 Mutating Data.md" ./obsidian/11-mutati
 ```
 - `PASS` ပြပြီဆိုရင် `./obsidian/11-mutating-data.md` ကို Obsidian Vault ထဲ ထည့်သုံးလို့ ရပါပြီ!
 ---
+`candidates_v2.md` နဲ့ `_glossary.md` နှစ်ဖိုင်လုံးကို စစ်ကြည့်ပြီးပါပြီ။ `_glossary.md` ကို `glossary-fix` မ Run ခင် **ပြင်သင့်တဲ့ အချက် ၃ ခု** နဲ့ `candidates_v2.md` ထဲက **တကယ်ယူသင့်တဲ့ Term တွေ** ကို ရွေးထုတ်ပေးထားပါတယ်။
+
+---
+
+### ၁။ `_glossary.md` မှာ ပြင်သင့်တဲ့ အချက် ၃ ခု
+
+1. **`Button` Decision ကို ပြင်ပါ**:
+   - လက်ရှိ: `| Button | EN | Button | ... |`
+   - ပြင်ရန်: `| Button | KEEP | Button | ... |` (`EN` ဆိုတဲ့ decision ကို `pipeline.mjs` က မသိလို့ `glossary-fix` မှာ error/unknown ပြပါလိမ့်မယ်)။
+   - *(အသေးအဖွဲ — `Prisma` row တစ်ခုပဲ `proposed` ကျန်နေလို့ `approved` ပြောင်းထားနိုင်ပါတယ်။)*
+2. **အောက်ဆုံးက `## စာရေးပုံစံ (Register)` နဲ့ `## နမူနာဝါကျများ` ကို `_glossary.md` ထဲက ဖြုတ်ပါ**:
+   - မင်းက Table ထဲမှာ `Code`, `Folder`, `Project`, `Button` တွေကို **`KEEP`** လို့ ပြင်ဆုံးဖြတ်ထားပြီးပါပြီ။
+   - ဒါပေမယ့် အောက်ဆုံး `## စာရေးပုံစံ` အချက် (၄) မှာ *"ဖိုင်၊ ဖိုဒါ၊ ကုဒ်၊ ပရောဂျက်၊ ခလုပ်တို့ကိုမူ မြန်မာအသံဖလှယ်/ဘာသာပြန်ဖြင့် ရေးသားပါ"* လို့ ကျန်နေသေးလို့ AI Studio ထဲ Attach တင်ရင် Rule ချင်း တိုက်ပြီး AI တွေဝေသွားနိုင်ပါတယ်။
+   - `_glossary.md` ထဲမှာ ဝေါဟာရ Table + Fixed phrases ပဲ ထားတာ အသန့်ရှင်းဆုံးပါ။
+3. **Bullet list ထဲက Duplicate များ**:
+   - `- static rendering` ကနေ `- uncomment` အထိ ၁၅ ကြောင်းဟာ `_glossary.md` အောက်ပိုင်းမှာ ၂ ခါထပ် ပါနေပါတယ်။ `glossary-fix` Run လိုက်ရင် အလိုအလျောက် ဖယ်ရှားပေးသွားပါလိမ့်မယ်။
+
+---
+
+### ၂။ `candidates_v2.md` ထဲက ရွေးယူသင့်တဲ့ Technical Terms များ
+
+`candidates_v2.md` ထဲက `whole page`, `lib actions.ts`, `ready expand`, `feel free`, `Evil Rabbit`, `Lee Robinson`, `Washington D.C (iad1)` လို စာသား/ဖိုင်နာမည်/လူနာမည် Noise တွေကို ဖယ်ပြီး **တကယ်လိုအပ်တဲ့ Term ၂၁ ခု** ကိုပဲ ရွေးထုတ်ထားပါတယ် *(မင်းရဲ့ `Code/Folder/Project -> KEEP` စတိုင်အတိုင်း ညှိပေးထားပါတယ်)*:
+
+```markdown
+- API layer | KEEP | API layer | Application code နှင့် database ကြားရှိ API အလွှာ
+- Open Graph | KEEP | Open Graph | Social sharing metadata စနစ်
+- Semantic HTML | KEEP | Semantic HTML | အဓိပ္ပာယ်ပေါ်လွင်သော HTML tag များ
+- Focus Outline | KEEP | Focus Outline | Keyboard focus ပြသည့် ဘောင်အနားသတ်
+- loading skeleton / skeleton | KEEP | loading skeleton / skeleton | Data load နေစဉ် ယာယီပြသသည့် UI ပုံကြမ်း
+- screen reader | KEEP | screen reader | အမြင်အာရုံအားနည်းသူများသုံး ဖန်သားပြင်စာဖတ်စနစ်
+- aria labels / aria-* | KEEP | aria labels / aria-* | Accessibility အတွက် ARIA attribute များ
+- Credentials provider | KEEP | Credentials provider | NextAuth.js email/password login provider
+- ternary operator | KEEP | ternary operator | condition ? a : b JavaScript operator
+- URL segment | KEEP | URL segment | URL လိပ်စာ၏ အပိုင်းတစ်ပိုင်း
+- relational database | KEEP | relational database | Table ဆက်စပ်မှုအခြေပြု database (ဥပမာ Postgres)
+- database query | KEEP | database query | Database သို့ မေးမြန်းလုပ်ဆောင်ချက်
+- uncaught exception | KEEP | uncaught exception | try/catch ဖြင့် မဖမ်းမိသော error
+- catch-all | KEEP | catch-all | Error/route အားလုံးကို ခြုံငုံဖမ်းယူခြင်း
+- hash | KEEP | hash (hash လုပ်) | Password စသည်တို့ကို ဖတ်မရအောင် ပြောင်းလဲသိမ်းဆည်းခြင်း
+- wrapper | KEEP | wrapper (wrapper component) | အခြား component များကို စုစည်းအုပ်ပေးသည့် component
+- HTML element | KEEP | HTML element | HTML tag အစိတ်အပိုင်း
+- error message | KEEP | error message | Error အကြောင်းကြားစာ
+- form errors | KEEP | form errors | Form input မှားယွင်းမှု error များ
+- overview page | KEEP | overview page | Dashboard ပင်မ အကျဉ်းချုပ်စာမျက်နှာ
+- Config-based / File-based | KEEP | Config-based / File-based | Configuration object ဖြင့် / ဖိုင်အမည်ဖြင့် သတ်မှတ်ခြင်း
+```
+
+*(မှတ်ချက် — `search params`, `url params`, `Debouncing`, `pre-populated`, `prefetches`, `weights` တို့က `_glossary.md` ထဲမှာ `URL search params`, `Debounce`, `pre-populate`, `prefetching`, `font weight` အဖြစ် ပါပြီးသားမို့ ထပ်မထည့်တော့ပါဘူး။)*
+
+---
+
+### ၃။ `_glossary.md` ကို အပြီးသတ် ရှင်းလင်းရန် (၂ ချက်တည်း)
+1. `_glossary.md` ထဲမှာ `Button | EN` ကို `Button | KEEP` ပြင်ပါ၊ အောက်ဆုံးက `## စာရေးပုံစံ` + `## နမူနာဝါကျများ` ကို ဖြုတ်ပါ၊ ပြီးရင် အပေါ်က bullet ၂၁ ကြောင်းကို `## ဝေါဟာရ အသစ်များ` အောက် ထည့် Save ပါ။
+2. Terminal မှာ ဒီ command Run လိုက်ပါ:
+```powershell
+node pipeline.mjs glossary-fix _glossary.md --status approved --write
+```
+ဒါဆို bullet ၁၀၀ ကျော်လုံး `| English | Decision | မြန်မာ | မှတ်ချက် | approved |` Table row တွေအဖြစ် သပ်သပ်ရပ်ရပ် ပြောင်းသွားပြီး Duplicate တွေလည်း အကုန် ရှင်းသွားပါလိမ့်မယ်! *(ပြီးရင် ကျန်တဲ့ Chapter 01–15 တွေကို အေးအေးဆေးဆေး ဆက်ပြန်ရုံပါပဲ။)*
+
+---
 Claude ထည့်ပေးထားတဲ့ `pipeline.mjs` အသစ်ကို တစ်ကြောင်းချင်း Review လုပ်ကြည့်ပြီးပါပြီ။ Syntax error မရှိဘဲ feature အသစ်တွေ (**`glossary-fix`**, **`scan-terms`**, **Multi-glossary**, **`--fold-solutions` check-code**, **frontmatter glossary stamp**) က တော်တော်လေး ကောင်းပြီး လက်တွေ့အသုံးဝင်ပါတယ်။
 
 ဒါပေမယ့် **မဖြစ်မနေ ပြင်ရမယ့် Bug ၁ ခု** နဲ့ **သိထားသင့်တဲ့ အချက် ၃ ခု** တွေ့ရပါတယ်။
