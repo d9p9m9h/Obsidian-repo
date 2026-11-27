@@ -1986,7 +1986,8 @@ function cmdScanTerms(inputs, flags) {
   }
   const isCovered = (cand) => {
     const n = scanNorm(cand);
-    return known.some((k) => n.includes(k) || k.includes(n));
+    return known.some((k) => n.includes(k));
+    // return known.some((k) => n.includes(k) || k.includes(n));
   };
 
   const stats = new Map();
