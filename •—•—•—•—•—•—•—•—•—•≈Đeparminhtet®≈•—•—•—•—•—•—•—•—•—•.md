@@ -31,8 +31,8 @@ node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --o
 
 ```text
 MODE: TEACH
-CHAPTER: 12
-SOURCE: https://nextjs.org/learn/dashboard-app/error-handling
+CHAPTER: 13
+SOURCE: https://nextjs.org/learn/dashboard-app/improving-accessibility
 ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
 ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
 ```

@@ -1,0 +1,20 @@
+- fallback | KEEP | fallback | Error ဖြစ်ချိန်တွင် အစားထိုးပြသသည့် အရာ (Glossary တွင် fallback UI နှင့် fallback font သာ ရှိ)
+- keyboard navigation | KEEP | keyboard navigation | Keyboard ဖြင့် page/form ကို လှည့်ပတ်အသုံးပြုခြင်း
+- ESLint / linter | KEEP | ESLint / linter | Code နှင့် accessibility စစ်ဆေးသည့် tool
+- plugin | KEEP | plugin | ဖြည့်စွက်လုပ်ဆောင်ချက် ထည့်သွင်းပေးသည့် tool
+- configuration / configure | KEEP | configuration / configure လုပ် | စနစ်/tool ချိန်ညှိသတ်မှတ်ခြင်း
+- script | KEEP | script | package.json ရှိ command script
+- lint / linting error | KEEP | lint / linting error | Linter မှ စစ်ဆေးတွေ့ရှိသည့် error
+- warning | MY+EN | သတိပေးချက် (warning) | Terminal/Linter မှ ပြသသည့် သတိပေးစာ
+- assistive technologies (AT) | MY+EN | အထောက်အကူပြု နည်းပညာတွေ (assistive technologies - AT) | Screen reader ကဲ့သို့ အသုံးပြုရလွယ်ကူစေရန် ကူညီသည့် နည်းပညာများ
+- Labelling | MY+EN | Label ပေးခြင်း (Labelling) | Form field များအတွက် label သတ်မှတ်ခြင်း
+- usability | MY+EN | အသုံးပြုရအဆင်ပြေမှု (usability) | Application/UI အသုံးပြုရ အဆင်ပြေလွယ်ကူမှု
+
+- source of truth | MY+EN | တစ်ခုတည်းသော မှီငြမ်းရာ (source of truth) | Data မှန်ကန်မှုအတွက် တစ်ခုတည်းသော ပင်မအတည်ပြုရာနေရာ
+- Tip | MY+EN | အကြံပြုချက် (Tip) | Callout/Blockquote ခေါင်းစဉ်
+- parameter | KEEP | parameter | Function တွင် လက်ခံသည့် parameter
+- conditional | KEEP | conditional | if/else ကဲ့သို့ အခြေအနေစစ်ဆေးချက်
+- object | KEEP | object | JavaScript object
+- key | KEEP | key | Object အတွင်းရှိ key
+- code snippet | KEEP | code snippet | Code အစိတ်အပိုင်း
+- container | KEEP | container | UI/HTML element များ ထည့်သွင်းထားသည့် element
