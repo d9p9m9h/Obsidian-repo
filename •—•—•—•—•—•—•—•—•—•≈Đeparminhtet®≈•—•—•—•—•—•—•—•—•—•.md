@@ -2,7 +2,7 @@
 
 **Step 1: Preprocess**
 ```powershell
-node pipeline.mjs preprocess "chapters/16 Next Steps.md" --out ./work/ch
+node pipeline.mjs preprocess "chapters/.md" --out ./work/ch
 ```
 
 **Step 2: AI Studio မှာ ဘာသာပြန် (`MODE: TRANSLATE`)**
@@ -31,8 +31,8 @@ node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --o
 
 ```text
 MODE: TEACH
-CHAPTER: 05
-SOURCE: https://nextjs.org/learn/dashboard-app/navigating-between-pages
+CHAPTER: 06
+SOURCE: https://nextjs.org/learn/dashboard-app/setting-up-your-database
 ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
 ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
 ```

@@ -1,0 +1,365 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\06 Setting Up Your Database.md",
+  "chapter": "06",
+  "title": "Setting Up Your Database",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/setting-up-your-database",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nSELECT invoices.amount, customers.name\nFROM invoices\nJOIN customers ON invoices.customer_id = customers.id\nWHERE invoices.amount = 666;\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-github-dark.1k-70sin_m3qn.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-github-dark.1k-70sin_m3qn.svg)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-vercel-dark.3bae9lxmoeqty.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-vercel-dark.3bae9lxmoeqty.svg)"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@IMG_3|alt=Screenshot of Vercel Dashboard, showing the import project screen with a list of the user's GitHub Repositories@@",
+      "alt": "Screenshot of Vercel Dashboard, showing the import project screen with a list of the user's GitHub Repositories",
+      "rawAlt": "Screenshot of Vercel Dashboard, showing the import project screen with a list of the user's GitHub Repositories",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fimport-git-repo.png&w=1920&q=75",
+      "raw": "![Screenshot of Vercel Dashboard, showing the import project screen with a list of the user's GitHub Repositories](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fimport-git-repo.png&w=1920&q=75)"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@IMG_4|alt=Deployment screen showing the project name field and a deploy button@@",
+      "alt": "Deployment screen showing the project name field and a deploy button",
+      "rawAlt": "Deployment screen showing the project name field and a deploy button",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fconfigure-project.png&w=1920&q=75",
+      "raw": "![Deployment screen showing the project name field and a deploy button](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fconfigure-project.png&w=1920&q=75)"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@IMG_5|alt=Project overview screen showing the project name, domain, and deployment status@@",
+      "alt": "Project overview screen showing the project name, domain, and deployment status",
+      "rawAlt": "Project overview screen showing the project name, domain, and deployment status",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdeployed-project.png&w=1920&q=75",
+      "raw": "![Project overview screen showing the project name, domain, and deployment status](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdeployed-project.png&w=1920&q=75)"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@IMG_6|alt=Connect Store screen showing the Postgres option along with KV, Blob and Edge Config@@",
+      "alt": "Connect Store screen showing the Postgres option along with KV, Blob and Edge Config",
+      "rawAlt": "Connect Store screen showing the Postgres option along with KV, Blob and Edge Config",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fcreate-database.png&w=1920&q=75",
+      "raw": "![Connect Store screen showing the Postgres option along with KV, Blob and Edge Config](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fcreate-database.png&w=1920&q=75)"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@IMG_7|alt=Database creation modal showing the database name and region@@",
+      "alt": "Database creation modal showing the database name and region",
+      "rawAlt": "Database creation modal showing the database name and region",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdatabase-region.png&w=1920&q=75",
+      "raw": "![Database creation modal showing the database name and region](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdatabase-region.png&w=1920&q=75)"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@IMG_8|alt=The .env.local tab showing the hidden database secrets@@",
+      "alt": "The .env.local tab showing the hidden database secrets",
+      "rawAlt": "The .env.local tab showing the hidden database secrets",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdatabase-dashboard.png&w=1920&q=75",
+      "raw": "![The .env.local tab showing the hidden database secrets](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdatabase-dashboard.png&w=1920&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": ""
+      },
+      {
+        "id": 2,
+        "alt": ""
+      },
+      {
+        "id": 3,
+        "alt": "Screenshot of Vercel Dashboard, showing the import project screen with a list of the user's GitHub Repositories"
+      },
+      {
+        "id": 4,
+        "alt": "Deployment screen showing the project name field and a deploy button"
+      },
+      {
+        "id": 5,
+        "alt": "Project overview screen showing the project name, domain, and deployment status"
+      },
+      {
+        "id": 6,
+        "alt": "Connect Store screen showing the Postgres option along with KV, Blob and Edge Config"
+      },
+      {
+        "id": 7,
+        "alt": "Database creation modal showing the database name and region"
+      },
+      {
+        "id": 8,
+        "alt": "The .env.local tab showing the hidden database secrets"
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Setting Up Your Database",
+        "text": "Setting Up Your Database",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Create a GitHub repository",
+        "text": "Create a GitHub repository",
+        "hasEmptyLink": false,
+        "line": 20
+      },
+      {
+        "level": 2,
+        "rawLine": "## Create a Vercel account",
+        "text": "Create a Vercel account",
+        "hasEmptyLink": false,
+        "line": 31
+      },
+      {
+        "level": 2,
+        "rawLine": "## Connect and deploy your project",
+        "text": "Connect and deploy your project",
+        "hasEmptyLink": false,
+        "line": 35
+      },
+      {
+        "level": 2,
+        "rawLine": "## Create a Postgres database",
+        "text": "Create a Postgres database",
+        "hasEmptyLink": false,
+        "line": 51
+      },
+      {
+        "level": 2,
+        "rawLine": "## Seed your database",
+        "text": "Seed your database",
+        "hasEmptyLink": false,
+        "line": 69
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 79
+      },
+      {
+        "level": 2,
+        "rawLine": "## Executing queries",
+        "text": "Executing queries",
+        "hasEmptyLink": false,
+        "line": 107
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 115
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      ".env.local",
+      ".env.example",
+      ".env",
+      ".gitignore",
+      ".env",
+      "placeholder-data.ts",
+      "pnpm run dev",
+      ".env",
+      "bcrypt",
+      "bcrypt",
+      "DROP TABLE tablename",
+      "app/query/route.ts",
+      "listInvoices()",
+      "Response.json() block",
+      "amount",
+      "name"
+    ],
+    "urls": [
+      "https://vercel.com/marketplace?category=storage",
+      "https://help.github.com/en/github/getting-started-with-github/create-a-repo",
+      "https://desktop.github.com/",
+      "https://vercel.com/signup",
+      "https://vercel.com/docs/deployments/environments#preview-environment-pre-production#preview-urls",
+      "https://vercel.com/docs/functions/configuring-functions/region",
+      "https://developer.mozilla.org/en-US/docs/Web/Performance/Understanding_latency",
+      "http://localhost:3000/seed",
+      "https://www.npmjs.com/package/bcryptjs",
+      "https://nextjs.org/learn/dashboard-app/setting-up-your-database#executing-queries",
+      "http://localhost:3000/query"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 6397,
+      "codePlaceholders": [
+        1
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": ""
+        },
+        {
+          "id": 2,
+          "alt": ""
+        },
+        {
+          "id": 3,
+          "alt": "Screenshot of Vercel Dashboard, showing the import project screen with a list of the user's GitHub Repositories"
+        },
+        {
+          "id": 4,
+          "alt": "Deployment screen showing the project name field and a deploy button"
+        },
+        {
+          "id": 5,
+          "alt": "Project overview screen showing the project name, domain, and deployment status"
+        },
+        {
+          "id": 6,
+          "alt": "Connect Store screen showing the Postgres option along with KV, Blob and Edge Config"
+        },
+        {
+          "id": 7,
+          "alt": "Database creation modal showing the database name and region"
+        },
+        {
+          "id": 8,
+          "alt": "The .env.local tab showing the hidden database secrets"
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Setting Up Your Database",
+          "text": "Setting Up Your Database",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Create a GitHub repository",
+          "text": "Create a GitHub repository",
+          "hasEmptyLink": false,
+          "line": 20
+        },
+        {
+          "level": 2,
+          "rawLine": "## Create a Vercel account",
+          "text": "Create a Vercel account",
+          "hasEmptyLink": false,
+          "line": 31
+        },
+        {
+          "level": 2,
+          "rawLine": "## Connect and deploy your project",
+          "text": "Connect and deploy your project",
+          "hasEmptyLink": false,
+          "line": 35
+        },
+        {
+          "level": 2,
+          "rawLine": "## Create a Postgres database",
+          "text": "Create a Postgres database",
+          "hasEmptyLink": false,
+          "line": 51
+        },
+        {
+          "level": 2,
+          "rawLine": "## Seed your database",
+          "text": "Seed your database",
+          "hasEmptyLink": false,
+          "line": 69
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 79
+        },
+        {
+          "level": 2,
+          "rawLine": "## Executing queries",
+          "text": "Executing queries",
+          "hasEmptyLink": false,
+          "line": 107
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 115
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        ".env.local",
+        ".env.example",
+        ".env",
+        ".gitignore",
+        ".env",
+        "placeholder-data.ts",
+        "pnpm run dev",
+        ".env",
+        "bcrypt",
+        "bcrypt",
+        "DROP TABLE tablename",
+        "app/query/route.ts",
+        "listInvoices()",
+        "Response.json() block",
+        "amount",
+        "name"
+      ],
+      "urls": [
+        "https://vercel.com/marketplace?category=storage",
+        "https://help.github.com/en/github/getting-started-with-github/create-a-repo",
+        "https://desktop.github.com/",
+        "https://vercel.com/signup",
+        "https://vercel.com/docs/deployments/environments#preview-environment-pre-production#preview-urls",
+        "https://vercel.com/docs/functions/configuring-functions/region",
+        "https://developer.mozilla.org/en-US/docs/Web/Performance/Understanding_latency",
+        "http://localhost:3000/seed",
+        "https://www.npmjs.com/package/bcryptjs",
+        "https://nextjs.org/learn/dashboard-app/setting-up-your-database#executing-queries",
+        "http://localhost:3000/query"
+      ]
+    }
+  ]
+}

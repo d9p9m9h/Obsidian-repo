@@ -273,48 +273,58 @@ Status: approved
 | instance                                             | KEEP     | instance                                                  | Class/Object တစ်ခုကနေ ဖန်တီးထားတဲ့ ကိုယ်ပွား object                                                                                                  | approved |
 | documentation                                        | KEEP     | documentation                                             | နည်းပညာဆိုင်ရာ အညွှန်းစာရွက်စာတမ်း                                                                                                                   | approved |
 | API Reference                                        | KEEP     | API ကိုးကားချက် (API Reference)                           | Documentation အညွှန်းစာမျက်နှာ                                                                                                                       | approved |
-| fallback | KEEP | fallback | Error ဖြစ်ချိန်တွင် အစားထိုးပြသသည့် အရာ (Glossary တွင် fallback UI နှင့် fallback font သာ ရှိ) | approved |
-| keyboard navigation | KEEP | keyboard navigation | Keyboard ဖြင့် page/form ကို လှည့်ပတ်အသုံးပြုခြင်း | approved |
-| ESLint / linter | KEEP | ESLint / linter | Code နှင့် accessibility စစ်ဆေးသည့် tool | approved |
-| plugin | KEEP | plugin | ဖြည့်စွက်လုပ်ဆောင်ချက် ထည့်သွင်းပေးသည့် tool | approved |
-| configuration / configure | KEEP | configuration / configure လုပ် | စနစ်/tool ချိန်ညှိသတ်မှတ်ခြင်း | approved |
-| script | KEEP | script | package.json ရှိ command script | approved |
-| lint / linting error | KEEP | lint / linting error | Linter မှ စစ်ဆေးတွေ့ရှိသည့် error | approved |
-| warning | KEEP | သတိပေးချက် (warning) | Terminal/Linter မှ ပြသသည့် သတိပေးစာ | approved |
-| assistive technologies (AT) | KEEP | အထောက်အကူပြု နည်းပညာတွေ (assistive technologies - AT) | Screen reader ကဲ့သို့ အသုံးပြုရလွယ်ကူစေရန် ကူညီသည့် နည်းပညာများ | approved |
-| Labelling | KEEP | Label ပေးခြင်း (Labelling) | Form field များအတွက် label သတ်မှတ်ခြင်း | approved |
-| usability | KEEP | အသုံးပြုရအဆင်ပြေမှု (usability) | Application/UI အသုံးပြုရ အဆင်ပြေလွယ်ကူမှု | approved |
-| parameter | KEEP | parameter | Function တွင် လက်ခံသည့် parameter | approved |
-| conditional | KEEP | conditional | if/else ကဲ့သို့ အခြေအနေစစ်ဆေးချက် | approved |
-| code snippet | KEEP | code snippet | Code အစိတ်အပိုင်း | approved |
-| container | KEEP | container | UI/HTML element များ ထည့်သွင်းထားသည့် element | approved |
-| 2-factor authentication (2FA) | KEEP | 2-factor authentication (2FA) | လုံခြုံရေးနှစ်ဆင့် စစ်ဆေးမှု | approved |
-| verification code | KEEP | verification code | အတည်ပြုကုဒ် | approved |
-| token | KEEP | token | Authentication token | approved |
-| identity | MY+EN | ကိုယ်ပိုင်အထောက်အထား (identity) | User မည်သူမည်ဝါဖြစ်ကြောင်း အထောက်အထား | approved |
-| session | KEEP | session | User login session | approved |
-| environment variables | KEEP | environment variables | .env ဖိုင်နှင့် hosting ရှိ variable များ | approved |
-| production | KEEP | production | တကယ့်အသုံးပြုသူများအတွက် deploy လုပ်ထားသော အခြေအနေ | approved |
-| secret key | KEEP | secret key | Cookie encrypt လုပ်ရန် လျှို့ဝှက် key | approved |
-| encrypt | KEEP | encrypt (encrypt လုပ်) | Data ကို ကုဒ်သွင်းကာကွယ်ခြင်း | approved |
-| callback | KEEP | callback | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function | approved |
-| credentials | KEEP | credentials | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password) | approved |
-| pending state | KEEP | pending state | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ | approved |
-| favicon | KEEP | favicon | Browser address bar နှင့် tab တွင် ပြသသည့် icon အသေး | approved |
-| search engine | KEEP | search engine | Google ကဲ့သို့ ရှာဖွေရေးစနစ် | approved |
-| crawling | KEEP | crawling | Search engine များက website data ကောက်ယူခြင်း | approved |
-| programmatically | MY+EN | code နဲ့ (programmatically) | Code ရေးသား၍ အလိုအလျောက် ဖန်တီး/လုပ်ဆောင်ခြင်း | approved |
-| nested page | KEEP | nested page | Parent route အောက်ရှိ အထပ်လိုက် page | approved |
-| template | KEEP | template | အသင့်သုံး ပုံစံတူ project ဖွဲ့စည်းပုံ | approved |
-| repository | KEEP | repository | Code သိမ်းဆည်းရာ နေရာ (Glossary တွင် Repo ဟု ရှိ) | approved |
-| colocation / colocate | MY+EN | တစ်နေရာတည်း အတူတွဲထားရှိခြင်း (colocation) | UI component တွေနဲ့ ဆက်စပ်ဖိုင်တွေကို route နဲ့ တစ်နေရာတည်း တွဲထားခြင်း | approved |
-| partial rendering | KEEP | partial rendering | Navigation လုပ်ချိန်မှာ layout ကို re-render မလုပ်ဘဲ page component တွေကိုသာ update လုပ်ခြင်း | approved |
-| Nested routing | KEEP | Nested routing | Folder တွေကို ထပ်ဆင့်ထည့်သွင်းပြီး nested route တွေ ဖန်တီးတဲ့ routing ပုံစံ | approved |
-| home page | KEEP | home page | Application ရဲ့ ပင်မ `/` route နဲ့ ချိတ်ဆက်ထားတဲ့ စာမျက်နှာ | approved |
-| application | KEEP | application | Web application / software | approved |
-| navigation | KEEP | navigation | Page တွေကြား ကူးပြောင်းတဲ့ လမ်းညွှန်စနစ် | approved |
-| entry point | KEEP | entry point | Application စတင်ဝင်ရောက်အလုပ်လုပ်တဲ့ အစမှတ် | approved |
-| global error handler | KEEP | global error handler | Application တစ်ခုလုံးရဲ့ error တွေကို ကိုင်တွယ်တဲ့ handler | approved |
+| fallback                                             | KEEP     | fallback                                                  | Error ဖြစ်ချိန်တွင် အစားထိုးပြသသည့် အရာ (Glossary တွင် fallback UI နှင့် fallback font သာ ရှိ)                                                       | approved |
+| keyboard navigation                                  | KEEP     | keyboard navigation                                       | Keyboard ဖြင့် page/form ကို လှည့်ပတ်အသုံးပြုခြင်း                                                                                                   | approved |
+| ESLint / linter                                      | KEEP     | ESLint / linter                                           | Code နှင့် accessibility စစ်ဆေးသည့် tool                                                                                                             | approved |
+| plugin                                               | KEEP     | plugin                                                    | ဖြည့်စွက်လုပ်ဆောင်ချက် ထည့်သွင်းပေးသည့် tool                                                                                                         | approved |
+| configuration / configure                            | KEEP     | configuration / configure လုပ်                            | စနစ်/tool ချိန်ညှိသတ်မှတ်ခြင်း                                                                                                                       | approved |
+| script                                               | KEEP     | script                                                    | package.json ရှိ command script                                                                                                                      | approved |
+| lint / linting error                                 | KEEP     | lint / linting error                                      | Linter မှ စစ်ဆေးတွေ့ရှိသည့် error                                                                                                                    | approved |
+| warning                                              | KEEP     | သတိပေးချက် (warning)                                      | Terminal/Linter မှ ပြသသည့် သတိပေးစာ                                                                                                                  | approved |
+| assistive technologies (AT)                          | KEEP     | အထောက်အကူပြု နည်းပညာတွေ (assistive technologies - AT)     | Screen reader ကဲ့သို့ အသုံးပြုရလွယ်ကူစေရန် ကူညီသည့် နည်းပညာများ                                                                                      | approved |
+| Labelling                                            | KEEP     | Label ပေးခြင်း (Labelling)                                | Form field များအတွက် label သတ်မှတ်ခြင်း                                                                                                              | approved |
+| usability                                            | KEEP     | အသုံးပြုရအဆင်ပြေမှု (usability)                           | Application/UI အသုံးပြုရ အဆင်ပြေလွယ်ကူမှု                                                                                                            | approved |
+| parameter                                            | KEEP     | parameter                                                 | Function တွင် လက်ခံသည့် parameter                                                                                                                    | approved |
+| conditional                                          | KEEP     | conditional                                               | if/else ကဲ့သို့ အခြေအနေစစ်ဆေးချက်                                                                                                                    | approved |
+| code snippet                                         | KEEP     | code snippet                                              | Code အစိတ်အပိုင်း                                                                                                                                    | approved |
+| container                                            | KEEP     | container                                                 | UI/HTML element များ ထည့်သွင်းထားသည့် element                                                                                                        | approved |
+| 2-factor authentication (2FA)                        | KEEP     | 2-factor authentication (2FA)                             | လုံခြုံရေးနှစ်ဆင့် စစ်ဆေးမှု                                                                                                                         | approved |
+| verification code                                    | KEEP     | verification code                                         | အတည်ပြုကုဒ်                                                                                                                                          | approved |
+| token                                                | KEEP     | token                                                     | Authentication token                                                                                                                                 | approved |
+| identity                                             | MY+EN    | ကိုယ်ပိုင်အထောက်အထား (identity)                           | User မည်သူမည်ဝါဖြစ်ကြောင်း အထောက်အထား                                                                                                                | approved |
+| session                                              | KEEP     | session                                                   | User login session                                                                                                                                   | approved |
+| environment variables                                | KEEP     | environment variables                                     | .env ဖိုင်နှင့် hosting ရှိ variable များ                                                                                                            | approved |
+| production                                           | KEEP     | production                                                | တကယ့်အသုံးပြုသူများအတွက် deploy လုပ်ထားသော အခြေအနေ                                                                                                   | approved |
+| secret key                                           | KEEP     | secret key                                                | Cookie encrypt လုပ်ရန် လျှို့ဝှက် key                                                                                                                | approved |
+| encrypt                                              | KEEP     | encrypt (encrypt လုပ်)                                    | Data ကို ကုဒ်သွင်းကာကွယ်ခြင်း                                                                                                                        | approved |
+| callback                                             | KEEP     | callback                                                  | Function တစ်ခုအတွင်း ခေါ်ယူအသုံးပြုသည့် function                                                                                                     | approved |
+| credentials                                          | KEEP     | credentials                                               | Login ဝင်ရန် အကောင့်အချက်အလက် (email/username နှင့် password)                                                                                        | approved |
+| pending state                                        | KEEP     | pending state                                             | Action လုပ်ဆောင်နေဆဲ စောင့်ဆိုင်းရသည့် အခြေအနေ                                                                                                       | approved |
+| favicon                                              | KEEP     | favicon                                                   | Browser address bar နှင့် tab တွင် ပြသသည့် icon အသေး                                                                                                 | approved |
+| search engine                                        | KEEP     | search engine                                             | Google ကဲ့သို့ ရှာဖွေရေးစနစ်                                                                                                                         | approved |
+| crawling                                             | KEEP     | crawling                                                  | Search engine များက website data ကောက်ယူခြင်း                                                                                                        | approved |
+| programmatically                                     | MY+EN    | code နဲ့ (programmatically)                               | Code ရေးသား၍ အလိုအလျောက် ဖန်တီး/လုပ်ဆောင်ခြင်း                                                                                                       | approved |
+| nested page                                          | KEEP     | nested page                                               | Parent route အောက်ရှိ အထပ်လိုက် page                                                                                                                 | approved |
+| template                                             | KEEP     | template                                                  | အသင့်သုံး ပုံစံတူ project ဖွဲ့စည်းပုံ                                                                                                                | approved |
+| repository                                           | KEEP     | repository                                                | Code သိမ်းဆည်းရာ နေရာ (Glossary တွင် Repo ဟု ရှိ)                                                                                                    | approved |
+| colocation / colocate                                | MY+EN    | တစ်နေရာတည်း အတူတွဲထားရှိခြင်း (colocation)                | UI component တွေနဲ့ ဆက်စပ်ဖိုင်တွေကို route နဲ့ တစ်နေရာတည်း တွဲထားခြင်း                                                                              | approved |
+| partial rendering                                    | KEEP     | partial rendering                                         | Navigation လုပ်ချိန်မှာ layout ကို re-render မလုပ်ဘဲ page component တွေကိုသာ update လုပ်ခြင်း                                                        | approved |
+| Nested routing                                       | KEEP     | Nested routing                                            | Folder တွေကို ထပ်ဆင့်ထည့်သွင်းပြီး nested route တွေ ဖန်တီးတဲ့ routing ပုံစံ                                                                          | approved |
+| home page                                            | KEEP     | home page                                                 | Application ရဲ့ ပင်မ `/` route နဲ့ ချိတ်ဆက်ထားတဲ့ စာမျက်နှာ                                                                                          | approved |
+| application                                          | KEEP     | application                                               | Web application / software                                                                                                                           | approved |
+| navigation                                           | KEEP     | navigation                                                | Page တွေကြား ကူးပြောင်းတဲ့ လမ်းညွှန်စနစ်                                                                                                             | approved |
+| entry point                                          | KEEP     | entry point                                               | Application စတင်ဝင်ရောက်အလုပ်လုပ်တဲ့ အစမှတ်                                                                                                          | approved |
+| global error handler                                 | KEEP     | global error handler                                      | Application တစ်ခုလုံးရဲ့ error တွေကို ကိုင်တွယ်တဲ့ handler                                                                                           | approved |
+| code-splitting                                       | KEEP     | code-splitting                                            | Route segment အလိုက် code ခွဲထုတ်ခြင်း (code split လုပ် ဟုလည်း ကြိယာတွဲသုံး)                                                                         | approved |
+| active link                                          | KEEP     | active link                                               | လက်ရှိရောက်ရှိနေသည့် route ကို ပြသသည့် link                                                                                                          | approved |
+| sidebar                                              | KEEP     | sidebar                                                   | ဘေးဘက်လမ်းညွှန် menu ဧရိယာ                                                                                                                           | approved |
+| localhost                                            | KEEP     | localhost                                                 | စက်တွင်း development server လိပ်စာ                                                                                                                   | approved |
+| parse                                                | KEEP     | parse (parse လုပ်)                                        | Browser က code ကို ဖတ်ရှုခွဲခြမ်းခြင်း                                                                                                               | approved |
+| refresh                                              | KEEP     | refresh (refresh လုပ်)                                    | Page တစ်ခုလုံး ပြန်လည် load လုပ်ခြင်း                                                                                                                | approved |
+| pattern                                              | KEEP     | pattern                                                   | UI/Code တည်ဆောက်မှု ပုံစံ                                                                                                                            | approved |
+| native web app                                       | KEEP     | native web app                                            | Native app ကဲ့သို့ ခံစားရသည့် web application                                                                                                        | approved |
+| save                                                 | KEEP     | save (save လုပ်)                                          | ဖိုင်ပြောင်းလဲမှုများကို သိမ်းဆည်းခြင်း                                                                                                              | approved |
+| highlight                                            | KEEP     | highlight (highlight လုပ်)                                | UI element ကို အရောင်ဖြင့် ထင်ရှားအောင် ပြသခြင်း                                                                                                     | approved |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
@@ -335,13 +345,24 @@ Status: approved
 
 ## ဝေါဟာရ အသစ်များ (New Glossary)
 
-- code-splitting | KEEP | code-splitting | Route segment အလိုက် code ခွဲထုတ်ခြင်း (code split လုပ် ဟုလည်း ကြိယာတွဲသုံး)
-- active link | KEEP | active link | လက်ရှိရောက်ရှိနေသည့် route ကို ပြသသည့် link
-- sidebar | KEEP | sidebar | ဘေးဘက်လမ်းညွှန် menu ဧရိယာ
-- localhost | KEEP | localhost | စက်တွင်း development server လိပ်စာ
-- parse | KEEP | parse (parse လုပ်) | Browser က code ကို ဖတ်ရှုခွဲခြမ်းခြင်း
-- refresh | KEEP | refresh (refresh လုပ်) | Page တစ်ခုလုံး ပြန်လည် load လုပ်ခြင်း
-- pattern | KEEP | pattern | UI/Code တည်ဆောက်မှု ပုံစံ
-- native web app | KEEP | native web app | Native app ကဲ့သို့ ခံစားရသည့် web application
-- save | KEEP | save (save လုပ်) | ဖိုင်ပြောင်းလဲမှုများကို သိမ်းဆည်းခြင်း
-- highlight | KEEP | highlight (highlight လုပ်) | UI element ကို အရောင်ဖြင့် ထင်ရှားအောင် ပြသခြင်း
+- database | KEEP | database | database schema / database query စသည်တို့နှင့်အညီ KEEP
+- PostgreSQL | KEEP | PostgreSQL | Database စနစ် နာမည်
+- marketplace integration | KEEP | marketplace integration | Vercel marketplace ချိတ်ဆက်မှု
+- provider | KEEP | provider | database provider / git provider
+- GitHub | KEEP | GitHub | Platform နာမည်
+- git | KEEP | git | Version control စနစ် နာမည်
+- account | MY | အကောင့် |
+- push | KEEP | push (push လုပ်) | Git repository သို့ code တင်ခြင်း
+- branch | KEEP | branch | Git branch
+- pull request | KEEP | pull request | Git pull request
+- preview URL | KEEP | preview URL | Vercel preview deployment URL
+- deployment | KEEP | deployment | Application deploy လုပ်မှု
+- Neon | KEEP | Neon | Postgres provider နာမည်
+- Supabase | KEEP | Supabase | Postgres provider နာမည်
+- region | KEEP | region | Server/Database တည်ရှိရာ cloud region
+- latency | MY+EN | နှောင့်နှေးကြန့်ကြာမှု (latency) | Data request ကြန့်ကြာချိန်
+- development workflow | MY+EN | development လုပ်ငန်းစဉ် (development workflow) | Development လုပ်ဆောင်မှု အဆင့်ဆင့်
+- table | KEEP | table | Database table
+- Troubleshooting | MY+EN | ပြဿနာ ဖြေရှင်းခြင်း (Troubleshooting) | ပြဿနာရှာဖွေဖြေရှင်းမှု
+- drop | MY+EN | ဖျက်ပစ် (drop လုပ်) | Database table ဖျက်ပစ်ခြင်း
+- customer | MY+EN | ဖောက်သည် (customer) | ငွေတောင်းခံလွှာနှင့် သက်ဆိုင်သည့် customer

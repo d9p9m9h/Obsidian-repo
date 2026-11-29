@@ -1,0 +1,21 @@
+- database | KEEP | database | database schema / database query စသည်တို့နှင့်အညီ KEEP
+- PostgreSQL | KEEP | PostgreSQL | Database စနစ် နာမည်
+- marketplace integration | KEEP | marketplace integration | Vercel marketplace ချိတ်ဆက်မှု
+- provider | KEEP | provider | database provider / git provider
+- GitHub | KEEP | GitHub | Platform နာမည်
+- git | KEEP | git | Version control စနစ် နာမည်
+- account | MY | အကောင့် |
+- push | KEEP | push (push လုပ်) | Git repository သို့ code တင်ခြင်း
+- branch | KEEP | branch | Git branch
+- pull request | KEEP | pull request | Git pull request
+- preview URL | KEEP | preview URL | Vercel preview deployment URL
+- deployment | KEEP | deployment | Application deploy လုပ်မှု
+- Neon | KEEP | Neon | Postgres provider နာမည်
+- Supabase | KEEP | Supabase | Postgres provider နာမည်
+- region | KEEP | region | Server/Database တည်ရှိရာ cloud region
+- latency | MY+EN | နှောင့်နှေးကြန့်ကြာမှု (latency) | Data request ကြန့်ကြာချိန်
+- development workflow | MY+EN | development လုပ်ငန်းစဉ် (development workflow) | Development လုပ်ဆောင်မှု အဆင့်ဆင့်
+- table | KEEP | table | Database table
+- Troubleshooting | MY+EN | ပြဿနာ ဖြေရှင်းခြင်း (Troubleshooting) | ပြဿနာရှာဖွေဖြေရှင်းမှု
+- drop | MY+EN | ဖျက်ပစ် (drop လုပ်) | Database table ဖျက်ပစ်ခြင်း
+- customer | MY+EN | ဖောက်သည် (customer) | ငွေတောင်းခံလွှာနှင့် သက်ဆိုင်သည့် customer

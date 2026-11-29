@@ -1,6 +1,6 @@
 ---
 type: glossary
-version: 2.5
+version: 2.6
 Status: approved
 ---
 # Glossary — Next.js Dashboard App Course
@@ -325,21 +325,42 @@ Status: approved
 | native web app                                       | KEEP     | native web app                                            | Native app ကဲ့သို့ ခံစားရသည့် web application                                                                                                        | approved |
 | save                                                 | KEEP     | save (save လုပ်)                                          | ဖိုင်ပြောင်းလဲမှုများကို သိမ်းဆည်းခြင်း                                                                                                              | approved |
 | highlight                                            | KEEP     | highlight (highlight လုပ်)                                | UI element ကို အရောင်ဖြင့် ထင်ရှားအောင် ပြသခြင်း                                                                                                     | approved |
+| database                                             | KEEP     | database                                                  | database schema / database query စသည်တို့နှင့်အညီ KEEP                                                                                               | proposed |
+| PostgreSQL                                           | KEEP     | PostgreSQL                                                | Database စနစ် နာမည်                                                                                                                                  | approved |
+| marketplace integration                              | KEEP     | marketplace integration                                   | Vercel marketplace ချိတ်ဆက်မှု                                                                                                                       | proposed |
+| provider                                             | KEEP     | provider                                                  | database provider / git provider                                                                                                                     | proposed |
+| GitHub                                               | KEEP     | GitHub                                                    | Platform နာမည်                                                                                                                                       | proposed |
+| git                                                  | KEEP     | git                                                       | Version control စနစ် နာမည်                                                                                                                           | proposed |
+| account                                              | MY       | အကောင့်                                                   |                                                                                                                                                      | approved |
+| push                                                 | KEEP     | push (push လုပ်)                                          | Git repository သို့ code တင်ခြင်း                                                                                                                    | approved |
+| branch                                               | KEEP     | branch                                                    | Git branch                                                                                                                                           | approved |
+| pull request                                         | KEEP     | pull request                                              | Git pull request                                                                                                                                     | approved |
+| preview URL                                          | KEEP     | preview URL                                               | Vercel preview deployment URL                                                                                                                        | proposed |
+| deployment                                           | KEEP     | deployment                                                | Application deploy လုပ်မှု                                                                                                                           | proposed |
+| Neon                                                 | KEEP     | Neon                                                      | Postgres provider နာမည်                                                                                                                              | approved |
+| Supabase                                             | KEEP     | Supabase                                                  | Postgres provider နာမည်                                                                                                                              | approved |
+| region                                               | KEEP     | region                                                    | Server/Database တည်ရှိရာ cloud region                                                                                                                | proposed |
+| latency                                              | MY+EN    | နှောင့်နှေးကြန့်ကြာမှု (latency)                          | Data request ကြန့်ကြာချိန်                                                                                                                           | proposed |
+| development workflow                                 | MY+EN    | development လုပ်ငန်းစဉ် (development workflow)            | Development လုပ်ဆောင်မှု အဆင့်ဆင့်                                                                                                                   | approved |
+| table                                                | KEEP     | table                                                     | Database table                                                                                                                                       | proposed |
+| Troubleshooting                                      | MY+EN    | ပြဿနာ ဖြေရှင်းခြင်း (Troubleshooting)                     | ပြဿနာရှာဖွေဖြေရှင်းမှု                                                                                                                               | proposed |
+| drop                                                 | MY+EN    | ဖျက်ပစ် (drop လုပ်)                                       | Database table ဖျက်ပစ်ခြင်း                                                                                                                          | proposed |
+| customer                                             | MY+EN    | ဖောက်သည် (customer)                                       | ငွေတောင်းခံလွှာနှင့် သက်ဆိုင်သည့် customer                                                                                                           | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
-| English | မြန်မာ | Status |
-| --- | --- | --- |
-| In this chapter... | ဒီအခန်းမှာ... | approved |
-| Here are the topics we'll cover | လေ့လာမယ့် ခေါင်းစဉ်များ | approved |
-| It's time to take a quiz! | Quiz လေး ဖြေကြည့်ရအောင်! | approved |
-| Test your knowledge and see what you've just learned. | လေ့လာပြီးတာတွေကို စမ်းသပ်ကြည့်ပါ။ | approved |
-| Practice: | လေ့ကျင့်ခန်း: | approved |
-| Hint | အရိပ်အမြွက် (Hint) | approved |
-| Note | မှတ်ချက် | approved |
-| Good to know | သိထားသင့်တာ | approved |
+| English                                                     | မြန်မာ                                 | Status   |
+| ----------------------------------------------------------- | -------------------------------------- | -------- |
+| In this chapter...                                          | ဒီအခန်းမှာ...                          | approved |
+| Here are the topics we'll cover                             | လေ့လာမယ့် ခေါင်းစဉ်များ                | approved |
+| It's time to take a quiz!                                   | Quiz လေး ဖြေကြည့်ရအောင်!               | approved |
+| Test your knowledge and see what you've just learned.       | လေ့လာပြီးတာတွေကို စမ်းသပ်ကြည့်ပါ။      | approved |
+| Practice:                                                   | လေ့ကျင့်ခန်း:                          | approved |
+| Hint                                                        | အရိပ်အမြွက် (Hint)                     | approved |
+| Note                                                        | မှတ်ချက်                               | approved |
+| Good to know                                                | သိထားသင့်တာ                            | approved |
 | Once you're ready, expand the toggle below for the solution | အဆင်သင့်ဖြစ်ရင် အောက်က အဖြေကို ကြည့်ပါ | approved |
-| Recommended reading / Further reading | ထပ်ဆင့်ဖတ်ရန် | approved |
+| Recommended reading / Further reading                       | ထပ်ဆင့်ဖတ်ရန်                          | approved |
 
 # ဆုံးဖြတ်ချက် မှတ်တမ်း
 
