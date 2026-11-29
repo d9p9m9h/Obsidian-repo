@@ -1,0 +1,8 @@
+- colocation / colocate | MY+EN | တစ်နေရာတည်း အတူတွဲထားရှိခြင်း (colocation) | UI component တွေနဲ့ ဆက်စပ်ဖိုင်တွေကို route နဲ့ တစ်နေရာတည်း တွဲထားခြင်း
+- partial rendering | KEEP | partial rendering | Navigation လုပ်ချိန်မှာ layout ကို re-render မလုပ်ဘဲ page component တွေကိုသာ update လုပ်ခြင်း
+- Nested routing | KEEP | Nested routing | Folder တွေကို ထပ်ဆင့်ထည့်သွင်းပြီး nested route တွေ ဖန်တီးတဲ့ routing ပုံစံ
+- home page | KEEP | home page | Application ရဲ့ ပင်မ `/` route နဲ့ ချိတ်ဆက်ထားတဲ့ စာမျက်နှာ
+- application | KEEP | application | Web application / software
+- navigation | KEEP | navigation | Page တွေကြား ကူးပြောင်းတဲ့ လမ်းညွှန်စနစ်
+- entry point | KEEP | entry point | Application စတင်ဝင်ရောက်အလုပ်လုပ်တဲ့ အစမှတ်
+- global error handler | KEEP | global error handler | Application တစ်ခုလုံးရဲ့ error တွေကို ကိုင်တွယ်တဲ့ handler

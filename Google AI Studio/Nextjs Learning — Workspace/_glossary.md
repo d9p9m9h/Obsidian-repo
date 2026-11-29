@@ -1,6 +1,6 @@
 ---
 type: glossary
-version: 2.4
+version: 2.5
 Status: approved
 ---
 # Glossary — Next.js Dashboard App Course
@@ -307,6 +307,14 @@ Status: approved
 | nested page | KEEP | nested page | Parent route အောက်ရှိ အထပ်လိုက် page | approved |
 | template | KEEP | template | အသင့်သုံး ပုံစံတူ project ဖွဲ့စည်းပုံ | approved |
 | repository | KEEP | repository | Code သိမ်းဆည်းရာ နေရာ (Glossary တွင် Repo ဟု ရှိ) | approved |
+| colocation / colocate | MY+EN | တစ်နေရာတည်း အတူတွဲထားရှိခြင်း (colocation) | UI component တွေနဲ့ ဆက်စပ်ဖိုင်တွေကို route နဲ့ တစ်နေရာတည်း တွဲထားခြင်း | approved |
+| partial rendering | KEEP | partial rendering | Navigation လုပ်ချိန်မှာ layout ကို re-render မလုပ်ဘဲ page component တွေကိုသာ update လုပ်ခြင်း | approved |
+| Nested routing | KEEP | Nested routing | Folder တွေကို ထပ်ဆင့်ထည့်သွင်းပြီး nested route တွေ ဖန်တီးတဲ့ routing ပုံစံ | approved |
+| home page | KEEP | home page | Application ရဲ့ ပင်မ `/` route နဲ့ ချိတ်ဆက်ထားတဲ့ စာမျက်နှာ | approved |
+| application | KEEP | application | Web application / software | approved |
+| navigation | KEEP | navigation | Page တွေကြား ကူးပြောင်းတဲ့ လမ်းညွှန်စနစ် | approved |
+| entry point | KEEP | entry point | Application စတင်ဝင်ရောက်အလုပ်လုပ်တဲ့ အစမှတ် | approved |
+| global error handler | KEEP | global error handler | Application တစ်ခုလုံးရဲ့ error တွေကို ကိုင်တွယ်တဲ့ handler | approved |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 
