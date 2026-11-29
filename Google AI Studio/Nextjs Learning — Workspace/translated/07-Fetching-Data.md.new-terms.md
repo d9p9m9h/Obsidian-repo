@@ -1,0 +1,12 @@
+- SQL | KEEP | SQL | Relational database query language
+- SQL injection | KEEP | SQL injection | SQL မှတစ်ဆင့် တိုက်ခိုက်မှု
+- third-party service | KEEP | third-party service | ပြင်ပ ဝန်ဆောင်မှု
+- back-end resource | KEEP | back-end resource | Back-end အရင်းအမြစ်
+- syntax | KEEP | syntax | Code ရေးသားပုံ စည်းမျဉ်း
+- postgres.js | KEEP | postgres.js | Postgres database library နာမည်
+- in-memory | MY+EN | memory ထဲမှာ (in-memory) | Memory ထဲတွင် ယာယီသိမ်းဆည်းလုပ်ဆောင်ခြင်း
+- destructure | KEEP | destructure (destructure လုပ်) | Object/Array မှ တန်ဖိုးများ ခွဲထုတ်ရယူခြင်း
+- card | KEEP | card | UI card component
+- request waterfall | KEEP | request waterfall | Request များ တစ်ခုပြီးမှတစ်ခု စောင့်ဆိုင်းလုပ်ဆောင်ရသည့် waterfall
+- framework | KEEP | framework | Application တည်ဆောက်ရာတွင် သုံးသည့် framework
+- sequential data fetching | MY+EN | အစဉ်လိုက် data fetch လုပ်ခြင်း | တစ်ခုပြီးမှတစ်ခု အစဉ်လိုက် data fetch လုပ်ခြင်း

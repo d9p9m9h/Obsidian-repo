@@ -1,0 +1,537 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\07 Fetching Data.md",
+  "chapter": "07",
+  "title": "Fetching Data",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/fetching-data",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nimport postgres from 'postgres';\n \nconst sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });\n \n// ...\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\n \nexport default async function Page() {\n  return (\n    <main>\n      <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>\n        Dashboard\n      </h1>\n      <div className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        {/* <Card title=\"Collected\" value={totalPaidInvoices} type=\"collected\" /> */}\n        {/* <Card title=\"Pending\" value={totalPendingInvoices} type=\"pending\" /> */}\n        {/* <Card title=\"Total Invoices\" value={numberOfInvoices} type=\"invoices\" /> */}\n        {/* <Card\n          title=\"Total Customers\"\n          value={numberOfCustomers}\n          type=\"customers\"\n        /> */}\n      </div>\n      <div className=\"mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8\">\n        {/* <RevenueChart revenue={revenue}  /> */}\n        {/* <LatestInvoices latestInvoices={latestInvoices} /> */}\n      </div>\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchRevenue } from '@/app/lib/data';\n \nexport default async function Page() {\n  const revenue = await fetchRevenue();\n  // ...\n}\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\n// Fetch the last 5 invoices, sorted by date\nconst data = await sql<LatestInvoiceRaw[]>`\n  SELECT invoices.amount, customers.name, customers.image_url, customers.email\n  FROM invoices\n  JOIN customers ON invoices.customer_id = customers.id\n  ORDER BY invoices.date DESC\n  LIMIT 5`;\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\nimport { fetchRevenue, fetchLatestInvoices } from '@/app/lib/data';\n \nexport default async function Page() {\n  const revenue = await fetchRevenue();\n  const latestInvoices = await fetchLatestInvoices();\n  // ...\n}\n```"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@CODE_6@@",
+      "info": "",
+      "raw": "```\nconst totalInvoices = allInvoices.length;\nconst totalCustomers = allCustomers.length;\n```"
+    },
+    {
+      "id": 7,
+      "placeholder": "@@CODE_7@@",
+      "info": "",
+      "raw": "```\nconst invoiceCountPromise = sql`SELECT COUNT(*) FROM invoices`;\nconst customerCountPromise = sql`SELECT COUNT(*) FROM customers`;\n```"
+    },
+    {
+      "id": 8,
+      "placeholder": "@@CODE_8@@",
+      "info": "",
+      "raw": "```\nimport { Card } from '@/app/ui/dashboard/cards';\nimport RevenueChart from '@/app/ui/dashboard/revenue-chart';\nimport LatestInvoices from '@/app/ui/dashboard/latest-invoices';\nimport { lusitana } from '@/app/ui/fonts';\nimport {\n  fetchRevenue,\n  fetchLatestInvoices,\n  fetchCardData,\n} from '@/app/lib/data';\n \nexport default async function Page() {\n  const revenue = await fetchRevenue();\n  const latestInvoices = await fetchLatestInvoices();\n  const {\n    numberOfInvoices,\n    numberOfCustomers,\n    totalPaidInvoices,\n    totalPendingInvoices,\n  } = await fetchCardData();\n \n  return (\n    <main>\n      <h1 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>\n        Dashboard\n      </h1>\n      <div className=\"grid gap-6 sm:grid-cols-2 lg:grid-cols-4\">\n        <Card title=\"Collected\" value={totalPaidInvoices} type=\"collected\" />\n        <Card title=\"Pending\" value={totalPendingInvoices} type=\"pending\" />\n        <Card title=\"Total Invoices\" value={numberOfInvoices} type=\"invoices\" />\n        <Card\n          title=\"Total Customers\"\n          value={numberOfCustomers}\n          type=\"customers\"\n        />\n      </div>\n      <div className=\"mt-6 grid grid-cols-1 gap-6 md:grid-cols-4 lg:grid-cols-8\">\n        <RevenueChart revenue={revenue} />\n        <LatestInvoices latestInvoices={latestInvoices} />\n      </div>\n    </main>\n  );\n}\n```"
+    },
+    {
+      "id": 9,
+      "placeholder": "@@CODE_9@@",
+      "info": "",
+      "raw": "```\nconst revenue = await fetchRevenue();\nconst latestInvoices = await fetchLatestInvoices(); // wait for fetchRevenue() to finish\nconst {\n  numberOfInvoices,\n  numberOfCustomers,\n  totalPaidInvoices,\n  totalPendingInvoices,\n} = await fetchCardData(); // wait for fetchLatestInvoices() to finish\n```"
+    },
+    {
+      "id": 10,
+      "placeholder": "@@CODE_10@@",
+      "info": "",
+      "raw": "```\nexport async function fetchCardData() {\n  try {\n    const invoiceCountPromise = sql`SELECT COUNT(*) FROM invoices`;\n    const customerCountPromise = sql`SELECT COUNT(*) FROM customers`;\n    const invoiceStatusPromise = sql`SELECT\n         SUM(CASE WHEN status = 'paid' THEN amount ELSE 0 END) AS \"paid\",\n         SUM(CASE WHEN status = 'pending' THEN amount ELSE 0 END) AS \"pending\"\n         FROM invoices`;\n \n    const data = await Promise.all([\n      invoiceCountPromise,\n      customerCountPromise,\n      invoiceStatusPromise,\n    ]);\n    // ...\n  }\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Revenue chart showing the total revenue for the last 12 months@@",
+      "alt": "Revenue chart showing the total revenue for the last 12 months",
+      "rawAlt": "Revenue chart showing the total revenue for the last 12 months",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Frecent-revenue.png&w=1920&q=75",
+      "raw": "![Revenue chart showing the total revenue for the last 12 months](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Frecent-revenue.png&w=1920&q=75)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=Latest invoices component alongside the revenue chart@@",
+      "alt": "Latest invoices component alongside the revenue chart",
+      "rawAlt": "Latest invoices component alongside the revenue chart",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Flatest-invoices.png&w=1920&q=75",
+      "raw": "![Latest invoices component alongside the revenue chart](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Flatest-invoices.png&w=1920&q=75)"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@IMG_3|alt=Dashboard page with all the data fetched@@",
+      "alt": "Dashboard page with all the data fetched",
+      "rawAlt": "Dashboard page with all the data fetched",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fcomplete-dashboard.png&w=1920&q=75",
+      "raw": "![Dashboard page with all the data fetched](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fcomplete-dashboard.png&w=1920&q=75)"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@IMG_4|alt=Diagram showing time with sequential data fetching and parallel data fetching@@",
+      "alt": "Diagram showing time with sequential data fetching and parallel data fetching",
+      "rawAlt": "Diagram showing time with sequential data fetching and parallel data fetching",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fsequential-parallel-data-fetching.png&w=3840&q=75",
+      "raw": "![Diagram showing time with sequential data fetching and parallel data fetching](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fsequential-parallel-data-fetching.png&w=3840&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Revenue chart showing the total revenue for the last 12 months"
+      },
+      {
+        "id": 2,
+        "alt": "Latest invoices component alongside the revenue chart"
+      },
+      {
+        "id": 3,
+        "alt": "Dashboard page with all the data fetched"
+      },
+      {
+        "id": 4,
+        "alt": "Diagram showing time with sequential data fetching and parallel data fetching"
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Fetching Data",
+        "text": "Fetching Data",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Choosing how to fetch data",
+        "text": "Choosing how to fetch data",
+        "hasEmptyLink": false,
+        "line": 16
+      },
+      {
+        "level": 3,
+        "rawLine": "### API layer",
+        "text": "API layer",
+        "hasEmptyLink": false,
+        "line": 18
+      },
+      {
+        "level": 3,
+        "rawLine": "### Database queries",
+        "text": "Database queries",
+        "hasEmptyLink": false,
+        "line": 27
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 36
+      },
+      {
+        "level": 3,
+        "rawLine": "### Using Server Components to fetch data",
+        "text": "Using Server Components to fetch data",
+        "hasEmptyLink": false,
+        "line": 56
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 64
+      },
+      {
+        "level": 3,
+        "rawLine": "### Using SQL",
+        "text": "Using SQL",
+        "hasEmptyLink": false,
+        "line": 82
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 101
+      },
+      {
+        "level": 2,
+        "rawLine": "## Fetching data for the dashboard overview page",
+        "text": "Fetching data for the dashboard overview page",
+        "hasEmptyLink": false,
+        "line": 125
+      },
+      {
+        "level": 2,
+        "rawLine": "## Fetching data for **`<RevenueChart/>`**",
+        "text": "Fetching data for **`<RevenueChart/>`**",
+        "hasEmptyLink": false,
+        "line": 138
+      },
+      {
+        "level": 2,
+        "rawLine": "## Fetching data for **`<LatestInvoices/>`**",
+        "text": "Fetching data for **`<LatestInvoices/>`**",
+        "hasEmptyLink": false,
+        "line": 156
+      },
+      {
+        "level": 2,
+        "rawLine": "## Practice: Fetch data for the `<Card>` components",
+        "text": "Practice: Fetch data for the `<Card>` components",
+        "hasEmptyLink": false,
+        "line": 180
+      },
+      {
+        "level": 2,
+        "rawLine": "## What are request waterfalls?",
+        "text": "What are request waterfalls?",
+        "hasEmptyLink": false,
+        "line": 224
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 240
+      },
+      {
+        "level": 2,
+        "rawLine": "## Parallel data fetching",
+        "text": "Parallel data fetching",
+        "hasEmptyLink": false,
+        "line": 258
+      }
+    ],
+    "markers": {
+      "solutionStart": 1,
+      "solutionEnd": 1,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "async/await",
+      "useEffect",
+      "useState",
+      "postgres.js",
+      "/app/lib/data.ts",
+      "postgres",
+      "sql",
+      "sql",
+      "data.ts",
+      "/app/lib/data.ts",
+      "/app/dashboard/page.tsx",
+      "page",
+      "await",
+      "<Card>",
+      "<RevenueChart>",
+      "<LatestInvoices>",
+      "<RevenueChart/>",
+      "<RevenueChart/>",
+      "fetchRevenue",
+      "data.ts",
+      "<RevenueChart/>",
+      "/app/ui/dashboard/revenue-chart.tsx",
+      "localhost:3000/dashboard",
+      "revenue",
+      "<LatestInvoices/>",
+      "<LatestInvoices />",
+      "data.ts",
+      "fetchLatestInvoices",
+      "<LatestInvoices />",
+      "<LatestInvoices />",
+      "/app/ui/dashboard/latest-invoices",
+      "<Card>",
+      "<Card>",
+      "Array.length",
+      "Array.length",
+      "fetchCardData",
+      "data.ts",
+      "fetchRevenue()",
+      "fetchLatestInvoices()",
+      "data.ts",
+      "Promise.all()",
+      "fetchCardData()"
+    ],
+    "urls": [
+      "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+      "https://aws.amazon.com/relational-database/",
+      "https://vercel.com/docs/storage/vercel-postgres/using-an-orm",
+      "https://github.com/porsager/postgres",
+      "https://github.com/porsager/postgres?tab=readme-ov-file#query-parameters",
+      "https://github.com/porsager/postgres",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 2,
+      "chars": 9087,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Revenue chart showing the total revenue for the last 12 months"
+        },
+        {
+          "id": 2,
+          "alt": "Latest invoices component alongside the revenue chart"
+        },
+        {
+          "id": 3,
+          "alt": "Dashboard page with all the data fetched"
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Fetching Data",
+          "text": "Fetching Data",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Choosing how to fetch data",
+          "text": "Choosing how to fetch data",
+          "hasEmptyLink": false,
+          "line": 16
+        },
+        {
+          "level": 3,
+          "rawLine": "### API layer",
+          "text": "API layer",
+          "hasEmptyLink": false,
+          "line": 18
+        },
+        {
+          "level": 3,
+          "rawLine": "### Database queries",
+          "text": "Database queries",
+          "hasEmptyLink": false,
+          "line": 27
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 36
+        },
+        {
+          "level": 3,
+          "rawLine": "### Using Server Components to fetch data",
+          "text": "Using Server Components to fetch data",
+          "hasEmptyLink": false,
+          "line": 56
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 64
+        },
+        {
+          "level": 3,
+          "rawLine": "### Using SQL",
+          "text": "Using SQL",
+          "hasEmptyLink": false,
+          "line": 82
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 101
+        },
+        {
+          "level": 2,
+          "rawLine": "## Fetching data for the dashboard overview page",
+          "text": "Fetching data for the dashboard overview page",
+          "hasEmptyLink": false,
+          "line": 125
+        },
+        {
+          "level": 2,
+          "rawLine": "## Fetching data for **`<RevenueChart/>`**",
+          "text": "Fetching data for **`<RevenueChart/>`**",
+          "hasEmptyLink": false,
+          "line": 138
+        },
+        {
+          "level": 2,
+          "rawLine": "## Fetching data for **`<LatestInvoices/>`**",
+          "text": "Fetching data for **`<LatestInvoices/>`**",
+          "hasEmptyLink": false,
+          "line": 156
+        },
+        {
+          "level": 2,
+          "rawLine": "## Practice: Fetch data for the `<Card>` components",
+          "text": "Practice: Fetch data for the `<Card>` components",
+          "hasEmptyLink": false,
+          "line": 180
+        }
+      ],
+      "markers": {
+        "solutionStart": 1,
+        "solutionEnd": 1,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "async/await",
+        "useEffect",
+        "useState",
+        "postgres.js",
+        "/app/lib/data.ts",
+        "postgres",
+        "sql",
+        "sql",
+        "data.ts",
+        "/app/lib/data.ts",
+        "/app/dashboard/page.tsx",
+        "page",
+        "await",
+        "<Card>",
+        "<RevenueChart>",
+        "<LatestInvoices>",
+        "<RevenueChart/>",
+        "<RevenueChart/>",
+        "fetchRevenue",
+        "data.ts",
+        "<RevenueChart/>",
+        "/app/ui/dashboard/revenue-chart.tsx",
+        "localhost:3000/dashboard",
+        "revenue",
+        "<LatestInvoices/>",
+        "<LatestInvoices />",
+        "data.ts",
+        "fetchLatestInvoices",
+        "<LatestInvoices />",
+        "<LatestInvoices />",
+        "/app/ui/dashboard/latest-invoices",
+        "<Card>",
+        "<Card>",
+        "Array.length",
+        "Array.length",
+        "fetchCardData",
+        "data.ts"
+      ],
+      "urls": [
+        "https://nextjs.org/docs/app/building-your-application/routing/route-handlers",
+        "https://aws.amazon.com/relational-database/",
+        "https://vercel.com/docs/storage/vercel-postgres/using-an-orm",
+        "https://github.com/porsager/postgres",
+        "https://github.com/porsager/postgres?tab=readme-ov-file#query-parameters",
+        "https://github.com/porsager/postgres"
+      ]
+    },
+    {
+      "part": 2,
+      "totalParts": 2,
+      "chars": 2275,
+      "codePlaceholders": [
+        9,
+        10
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 4,
+          "alt": "Diagram showing time with sequential data fetching and parallel data fetching"
+        }
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "rawLine": "## What are request waterfalls?",
+          "text": "What are request waterfalls?",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 16
+        },
+        {
+          "level": 2,
+          "rawLine": "## Parallel data fetching",
+          "text": "Parallel data fetching",
+          "hasEmptyLink": false,
+          "line": 34
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "fetchRevenue()",
+        "fetchLatestInvoices()",
+        "data.ts",
+        "Promise.all()",
+        "fetchCardData()"
+      ],
+      "urls": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all",
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+      ]
+    }
+  ]
+}

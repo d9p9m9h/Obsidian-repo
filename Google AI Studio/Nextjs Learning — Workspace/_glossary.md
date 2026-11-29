@@ -346,6 +346,18 @@ Status: approved
 | Troubleshooting                                      | MY+EN    | ပြဿနာ ဖြေရှင်းခြင်း (Troubleshooting)                     | ပြဿနာရှာဖွေဖြေရှင်းမှု                                                                                                                               | proposed |
 | drop                                                 | MY+EN    | ဖျက်ပစ် (drop လုပ်)                                       | Database table ဖျက်ပစ်ခြင်း                                                                                                                          | proposed |
 | customer                                             | MY+EN    | ဖောက်သည် (customer)                                       | ငွေတောင်းခံလွှာနှင့် သက်ဆိုင်သည့် customer                                                                                                           | proposed |
+| SQL | KEEP | SQL | Relational database query language | proposed |
+| SQL injection | KEEP | SQL injection | SQL မှတစ်ဆင့် တိုက်ခိုက်မှု | proposed |
+| third-party service | KEEP | third-party service | ပြင်ပ ဝန်ဆောင်မှု | proposed |
+| back-end resource | KEEP | back-end resource | Back-end အရင်းအမြစ် | proposed |
+| syntax | KEEP | syntax | Code ရေးသားပုံ စည်းမျဉ်း | proposed |
+| postgres.js | KEEP | postgres.js | Postgres database library နာမည် | proposed |
+| in-memory | MY+EN | memory ထဲမှာ (in-memory) | Memory ထဲတွင် ယာယီသိမ်းဆည်းလုပ်ဆောင်ခြင်း | proposed |
+| destructure | KEEP | destructure (destructure လုပ်) | Object/Array မှ တန်ဖိုးများ ခွဲထုတ်ရယူခြင်း | proposed |
+| card | KEEP | card | UI card component | proposed |
+| request waterfall | KEEP | request waterfall | Request များ တစ်ခုပြီးမှတစ်ခု စောင့်ဆိုင်းလုပ်ဆောင်ရသည့် waterfall | proposed |
+| framework | KEEP | framework | Application တည်ဆောက်ရာတွင် သုံးသည့် framework | proposed |
+| sequential data fetching | MY+EN | အစဉ်လိုက် data fetch လုပ်ခြင်း | တစ်ခုပြီးမှတစ်ခု အစဉ်လိုက် data fetch လုပ်ခြင်း | proposed |
 
 ## Fixed phrases (ထပ်ခါထပ်ခါ ပါတဲ့ စာတန်း)
 

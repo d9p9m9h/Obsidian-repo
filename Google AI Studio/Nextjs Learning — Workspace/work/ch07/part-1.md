@@ -1,0 +1,223 @@
+# Fetching Data
+
+Now that you've created and seeded your database, let's discuss the different ways you can fetch data for your application, and build out your dashboard overview page.
+
+In this chapter...
+
+Here are the topics we'll cover
+
+Learn about some approaches to fetching data: APIs, ORMs, SQL, etc.
+
+How Server Components can help you access back-end resources more securely.
+
+What network waterfalls are.
+
+How to implement parallel data fetching using a JavaScript Pattern.
+
+## Choosing how to fetch data
+
+### API layer
+
+APIs are an intermediary layer between your application code and database. There are a few cases where you might use an API:
+
+- If you're using third-party services that provide an API.
+- If you're fetching data from the client, you want to have an API layer that runs on the server to avoid exposing your database secrets to the client.
+
+In Next.js, you can create API endpoints using [Route Handlers](https://nextjs.org/docs/app/building-your-application/routing/route-handlers).
+
+### Database queries
+
+When you're creating a full-stack application, you'll also need to write logic to interact with your database. For [relational databases](https://aws.amazon.com/relational-database/) like Postgres, you can do this with SQL or with an [ORM](https://vercel.com/docs/storage/vercel-postgres/using-an-orm).
+
+There are a few cases where you have to write database queries:
+
+- When creating your API endpoints, you need to write logic to interact with your database.
+- If you are using React Server Components (fetching data on the server), you can skip the API layer, and query your database directly without risking exposing your database secrets to the client.
+
+### It’s time to take a quiz!
+
+Test your knowledge and see what you’ve just learned.
+
+In which of these scenarios should you not query your database directly?
+
+A
+
+When you're fetching data on the client
+
+B
+
+When you're fetching data on the server
+
+C
+
+When you're creating your own API layer to interact with your database
+
+Let's learn more about React Server Components.
+
+### Using Server Components to fetch data
+
+By default, Next.js applications use **React Server Components**. Fetching data with Server Components is a relatively new approach and there are a few benefits of using them:
+
+- Server Components support JavaScript Promises, providing a solution for asynchronous tasks like data fetching natively. You can use `async/await` syntax without needing `useEffect`, `useState` or other data fetching libraries.
+- Server Components run on the server, so you can keep expensive data fetches and logic on the server, only sending the result to the client.
+- Since Server Components run on the server, you can query the database directly without an additional API layer. This saves you from writing and maintaining additional code.
+
+### It’s time to take a quiz!
+
+Test your knowledge and see what you’ve just learned.
+
+What's one advantage of using React Server Components to fetch data?
+
+A
+
+They automatically protect you from SQL injection.
+
+B
+
+They allow you to query the database directly from the server without an additional API layer.
+
+C
+
+They require you to use an API layer and create endpoints.
+
+### Using SQL
+
+For your dashboard application, you'll write database queries using the [postgres.js](https://github.com/porsager/postgres) library and SQL. There are a few reasons why we'll be using SQL:
+
+- SQL is the industry standard for querying relational databases (e.g. ORMs generate SQL under the hood).
+- Having a basic understanding of SQL can help you understand the fundamentals of relational databases, allowing you to apply your knowledge to other tools.
+- SQL is versatile, allowing you to fetch and manipulate specific data.
+- The `postgres.js` library provides protection against [SQL injections](https://github.com/porsager/postgres?tab=readme-ov-file#query-parameters).
+
+Don't worry if you haven't used SQL before - we have provided the queries for you.
+
+Go to `/app/lib/data.ts`. Here you'll see that we're using `postgres`. The `sql` [function](https://github.com/porsager/postgres) allows you to query your database:
+
+/app/lib/data.ts
+
+@@CODE_1@@
+
+You can call `sql` anywhere on the server, like a Server Component. But to allow you to navigate the components more easily, we've kept all the data queries in the `data.ts` file, and you can import them into the components.
+
+### It’s time to take a quiz!
+
+Test your knowledge and see what you’ve just learned.
+
+What does SQL allow you to do in terms of fetching data?
+
+A
+
+Fetch all your data indiscriminately
+
+B
+
+Fetch and manipulate specific data
+
+C
+
+Automatically cache data for better performance
+
+D
+
+Change the database schema on the fly
+
+> **Note:** If you used your own database provider in Chapter 6, you'll need to update the database queries to work with your provider. You can find the queries in `/app/lib/data.ts`.
+
+## Fetching data for the dashboard overview page
+
+Now that you understand different ways of fetching data, let's fetch data for the dashboard overview page. Navigate to `/app/dashboard/page.tsx`, paste the following code, and spend some time exploring it:
+
+/app/dashboard/page.tsx
+
+@@CODE_2@@
+
+The code above is intentionally commented out. We will now begin to example each piece.
+
+- The `page` is an **async** server component. This allows you to use `await` to fetch data.
+- There are also 3 components which receive data: `<Card>`, `<RevenueChart>`, and `<LatestInvoices>`. They are currently commented out and not yet implemented.
+
+## Fetching data for **`<RevenueChart/>`**
+
+To fetch data for the `<RevenueChart/>` component, import the `fetchRevenue` function from `data.ts` and call it inside your component:
+
+/app/dashboard/page.tsx
+
+@@CODE_3@@
+
+Next, let's do the following:
+
+1. Uncomment the `<RevenueChart/>` component.
+2. Navigate to the component file (`/app/ui/dashboard/revenue-chart.tsx`) and uncomment the code inside it.
+3. Check `localhost:3000/dashboard` and you should see a chart that uses `revenue` data.
+
+@@IMG_1|alt=Revenue chart showing the total revenue for the last 12 months@@
+
+Let's continue importing more data and displaying it on the dashboard.
+
+## Fetching data for **`<LatestInvoices/>`**
+
+For the `<LatestInvoices />` component, we need to get the latest 5 invoices, sorted by date.
+
+You could fetch all the invoices and sort through them using JavaScript. This isn't a problem as our data is small, but as your application grows, it can significantly increase the amount of data transferred on each request and the JavaScript required to sort through it.
+
+Instead of sorting through the latest invoices in-memory, you can use an SQL query to fetch only the last 5 invoices. For example, this is the SQL query from your `data.ts` file:
+
+/app/lib/data.ts
+
+@@CODE_4@@
+
+In your page, import the `fetchLatestInvoices` function:
+
+/app/dashboard/page.tsx
+
+@@CODE_5@@
+
+Then, uncomment the `<LatestInvoices />` component. You will also need to uncomment the relevant code in the `<LatestInvoices />` component itself, located at `/app/ui/dashboard/latest-invoices`.
+
+If you visit your localhost, you should see that only the last 5 are returned from the database. Hopefully, you're beginning to see the advantages of querying your database directly!
+
+@@IMG_2|alt=Latest invoices component alongside the revenue chart@@
+
+## Practice: Fetch data for the `<Card>` components
+
+Now it's your turn to fetch data for the `<Card>` components. The cards will display the following data:
+
+- Total amount of invoices collected.
+- Total amount of invoices pending.
+- Total number of invoices.
+- Total number of customers.
+
+Again, you might be tempted to fetch all the invoices and customers, and use JavaScript to manipulate the data. For example, you could use `Array.length` to get the total number of invoices and customers:
+
+@@CODE_6@@
+
+But with SQL, you can fetch only the data you need. It's a little longer than using `Array.length`, but it means less data needs to be transferred during the request. This is the SQL alternative:
+
+/app/lib/data.ts
+
+@@CODE_7@@
+
+The function you will need to import is called `fetchCardData`. You will need to destructure the values returned from the function.
+
+> **Hint:**
+> 
+> - Check the card components to see what data they need.
+> - Check the `data.ts` file to see what the function returns.
+
+Once you're ready, expand the toggle below for the final code:
+**`[SOLUTION-START]`** 
+/app/dashboard/page.tsx
+
+@@CODE_8@@
+**`[SOLUTION-END]`**
+
+Great! You've now fetched all the data for the dashboard overview page. Your page should look like this:
+
+@@IMG_3|alt=Dashboard page with all the data fetched@@
+
+However... there are two things you need to be aware of:
+
+1. The data requests are unintentionally blocking each other, creating a **request waterfall**.
+2. By default, Next.js **prerenders** routes to improve performance, this is called **Static Rendering**. So if your data changes, it won't be reflected in your dashboard.
+
+Let's discuss number 1 in this chapter, then look into detail at number 2 in the next chapter.
