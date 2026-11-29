@@ -1,0 +1,10 @@
+- code-splitting | KEEP | code-splitting | Route segment အလိုက် code ခွဲထုတ်ခြင်း (code split လုပ် ဟုလည်း ကြိယာတွဲသုံး)
+- active link | KEEP | active link | လက်ရှိရောက်ရှိနေသည့် route ကို ပြသသည့် link
+- sidebar | KEEP | sidebar | ဘေးဘက်လမ်းညွှန် menu ဧရိယာ
+- localhost | KEEP | localhost | စက်တွင်း development server လိပ်စာ
+- parse | KEEP | parse (parse လုပ်) | Browser က code ကို ဖတ်ရှုခွဲခြမ်းခြင်း
+- refresh | KEEP | refresh (refresh လုပ်) | Page တစ်ခုလုံး ပြန်လည် load လုပ်ခြင်း
+- pattern | KEEP | pattern | UI/Code တည်ဆောက်မှု ပုံစံ
+- native web app | KEEP | native web app | Native app ကဲ့သို့ ခံစားရသည့် web application
+- save | KEEP | save (save လုပ်) | ဖိုင်ပြောင်းလဲမှုများကို သိမ်းဆည်းခြင်း
+- highlight | KEEP | highlight (highlight လုပ်) | UI element ကို အရောင်ဖြင့် ထင်ရှားအောင် ပြသခြင်း

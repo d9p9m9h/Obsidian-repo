@@ -1,0 +1,251 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\05 Navigating Between Pages.md",
+  "chapter": "05",
+  "title": "Navigating Between Pages",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/navigating-between-pages",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nimport {\n  UserGroupIcon,\n  HomeIcon,\n  DocumentDuplicateIcon,\n} from '@heroicons/react/24/outline';\nimport Link from 'next/link';\n \n// ...\n \nexport default function NavLinks() {\n  return (\n    <>\n      {links.map((link) => {\n        const LinkIcon = link.icon;\n        return (\n          <Link\n            key={link.name}\n            href={link.href}\n            className=\"flex h-[48px] grow items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:flex-none md:justify-start md:p-2 md:px-3\"\n          >\n            <LinkIcon className=\"w-6\" />\n            <p className=\"hidden md:block\">{link.name}</p>\n          </Link>\n        );\n      })}\n    </>\n  );\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport {\n  UserGroupIcon,\n  HomeIcon,\n  DocumentDuplicateIcon,\n} from '@heroicons/react/24/outline';\nimport Link from 'next/link';\nimport { usePathname } from 'next/navigation';\n \n// ...\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\nexport default function NavLinks() {\n  const pathname = usePathname();\n  // ...\n}\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\n'use client';\n \nimport {\n  UserGroupIcon,\n  HomeIcon,\n  DocumentDuplicateIcon,\n} from '@heroicons/react/24/outline';\nimport Link from 'next/link';\nimport { usePathname } from 'next/navigation';\nimport clsx from 'clsx';\n \n// ...\n \nexport default function NavLinks() {\n  const pathname = usePathname();\n \n  return (\n    <>\n      {links.map((link) => {\n        const LinkIcon = link.icon;\n        return (\n          <Link\n            key={link.name}\n            href={link.href}\n            className={clsx(\n              'flex h-[48px] grow items-center justify-center gap-2 rounded-md bg-gray-50 p-3 text-sm font-medium hover:bg-sky-100 hover:text-blue-600 md:flex-none md:justify-start md:p-2 md:px-3',\n              {\n                'bg-sky-100 text-blue-600': pathname === link.href,\n              },\n            )}\n          >\n            <LinkIcon className=\"w-6\" />\n            <p className=\"hidden md:block\">{link.name}</p>\n          </Link>\n        );\n      })}\n    </>\n  );\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=@@",
+      "alt": "",
+      "rawAlt": "",
+      "dest": "https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg",
+      "raw": "![](https://nextjs.org/_next/static/immutable/media/logo-next-dark.1oybuvpermeie.svg)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": ""
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Navigating Between Pages",
+        "text": "Navigating Between Pages",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Why optimize navigation?",
+        "text": "Why optimize navigation?",
+        "hasEmptyLink": false,
+        "line": 16
+      },
+      {
+        "level": 2,
+        "rawLine": "## The `<Link>` component",
+        "text": "The `<Link>` component",
+        "hasEmptyLink": false,
+        "line": 24
+      },
+      {
+        "level": 3,
+        "rawLine": "### Automatic code-splitting and prefetching",
+        "text": "Automatic code-splitting and prefetching",
+        "hasEmptyLink": false,
+        "line": 38
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 48
+      },
+      {
+        "level": 2,
+        "rawLine": "## Pattern: Showing active links",
+        "text": "Pattern: Showing active links",
+        "hasEmptyLink": false,
+        "line": 70
+      }
+    ],
+    "markers": {
+      "solutionStart": 0,
+      "solutionEnd": 0,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "next/link",
+      "usePathname()",
+      "<a>",
+      "<a>",
+      "<Link>",
+      "<Link />",
+      "<Link>",
+      "<Link />",
+      "/app/ui/dashboard/nav-links.tsx",
+      "Link",
+      "<a>",
+      "<Link>",
+      "Link",
+      "<a>",
+      "<a href=\"…\">",
+      "<Link href=\"…\">",
+      "nav-links.tsx",
+      "\"use client\"",
+      "usePathname()",
+      "next/navigation",
+      "pathname",
+      "<NavLinks />",
+      "nav-links.tsx",
+      "clsx",
+      "link.href",
+      "pathname",
+      "nav-links.tsx"
+    ],
+    "urls": [
+      "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#how-routing-and-navigation-works",
+      "https://nextjs.org/docs/app/api-reference/components/link",
+      "https://nextjs.org/docs/app/building-your-application/upgrading/single-page-applications",
+      "https://nextjs.org/docs/api-reference/next/link",
+      "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#how-routing-and-navigation-works",
+      "https://nextjs.org/docs/app/api-reference/functions/use-pathname",
+      "https://nextjs.org/docs/app/api-reference/functions/use-pathname",
+      "https://nextjs.org/learn/dashboard-app/css-styling"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 4709,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": ""
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Navigating Between Pages",
+          "text": "Navigating Between Pages",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Why optimize navigation?",
+          "text": "Why optimize navigation?",
+          "hasEmptyLink": false,
+          "line": 16
+        },
+        {
+          "level": 2,
+          "rawLine": "## The `<Link>` component",
+          "text": "The `<Link>` component",
+          "hasEmptyLink": false,
+          "line": 24
+        },
+        {
+          "level": 3,
+          "rawLine": "### Automatic code-splitting and prefetching",
+          "text": "Automatic code-splitting and prefetching",
+          "hasEmptyLink": false,
+          "line": 38
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 48
+        },
+        {
+          "level": 2,
+          "rawLine": "## Pattern: Showing active links",
+          "text": "Pattern: Showing active links",
+          "hasEmptyLink": false,
+          "line": 70
+        }
+      ],
+      "markers": {
+        "solutionStart": 0,
+        "solutionEnd": 0,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "next/link",
+        "usePathname()",
+        "<a>",
+        "<a>",
+        "<Link>",
+        "<Link />",
+        "<Link>",
+        "<Link />",
+        "/app/ui/dashboard/nav-links.tsx",
+        "Link",
+        "<a>",
+        "<Link>",
+        "Link",
+        "<a>",
+        "<a href=\"…\">",
+        "<Link href=\"…\">",
+        "nav-links.tsx",
+        "\"use client\"",
+        "usePathname()",
+        "next/navigation",
+        "pathname",
+        "<NavLinks />",
+        "nav-links.tsx",
+        "clsx",
+        "link.href",
+        "pathname",
+        "nav-links.tsx"
+      ],
+      "urls": [
+        "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#how-routing-and-navigation-works",
+        "https://nextjs.org/docs/app/api-reference/components/link",
+        "https://nextjs.org/docs/app/building-your-application/upgrading/single-page-applications",
+        "https://nextjs.org/docs/api-reference/next/link",
+        "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#how-routing-and-navigation-works",
+        "https://nextjs.org/docs/app/api-reference/functions/use-pathname",
+        "https://nextjs.org/docs/app/api-reference/functions/use-pathname",
+        "https://nextjs.org/learn/dashboard-app/css-styling"
+      ]
+    }
+  ]
+}

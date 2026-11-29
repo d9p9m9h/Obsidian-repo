@@ -17,7 +17,7 @@ node pipeline.mjs validate-translate ./work/ch/out-part-1.md --meta ./work/ch/me
 
 **Step 4: Code/Image ပြန်ထည့် + Frontmatter Stamp (`restore`)**
 ```powershell
-node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --out ./translated/15-Adding-Metadata.md --glossary _glossary.md --fold-solutions
+node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --out ./translated/.md --glossary _glossary.md --fold-solutions
 ```
 - `--glossary _glossary.md`: Frontmatter ထဲမှာ `glossary: "_glossary@0.1"` လို့ Version မှတ်တမ်း ထည့်ပေးပါမယ်။
 - `--fold-solutions`: Chapter ထဲမှာ Solution toggle (`[SOLUTION-START]`) ပါရင် Obsidian foldable callout (`> [!tip]-`) အဖြစ် တစ်ခါတည်း ခေါက်ပေးပါမယ် (မပါတဲ့ Chapter ဆိုရင်လည်း ဘာမှ မထိခိုက်ပါ)။
@@ -31,8 +31,8 @@ node pipeline.mjs restore ./work/ch/out-part-1.md --meta ./work/ch/meta.json --o
 
 ```text
 MODE: TEACH
-CHAPTER: 04
-SOURCE: https://nextjs.org/learn/dashboard-app/creating-layouts-and-pages
+CHAPTER: 05
+SOURCE: https://nextjs.org/learn/dashboard-app/navigating-between-pages
 ဒီ chat ထဲက ဘာသာပြန်ပြီးသား chapter ကို အခြေခံပြီး Callout တွေကိုသာ ထုတ်ပါ။
 ဘာသာပြန်စာကို ပြန်မရေးပါနဲ့။ Quiz အဖြေတွေကိုလည်း ထည့်ပါ။
 ```
