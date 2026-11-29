@@ -1,0 +1,365 @@
+{
+  "sourceFile": "C:\\Users\\dpmh9\\Documents\\Obsidian\\Google AI Studio\\Nextjs Learning — Workspace\\chapters\\04 Creating Layouts and Pages.md",
+  "chapter": "04",
+  "title": "Creating Layouts and Pages",
+  "sourceUrl": "https://nextjs.org/learn/dashboard-app/creating-layouts-and-pages",
+  "codeBlocks": [
+    {
+      "id": 1,
+      "placeholder": "@@CODE_1@@",
+      "info": "",
+      "raw": "```\nexport default function Page() {\n  return <p>Dashboard Page</p>;\n}\n```"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@CODE_2@@",
+      "info": "",
+      "raw": "```\nexport default function Page() {\n  return <p>Customers Page</p>;\n}\n```"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@CODE_3@@",
+      "info": "",
+      "raw": "```\nexport default function Page() {\n  return <p>Invoices Page</p>;\n}\n```"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@CODE_4@@",
+      "info": "",
+      "raw": "```\nimport SideNav from '@/app/ui/dashboard/sidenav';\n \nexport default function Layout({ children }: { children: React.ReactNode }) {\n  return (\n    <div className=\"flex h-screen flex-col md:flex-row md:overflow-hidden\">\n      <div className=\"w-full flex-none md:w-64\">\n        <SideNav />\n      </div>\n      <div className=\"grow p-6 md:overflow-y-auto md:p-12\">{children}</div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@CODE_5@@",
+      "info": "",
+      "raw": "```\nimport '@/app/ui/global.css';\nimport { inter } from '@/app/ui/fonts';\n \nexport default function RootLayout({\n  children,\n}: {\n  children: React.ReactNode;\n}) {\n  return (\n    <html lang=\"en\">\n      <body className={`${inter.className} antialiased`}>{children}</body>\n    </html>\n  );\n}\n```"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "placeholder": "@@IMG_1|alt=Diagram showing how folders map to URL segments@@",
+      "alt": "Diagram showing how folders map to URL segments",
+      "rawAlt": "Diagram showing how folders map to URL segments",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Ffolders-to-url-segments.png&w=3840&q=75",
+      "raw": "![Diagram showing how folders map to URL segments](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Ffolders-to-url-segments.png&w=3840&q=75)"
+    },
+    {
+      "id": 2,
+      "placeholder": "@@IMG_2|alt=Diagram showing how adding a folder called dashboard creates a new route '/dashboard'@@",
+      "alt": "Diagram showing how adding a folder called dashboard creates a new route '/dashboard'",
+      "rawAlt": "Diagram showing how adding a folder called dashboard creates a new route '/dashboard'",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdashboard-route.png&w=3840&q=75",
+      "raw": "![Diagram showing how adding a folder called dashboard creates a new route '/dashboard'](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fdashboard-route.png&w=3840&q=75)"
+    },
+    {
+      "id": 3,
+      "placeholder": "@@IMG_3|alt=Diagram showing how adding a folder called login creates a new route '/login'@@",
+      "alt": "Diagram showing how adding a folder called login creates a new route '/login'",
+      "rawAlt": "Diagram showing how adding a folder called login creates a new route '/login'",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Frouting-solution.png&w=3840&q=75",
+      "raw": "![Diagram showing how adding a folder called login creates a new route '/login'](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Frouting-solution.png&w=3840&q=75)"
+    },
+    {
+      "id": 4,
+      "placeholder": "@@IMG_4|alt=Folder structure with dashboard layout nesting the dashboard pages as children@@",
+      "alt": "Folder structure with dashboard layout nesting the dashboard pages as children",
+      "rawAlt": "Folder structure with dashboard layout nesting the dashboard pages as children",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fshared-layout.png&w=3840&q=75",
+      "raw": "![Folder structure with dashboard layout nesting the dashboard pages as children](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fshared-layout.png&w=3840&q=75)"
+    },
+    {
+      "id": 5,
+      "placeholder": "@@IMG_5|alt=Dashboard page with a sidenav and a main content area@@",
+      "alt": "Dashboard page with a sidenav and a main content area",
+      "rawAlt": "Dashboard page with a sidenav and a main content area",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fshared-layout-page.png&w=1920&q=75",
+      "raw": "![Dashboard page with a sidenav and a main content area](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fshared-layout-page.png&w=1920&q=75)"
+    },
+    {
+      "id": 6,
+      "placeholder": "@@IMG_6|alt=Folder structure showing the dashboard layout nesting the dashboard pages, but only the pages UI swap on navigation@@",
+      "alt": "Folder structure showing the dashboard layout nesting the dashboard pages, but only the pages UI swap on navigation",
+      "rawAlt": "Folder structure showing the dashboard layout nesting the dashboard pages, but only the pages UI swap on navigation",
+      "dest": "https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fpartial-rendering-dashboard.png&w=3840&q=75",
+      "raw": "![Folder structure showing the dashboard layout nesting the dashboard pages, but only the pages UI swap on navigation](https://nextjs.org/_next/image?url=https%3A%2F%2Fh8DxKfmAPhn8O0p3.public.blob.vercel-storage.com%2Flearn%2Fdark%2Fpartial-rendering-dashboard.png&w=3840&q=75)"
+    }
+  ],
+  "full": {
+    "codePlaceholders": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "imgPlaceholders": [
+      {
+        "id": 1,
+        "alt": "Diagram showing how folders map to URL segments"
+      },
+      {
+        "id": 2,
+        "alt": "Diagram showing how adding a folder called dashboard creates a new route '/dashboard'"
+      },
+      {
+        "id": 3,
+        "alt": "Diagram showing how adding a folder called login creates a new route '/login'"
+      },
+      {
+        "id": 4,
+        "alt": "Folder structure with dashboard layout nesting the dashboard pages as children"
+      },
+      {
+        "id": 5,
+        "alt": "Dashboard page with a sidenav and a main content area"
+      },
+      {
+        "id": 6,
+        "alt": "Folder structure showing the dashboard layout nesting the dashboard pages, but only the pages UI swap on navigation"
+      }
+    ],
+    "headings": [
+      {
+        "level": 1,
+        "rawLine": "# Creating Layouts and Pages",
+        "text": "Creating Layouts and Pages",
+        "hasEmptyLink": false,
+        "line": 0
+      },
+      {
+        "level": 2,
+        "rawLine": "## Nested routing",
+        "text": "Nested routing",
+        "hasEmptyLink": false,
+        "line": 16
+      },
+      {
+        "level": 2,
+        "rawLine": "## Creating the dashboard page",
+        "text": "Creating the dashboard page",
+        "hasEmptyLink": false,
+        "line": 32
+      },
+      {
+        "level": 2,
+        "rawLine": "## Practice: Creating the dashboard pages",
+        "text": "Practice: Creating the dashboard pages",
+        "hasEmptyLink": false,
+        "line": 46
+      },
+      {
+        "level": 2,
+        "rawLine": "## Creating the dashboard layout",
+        "text": "Creating the dashboard layout",
+        "hasEmptyLink": false,
+        "line": 72
+      },
+      {
+        "level": 2,
+        "rawLine": "## Root layout",
+        "text": "Root layout",
+        "hasEmptyLink": false,
+        "line": 98
+      },
+      {
+        "level": 3,
+        "rawLine": "### It’s time to take a quiz!",
+        "text": "It’s time to take a quiz!",
+        "hasEmptyLink": false,
+        "line": 110
+      }
+    ],
+    "markers": {
+      "solutionStart": 1,
+      "solutionEnd": 1,
+      "foldMissing": []
+    },
+    "inlineCodes": [
+      "dashboard",
+      "layout.tsx",
+      "page.tsx",
+      "page.tsx",
+      "/app/page.tsx",
+      "/",
+      "page.tsx",
+      "/app/dashboard/page.tsx",
+      "/dashboard",
+      "dashboard",
+      "/app",
+      "page.tsx",
+      "dashboard",
+      "page",
+      "page",
+      "page",
+      "/ui",
+      "/lib",
+      "/app",
+      "<p>Customers Page</p>",
+      "<p>Invoices Page</p>",
+      "layout.tsx",
+      "/dashboard",
+      "layout.tsx",
+      "<SideNav />",
+      "<Layout />",
+      "children",
+      "/dashboard",
+      "<Layout />",
+      "Inter",
+      "/app/layout.tsx",
+      "<html>",
+      "<body>",
+      "/app/dashboard/layout.tsx"
+    ],
+    "urls": [
+      "http://localhost:3000/dashboard",
+      "https://nextjs.org/docs/app/getting-started/project-structure#colocation",
+      "http://localhost:3000/dashboard/customers",
+      "http://localhost:3000/dashboard/invoices",
+      "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#4-partial-rendering",
+      "https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layouts",
+      "https://nextjs.org/learn/dashboard-app/adding-metadata"
+    ]
+  },
+  "parts": [
+    {
+      "part": 1,
+      "totalParts": 1,
+      "chars": 5946,
+      "codePlaceholders": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "imgPlaceholders": [
+        {
+          "id": 1,
+          "alt": "Diagram showing how folders map to URL segments"
+        },
+        {
+          "id": 2,
+          "alt": "Diagram showing how adding a folder called dashboard creates a new route '/dashboard'"
+        },
+        {
+          "id": 3,
+          "alt": "Diagram showing how adding a folder called login creates a new route '/login'"
+        },
+        {
+          "id": 4,
+          "alt": "Folder structure with dashboard layout nesting the dashboard pages as children"
+        },
+        {
+          "id": 5,
+          "alt": "Dashboard page with a sidenav and a main content area"
+        },
+        {
+          "id": 6,
+          "alt": "Folder structure showing the dashboard layout nesting the dashboard pages, but only the pages UI swap on navigation"
+        }
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "rawLine": "# Creating Layouts and Pages",
+          "text": "Creating Layouts and Pages",
+          "hasEmptyLink": false,
+          "line": 0
+        },
+        {
+          "level": 2,
+          "rawLine": "## Nested routing",
+          "text": "Nested routing",
+          "hasEmptyLink": false,
+          "line": 16
+        },
+        {
+          "level": 2,
+          "rawLine": "## Creating the dashboard page",
+          "text": "Creating the dashboard page",
+          "hasEmptyLink": false,
+          "line": 32
+        },
+        {
+          "level": 2,
+          "rawLine": "## Practice: Creating the dashboard pages",
+          "text": "Practice: Creating the dashboard pages",
+          "hasEmptyLink": false,
+          "line": 46
+        },
+        {
+          "level": 2,
+          "rawLine": "## Creating the dashboard layout",
+          "text": "Creating the dashboard layout",
+          "hasEmptyLink": false,
+          "line": 72
+        },
+        {
+          "level": 2,
+          "rawLine": "## Root layout",
+          "text": "Root layout",
+          "hasEmptyLink": false,
+          "line": 98
+        },
+        {
+          "level": 3,
+          "rawLine": "### It’s time to take a quiz!",
+          "text": "It’s time to take a quiz!",
+          "hasEmptyLink": false,
+          "line": 110
+        }
+      ],
+      "markers": {
+        "solutionStart": 1,
+        "solutionEnd": 1,
+        "foldMissing": []
+      },
+      "inlineCodes": [
+        "dashboard",
+        "layout.tsx",
+        "page.tsx",
+        "page.tsx",
+        "/app/page.tsx",
+        "/",
+        "page.tsx",
+        "/app/dashboard/page.tsx",
+        "/dashboard",
+        "dashboard",
+        "/app",
+        "page.tsx",
+        "dashboard",
+        "page",
+        "page",
+        "page",
+        "/ui",
+        "/lib",
+        "/app",
+        "<p>Customers Page</p>",
+        "<p>Invoices Page</p>",
+        "layout.tsx",
+        "/dashboard",
+        "layout.tsx",
+        "<SideNav />",
+        "<Layout />",
+        "children",
+        "/dashboard",
+        "<Layout />",
+        "Inter",
+        "/app/layout.tsx",
+        "<html>",
+        "<body>",
+        "/app/dashboard/layout.tsx"
+      ],
+      "urls": [
+        "http://localhost:3000/dashboard",
+        "https://nextjs.org/docs/app/getting-started/project-structure#colocation",
+        "http://localhost:3000/dashboard/customers",
+        "http://localhost:3000/dashboard/invoices",
+        "https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#4-partial-rendering",
+        "https://nextjs.org/docs/app/api-reference/file-conventions/layout#root-layouts",
+        "https://nextjs.org/learn/dashboard-app/adding-metadata"
+      ]
+    }
+  ]
+}
