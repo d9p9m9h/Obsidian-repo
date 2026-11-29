@@ -1,4 +1,4 @@
-```pwsh
+```powershell
 Get-ChildItem chapters -Filter *.md | ForEach-Object {
   $n = $_.Name.Substring(0,2)
   $t = Get-ChildItem translated -Filter "$n-*.md" | Where-Object { $_.Name -notlike "*new-terms*" } | Select-Object -First 1
