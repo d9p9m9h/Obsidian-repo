@@ -239,7 +239,7 @@ pnpm i
 
 Terminal
 
-```
+```bash
 pnpm dev
 ```
 

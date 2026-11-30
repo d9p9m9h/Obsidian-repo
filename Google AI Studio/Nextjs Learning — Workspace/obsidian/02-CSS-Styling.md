@@ -31,7 +31,7 @@ Styling လုပ်တဲ့ မတူညီတဲ့ နည်းလမ်း�
 
 /app/layout.tsx
 
-```
+```tsx
 // /app/layout.tsx
 import '@/app/ui/global.css';
 
@@ -58,7 +58,7 @@ Development server ဆက် run နေတုန်းမှာပဲ ပြင�
 
 `/app/ui/global.css`
 
-```
+```css
 /* /app/ui/global.css */
 @tailwind base;
 @tailwind components;
@@ -96,7 +96,7 @@ Development server ဆက် run နေတုန်းမှာပဲ ပြင�
 
 Tailwind မှာဆိုရင် class name တွေ ထည့်ပြီး element တွေကို style လုပ်ပါတယ်။ ဥပမာ `"text-blue-500"` ကို ထည့်ပေးလိုက်ရင် `<h1>` စာသားက အပြာရောင် ပြောင်းသွားပါလိမ့်မယ်:
 
-```
+```tsx
 <h1 className="text-blue-500">I'm blue!</h1>
 ```
 
@@ -108,7 +108,7 @@ Project အသစ်တစ်ခု စတင်ဖို့ `create-next-app` �
 
 `/app/page.tsx`
 
-```
+```tsx
 // /app/page.tsx (Tailwind example)
 import AcmeLogo from '@/app/ui/acme-logo';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
@@ -130,7 +130,7 @@ Tailwind နဲ့ စမ်းသပ်ကြည့်ကြရအောင်!
 
 `/app/page.tsx`
 
-```
+```tsx
 // /app/page.tsx (triangle div)
 <div
   className="relative w-0 h-0 border-l-[15px] border-r-[15px] border-b-[26px] border-l-transparent border-r-transparent border-b-black"
