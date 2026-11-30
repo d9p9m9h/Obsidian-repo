@@ -240,7 +240,7 @@ Next.js က ပုံတွေလိုမျိုး **static asset** တွ�
 
 သာမန် HTML နဲ့ဆိုရင် ပုံတစ်ပုံကို အောက်ပါအတိုင်း ထည့်ရမှာ ဖြစ်ပါတယ်:
 
-```
+```html
 <img
   src="/hero.png"
   alt="Screenshots of the dashboard project showing desktop version"
