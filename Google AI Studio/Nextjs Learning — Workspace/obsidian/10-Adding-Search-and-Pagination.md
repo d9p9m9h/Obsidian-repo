@@ -739,7 +739,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
 
 /app/ui/search.tsx
 
-```
+```tsx
 'use client';
  
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
