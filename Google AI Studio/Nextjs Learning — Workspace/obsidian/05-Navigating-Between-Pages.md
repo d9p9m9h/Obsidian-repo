@@ -58,7 +58,7 @@ Next.js မှာ ကိုယ့် application ထဲက page တွေကြ�
 
 /app/ui/dashboard/nav-links.tsx
 
-```
+```tsx
 import {
   UserGroupIcon,
   HomeIcon,
@@ -181,7 +181,7 @@ User လက်ရှိ ဘယ် page ကို ရောက်နေသလဲ�
 
 /app/ui/dashboard/nav-links.tsx
 
-```
+```tsx
 'use client';
  
 import {
