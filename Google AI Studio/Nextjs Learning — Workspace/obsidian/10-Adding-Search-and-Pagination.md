@@ -471,7 +471,7 @@ export default async function InvoicesTable({
 
 /app/ui/search.tsx
 
-```
+```tsx
 function handleSearch(term: string) {
   console.log(`Searching... ${term}`);
  
@@ -489,7 +489,7 @@ function handleSearch(term: string) {
 
 Dev Tools Console
 
-```
+```tsx
 Searching... D
 Searching... De
 Searching... Del
