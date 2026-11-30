@@ -214,7 +214,7 @@ export default function NavLinks() {
 
 /app/ui/dashboard/nav-links.tsx
 
-```
+```tsx
 'use client';
  
 import {
