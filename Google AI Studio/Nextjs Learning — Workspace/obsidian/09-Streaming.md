@@ -143,7 +143,7 @@ Loading skeleton ဆိုတာ UI ရဲ့ ရိုးရှင်းအေ�
 
 /app/dashboard/loading.tsx
 
-```
+```tsx
 import DashboardSkeleton from '@/app/ui/skeletons';
  
 export default function Loading() {
