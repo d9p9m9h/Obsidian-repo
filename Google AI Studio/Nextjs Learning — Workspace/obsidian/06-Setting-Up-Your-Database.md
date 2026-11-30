@@ -252,7 +252,7 @@ Database တစ်ခုထဲက table တွေကြားမှာ relations
 
 အရာအားလုံး မျှော်လင့်ထားတဲ့အတိုင်း အလုပ်လုပ်နေကြောင်း သေချာစေဖို့ query တစ်ခု လုပ်ဆောင်ကြည့်ရအောင်။ Database ကို query လုပ်ဖို့အတွက် နောက်ထပ် Route Handler တစ်ခုဖြစ်တဲ့ `app/query/route.ts` ကို သုံးပါမယ်။ ဒီဖိုင်ထဲမှာ အောက်ပါ SQL query ပါဝင်တဲ့ `listInvoices()` function တစ်ခုကို တွေ့ရပါလိမ့်မယ်။
 
-```
+```ts
 SELECT invoices.amount, customers.name
 FROM invoices
 JOIN customers ON invoices.customer_id = customers.id

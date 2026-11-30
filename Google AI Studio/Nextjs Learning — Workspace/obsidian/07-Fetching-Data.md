@@ -158,7 +158,7 @@ Dashboard application အတွက် [postgres.js](https://github.com/porsager/
 
 /app/lib/data.ts
 
-```
+```ts
 import postgres from 'postgres';
  
 const sql = postgres(process.env.POSTGRES_URL!, { ssl: 'require' });
