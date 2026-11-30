@@ -28,7 +28,7 @@ route segment တွေထဲက error တွေကို ဖမ်းယူဖ�
 ဒါကို ဘယ်လိုလုပ်ရမလဲ သိပြီးသားဆိုရင် Server Actions တွေကို update လုပ်ဖို့ မိနစ်အနည်းငယ် အချိန်ပေးလိုက်ပါ၊ ဒါမှမဟုတ် အောက်က code ကို ကူးယူအသုံးပြုနိုင်ပါတယ်:
 > [!tip]- အဖြေကြည့်ရန် (Solution)
 > /app/lib/actions.ts
-> ```
+> ```ts
 > export async function createInvoice(formData: FormData) {
 >   const { customerId, amount, status } = CreateInvoice.parse({
 >     customerId: formData.get('customerId'),
@@ -58,7 +58,7 @@ route segment တွေထဲက error တွေကို ဖမ်းယူဖ�
 > ```
 > [!tip]- အဖြေကြည့်ရန် (Solution)
 > /app/lib/actions.ts
-> ```
+> ```ts
 > export async function updateInvoice(id: string, formData: FormData) {
 >   const { customerId, amount, status } = UpdateInvoice.parse({
 >     customerId: formData.get('customerId'),
@@ -93,7 +93,7 @@ action ထဲမှာ uncaught exception တစ်ခု ရှိလာရင�
 
 /app/lib/actions.ts
 
-```
+```ts
 export async function deleteInvoice(id: string) {
   throw new Error('Failed to Delete Invoice');
  
@@ -142,7 +142,7 @@ export async function deleteInvoice(id: string) {
 
 /dashboard/invoices/error.tsx
 
-```
+```tsx
 'use client';
  
 import { useEffect } from 'react';
@@ -231,7 +231,7 @@ error တွေကို အဆင်ပြေချောမွေ့စွာ 
 
 /app/lib/data.ts
 
-```
+```ts
 export async function fetchInvoiceById(id: string) {
   try {
     // ...
@@ -251,7 +251,7 @@ database ထဲမှာ အဲဒီ ငွေတောင်းခံလွှ
 
 /dashboard/invoices/[id]/edit/page.tsx
 
-```
+```tsx
 import { fetchInvoiceById, fetchCustomers } from '@/app/lib/data';
 import { notFound } from 'next/navigation';
  
@@ -279,7 +279,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
 
 /dashboard/invoices/[id]/edit/not-found.tsx
 
-```
+```tsx
 import Link from 'next/link';
 import { FaceFrownIcon } from '@heroicons/react/24/outline';
  

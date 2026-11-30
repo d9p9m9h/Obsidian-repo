@@ -57,7 +57,7 @@ React မှာ action တွေကို ခေါ်ယူအသုံးပ�
 
 ဥပမာ:
 
-```
+```tsx
 // Server Component
 export default function Page() {
   // Action
@@ -155,7 +155,7 @@ Data Encryption။
 
 /dashboard/invoices/create/page.tsx
 
-```
+```tsx
 import Form from '@/app/ui/invoices/create-form';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import { fetchCustomers } from '@/app/lib/data';
@@ -225,7 +225,7 @@ export default async function Page() {
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
 ```
 
@@ -237,7 +237,7 @@ Action ထဲမှာ `"use server"` ကို ထည့်ပြီး Server 
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
  
 export async function createInvoice(formData: FormData) {}
@@ -247,7 +247,7 @@ export async function createInvoice(formData: FormData) {}
 
 /app/ui/invoices/create-form.tsx
 
-```
+```tsx
 import { CustomerField } from '@/app/lib/definitions';
 import Link from 'next/link';
 import {
@@ -302,7 +302,7 @@ export default function Form({
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
  
 export async function createInvoice(formData: FormData) {
@@ -347,7 +347,7 @@ Form data တွေကို database ဆီ မပို့ခင် မှန�
 
 /app/lib/definitions.ts
 
-```
+```ts
 export type Invoice = {
   id: string; // Will be created on the database
   customer_id: string;
@@ -363,7 +363,7 @@ export type Invoice = {
 
 Form ကနေ ရလာတဲ့ data တွေက database ထဲမှာ မျှော်လင့်ထားတဲ့ type တွေနဲ့ ကိုက်ညီမှု ရှိမရှိ validate လုပ်ဖို့ အရေးကြီးပါတယ်။ ဥပမာအနေနဲ့ action ထဲမှာ `console.log` တစ်ခု ထည့်ကြည့်မယ်ဆိုရင်:
 
-```
+```ts
 console.log(typeof rawFormData.amount);
 ```
 
@@ -375,7 +375,7 @@ Type validation ကို ကိုင်တွယ်ဖြေရှင်းဖ
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
  
 import { z } from 'zod';
@@ -401,7 +401,7 @@ export async function createInvoice(formData: FormData) {
 
 /app/lib/actions.ts
 
-```
+```ts
 // ...
 export async function createInvoice(formData: FormData) {
   const { customerId, amount, status } = CreateInvoice.parse({
@@ -439,7 +439,7 @@ Amount ကို cents အဖြစ် ပြောင်းလဲကြရအ�
 
 /app/lib/actions.ts
 
-```
+```ts
 // ...
 export async function createInvoice(formData: FormData) {
   const { customerId, amount, status } = CreateInvoice.parse({
@@ -471,7 +471,7 @@ export async function createInvoice(formData: FormData) {
 
 /app/lib/actions.ts
 
-```
+```ts
 // ...
 export async function createInvoice(formData: FormData) {
   const { customerId, amount, status } = CreateInvoice.parse({
@@ -490,7 +490,7 @@ export async function createInvoice(formData: FormData) {
 
 /app/lib/actions.ts
 
-```
+```ts
 import { z } from 'zod';
 import postgres from 'postgres';
  
@@ -540,7 +540,7 @@ Invoices route မှာ ပြသထားတဲ့ data တွေကို upd
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
  
 import { z } from 'zod';
@@ -575,7 +575,7 @@ Database ကို update လုပ်ပြီးတာနဲ့ `/dashboard/in
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
  
 import { z } from 'zod';
@@ -641,7 +641,7 @@ Segment နာမည် အတိအကျကို ကြိုမသိထာ�
 
 /app/ui/invoices/table.tsx
 
-```
+```tsx
 export default async function InvoicesTable({
   query,
   currentPage,
@@ -664,7 +664,7 @@ export default async function InvoicesTable({
 
 /app/ui/invoices/buttons.tsx
 
-```
+```tsx
 import { PencilIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
  
@@ -712,7 +712,7 @@ export function UpdateInvoice({ id }: { id: string }) {
 
 /app/dashboard/invoices/[id]/edit/page.tsx
 
-```
+```tsx
 import Form from '@/app/ui/invoices/edit-form';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import { fetchCustomers } from '@/app/lib/data';
@@ -742,7 +742,7 @@ export default async function Page() {
 
 /app/dashboard/invoices/[id]/edit/page.tsx
 
-```
+```tsx
 import Form from '@/app/ui/invoices/edit-form';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import { fetchCustomers } from '@/app/lib/data';
@@ -782,7 +782,7 @@ export default async function Page(props: { params: Promise<{ id: string }> }) {
 
 /dashboard/invoices/[id]/edit/page.tsx
 
-```
+```tsx
 import Form from '@/app/ui/invoices/edit-form';
 import Breadcrumbs from '@/app/ui/invoices/breadcrumbs';
 import { fetchInvoiceById, fetchCustomers } from '@/app/lib/data';
@@ -837,7 +837,7 @@ URL လိပ်စာဟာလည်း အခုလို `id` တစ်ခု
 
 /app/ui/invoices/edit-form.tsx
 
-```
+```tsx
 // Passing an id as argument won't work
 <form action={updateInvoice(id)}>
 ```
@@ -846,7 +846,7 @@ URL လိပ်စာဟာလည်း အခုလို `id` တစ်ခု
 
 /app/ui/invoices/edit-form.tsx
 
-```
+```tsx
 // ...
 import { updateInvoice } from '@/app/lib/actions';
  
@@ -869,7 +869,7 @@ export default function EditInvoiceForm({
 
 /app/lib/actions.ts
 
-```
+```ts
 // Use Zod to update the expected types
 const UpdateInvoice = FormSchema.omit({ id: true, date: true });
  
@@ -931,7 +931,7 @@ Server Action တစ်ခုကို သုံးပြီး ငွေတေ�
 
 /app/ui/invoices/buttons.tsx
 
-```
+```tsx
 import { deleteInvoice } from '@/app/lib/actions';
  
 // ...
@@ -954,7 +954,7 @@ export function DeleteInvoice({ id }: { id: string }) {
 
 /app/lib/actions.ts
 
-```
+```ts
 export async function deleteInvoice(id: string) {
   await sql`DELETE FROM invoices WHERE id = ${id}`;
   revalidatePath('/dashboard/invoices');

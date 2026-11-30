@@ -58,7 +58,7 @@ ESLint ကို install လုပ်ခြင်းနဲ့ စတင်ပါ
 
 Terminal
 
-```
+```bash
 pnpm add -D eslint eslint-config-next
 ```
 
@@ -66,7 +66,7 @@ pnpm add -D eslint eslint-config-next
 
 eslint.config.mjs
 
-```
+```js
 import { defineConfig, globalIgnores } from 'eslint/config';
 import nextVitals from 'eslint-config-next/core-web-vitals';
  
@@ -84,7 +84,7 @@ export default eslintConfig;
 
 /package.json
 
-```
+```json
 "scripts": {
     "build": "next build",
     "dev": "next dev",
@@ -97,7 +97,7 @@ export default eslintConfig;
 
 Terminal
 
-```
+```bash
 pnpm lint
 ```
 
@@ -107,7 +107,7 @@ Linting error တွေ မရှိဘူးဆိုရင် ESLint က ဘ�
 
 /app/ui/invoices/table.tsx
 
-```
+```tsx
 <Image
   src={invoice.image_url}
   className="rounded-full"
@@ -121,7 +121,7 @@ Linting error တွေ မရှိဘူးဆိုရင် ESLint က ဘ�
 
 Terminal
 
-```
+```bash
 ./app/ui/invoices/table.tsx
 45:25  Warning: Image elements must have an alt prop,
 either with meaningful text, or an empty string for decorative images. jsx-a11y/alt-text
@@ -190,7 +190,7 @@ Client ဘက်မှာ form တွေကို validate လုပ်နို
 
 /app/ui/invoices/create-form.tsx
 
-```
+```tsx
 <input
   id="amount"
   name="amount"
@@ -238,7 +238,7 @@ Server ဘက်မှာ form တွေကို validate လုပ်ခြင
 
 /app/ui/invoices/create-form.tsx
 
-```
+```tsx
 'use client';
  
 // ...
@@ -254,7 +254,7 @@ Form Component အတွင်းမှာ `useActionState` hook က:
 
 /app/ui/invoices/create-form.tsx
 
-```
+```tsx
 // ...
 import { useActionState } from 'react';
  
@@ -269,7 +269,7 @@ export default function Form({ customers }: { customers: CustomerField[] }) {
 
 /app/ui/invoices/create-form.tsx
 
-```
+```tsx
 // ...
 import { createInvoice, State } from '@/app/lib/actions';
 import { useActionState } from 'react';
@@ -288,7 +288,7 @@ export default function Form({ customers }: { customers: CustomerField[] }) {
 
 /app/lib/actions.ts
 
-```
+```ts
 const FormSchema = z.object({
   id: z.string(),
   customerId: z.string({
@@ -312,7 +312,7 @@ const FormSchema = z.object({
 
 /app/lib/actions.ts
 
-```
+```ts
 export type State = {
   errors?: {
     customerId?: string[];
@@ -334,7 +334,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
 
 /app/lib/actions.ts
 
-```
+```ts
 export async function createInvoice(prevState: State, formData: FormData) {
   // Validate form fields using Zod
   const validatedFields = CreateInvoice.safeParse({
@@ -353,7 +353,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
 
 /app/lib/actions.ts
 
-```
+```ts
 export async function createInvoice(prevState: State, formData: FormData) {
   // Validate form fields using Zod
   const validatedFields = CreateInvoice.safeParse({
@@ -382,7 +382,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
 
 /app/lib/actions.ts
 
-```
+```ts
 export async function createInvoice(prevState: State, formData: FormData) {
   // Validate form using Zod
   const validatedFields = CreateInvoice.safeParse({
@@ -429,7 +429,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
 
 /app/ui/invoices/create-form.tsx
 
-```
+```tsx
 <form action={formAction}>
   <div className="rounded-md bg-gray-50 p-4 md:p-6">
     {/* Customer Name */}
@@ -523,7 +523,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
 >
 > /app/ui/invoices/edit-form.tsx
 >
-> ```
+> ```tsx
 > // ...
 > import { updateInvoice, State } from '@/app/lib/actions';
 > import { useActionState } from 'react';
@@ -547,7 +547,7 @@ export async function createInvoice(prevState: State, formData: FormData) {
 >
 > /app/lib/actions.ts
 >
-> ```
+> ```ts
 > export async function updateInvoice(
 >   id: string,
 >   prevState: State,

@@ -113,7 +113,7 @@ Application ထဲမှာ `/login` လို့ခေါ်တဲ့ route အ
 
 /app/login/page.tsx
 
-```
+```tsx
 import AcmeLogo from '@/app/ui/acme-logo';
 import LoginForm from '@/app/ui/login-form';
 import { Suspense } from 'react';
@@ -181,7 +181,7 @@ Terminal ထဲမှာ အောက်ပါ command ကို run ပြီ�
 
 Terminal
 
-```
+```bash
 pnpm i next-auth@beta
 ```
 
@@ -191,7 +191,7 @@ pnpm i next-auth@beta
 
 Terminal
 
-```
+```bash
 # macOS
 openssl rand -base64 32
 # Windows can use https://generate-secret.vercel.app/32
@@ -201,7 +201,7 @@ openssl rand -base64 32
 
 .env
 
-```
+```env
 AUTH_SECRET=your-secret-key
 ```
 
@@ -234,7 +234,7 @@ Project ရဲ့ root နေရာမှာ `authConfig` object ကို expor
 
 /auth.config.ts
 
-```
+```ts
 import type { NextAuthConfig } from 'next-auth';
  
 export const authConfig = {
@@ -273,7 +273,7 @@ Custom sign-in၊ sign-out နဲ့ error page တွေအတွက် route �
 
 /auth.config.ts
 
-```
+```ts
 import type { NextAuthConfig } from 'next-auth';
  
 export const authConfig = {
@@ -305,7 +305,7 @@ export const authConfig = {
 
 /proxy.ts
 
-```
+```ts
 import NextAuth from 'next-auth';
 import { authConfig } from './auth.config';
  
@@ -361,7 +361,7 @@ Database ကို seed လုပ်ခဲ့တုန်းက user ရဲ့ p
 
 /auth.ts
 
-```
+```ts
 import NextAuth from 'next-auth';
 import { authConfig } from './auth.config';
  
@@ -398,7 +398,7 @@ Credentials provider က user တွေကို username နဲ့ password သ
 
 /auth.ts
 
-```
+```ts
 import NextAuth from 'next-auth';
 import { authConfig } from './auth.config';
 import Credentials from 'next-auth/providers/credentials';
@@ -437,7 +437,7 @@ Authentication logic ကို ကိုင်တွယ်ဖို့ `authoriz
 
 /auth.ts
 
-```
+```ts
 import NextAuth from 'next-auth';
 import { authConfig } from './auth.config';
 import Credentials from 'next-auth/providers/credentials';
@@ -461,7 +461,7 @@ Credentials တွေကို validate လုပ်ပြီးတဲ့နေ�
 
 /auth.ts
 
-```
+```ts
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import { authConfig } from './auth.config';
@@ -508,7 +508,7 @@ export const { auth, signIn, signOut } = NextAuth({
 
 /auth.ts
 
-```
+```ts
 import NextAuth from 'next-auth';
 import Credentials from 'next-auth/providers/credentials';
 import { authConfig } from './auth.config';
@@ -585,7 +585,7 @@ export const { auth, signIn, signOut } = NextAuth({
 
 /app/lib/actions.ts
 
-```
+```ts
 'use server';
  
 import { signIn } from '@/auth';
@@ -619,7 +619,7 @@ export async function authenticate(
 
 app/ui/login-form.tsx
 
-```
+```tsx
 'use client';
  
 import { lusitana } from '@/app/ui/fonts';
@@ -738,7 +738,7 @@ export default function LoginForm() {
 
 /ui/dashboard/sidenav.tsx
 
-```
+```tsx
 import Link from 'next/link';
 import NavLinks from '@/app/ui/dashboard/nav-links';
 import AcmeLogo from '@/app/ui/acme-logo';

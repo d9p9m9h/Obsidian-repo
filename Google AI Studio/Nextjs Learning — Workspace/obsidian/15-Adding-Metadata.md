@@ -76,25 +76,25 @@ Metadata အမျိုးအစား အမျိုးမျိုးရှ�
 
 **Title Metadata**: Browser tab ပေါ်မှာ ပြသတဲ့ web စာမျက်နှာရဲ့ ခေါင်းစဉ်အတွက် တာဝန်ယူပါတယ်။ Search engine တွေကို web စာမျက်နှာက ဘာအကြောင်းအရာလဲဆိုတာ နားလည်စေဖို့ ကူညီပေးတာမို့ SEO အတွက် အလွန်အရေးကြီးပါတယ်။
 
-```
+```tsx
 <title>Page Title</title>
 ```
 
 **Description Metadata**: ဒီ metadata က web စာမျက်နှာရဲ့ အကြောင်းအရာ အကျဉ်းချုပ်ကို ပေးစွမ်းပြီး search engine ရလဒ်တွေမှာ မကြာခဏ ပြသလေ့ရှိပါတယ်။
 
-```
+```tsx
 <meta name="description" content="A brief description of the page content." />
 ```
 
 **Keyword Metadata**: ဒီ metadata ထဲမှာ web စာမျက်နှာရဲ့ အကြောင်းအရာနဲ့ ဆက်စပ်တဲ့ keyword တွေ ပါဝင်ပြီး search engine တွေကို စာမျက်နှာကို index လုပ်နိုင်အောင် ကူညီပေးပါတယ်။
 
-```
+```tsx
 <meta name="keywords" content="keyword1, keyword2, keyword3" />
 ```
 
 **Open Graph Metadata**: ဒီ metadata က web စာမျက်နှာတစ်ခုကို social media platform တွေပေါ် မျှဝေတဲ့အခါ ဖော်ပြပုံကို ပိုမိုကောင်းမွန်စေပြီး ခေါင်းစဉ် (title)၊ ဖော်ပြချက် (description) နဲ့ preview image တို့လို အချက်အလက်တွေကို ပေးစွမ်းပါတယ်။
 
-```
+```tsx
 <meta property="og:title" content="Title Here" />
 <meta property="og:description" content="Description Here" />
 <meta property="og:image" content="image_url_here" />
@@ -102,7 +102,7 @@ Metadata အမျိုးအစား အမျိုးမျိုးရှ�
 
 **Favicon Metadata**: ဒီ metadata က browser ရဲ့ address bar ဒါမှမဟုတ် tab မှာ ပြသတဲ့ favicon (icon အသေးလေး) ကို web စာမျက်နှာနဲ့ ချိတ်ဆက်ပေးပါတယ်။
 
-```
+```tsx
 <link rel="icon" href="path/to/favicon.ico" />
 ```
 
@@ -208,7 +208,7 @@ Root layout ထဲမှာ အောက်ပါ field တွေပါဝင်
 
 /app/layout.tsx
 
-```
+```tsx
 import { Metadata } from 'next';
  
 export const metadata: Metadata = {
@@ -230,7 +230,7 @@ Next.js က title နဲ့ metadata တွေကို application ထဲကိ
 
 /app/dashboard/invoices/page.tsx
 
-```
+```tsx
 import { Metadata } from 'next';
  
 export const metadata: Metadata = {
@@ -246,7 +246,7 @@ Root layout ထဲမှာ template တစ်ခုပါဝင်အောင�
 
 /app/layout.tsx
 
-```
+```tsx
 import { Metadata } from 'next';
  
 export const metadata: Metadata = {
@@ -265,7 +265,7 @@ Template ထဲက `%s` နေရာမှာ သက်ဆိုင်ရာ pag
 
 /app/dashboard/invoices/page.tsx
 
-```
+```tsx
 export const metadata: Metadata = {
   title: 'Invoices',
 };
