@@ -308,7 +308,7 @@ Image Optimization ဆိုတာ web development နယ်ပယ်မှာ �
 
 /app/page.tsx
 
-```
+```tsx
 import AcmeLogo from '@/app/ui/acme-logo';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
@@ -367,7 +367,7 @@ Mobile screen တွေမှာ ပုံကို DOM ထဲကနေ ဖယ�
 
 အဆင်သင့်ဖြစ်ရင် အဖြေကို ကြည့်ဖို့ အောက်က code snippet ကို ချဲ့ကြည့်ပါ။
 > [!tip]- အဖြေကြည့်ရန် (Solution)
-> ```typescript
+> ```tsx
 > import AcmeLogo from '@/app/ui/acme-logo';
 > import { ArrowRightIcon } from '@heroicons/react/24/outline';
 > import Link from 'next/link';

@@ -70,7 +70,7 @@ nested route တစ်ခု ဖန်တီးဖို့အတွက် folde
 
 /app/dashboard/page.tsx
 
-```
+```tsx
 export default function Page() {
   return <p>Dashboard Page</p>;
 }
@@ -161,7 +161,7 @@ dashboard တွေမှာ page အများကြီးကြား မျ
 
 /app/dashboard/layout.tsx
 
-```
+```tsx
 import SideNav from '@/app/ui/dashboard/sidenav';
  
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -226,7 +226,7 @@ Next.js မှာ layout တွေ သုံးခြင်းရဲ့ အာ�
 
 /app/layout.tsx
 
-```
+```tz
 import '@/app/ui/global.css';
 import { inter } from '@/app/ui/fonts';
  
