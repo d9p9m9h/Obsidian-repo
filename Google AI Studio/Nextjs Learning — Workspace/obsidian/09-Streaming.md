@@ -97,7 +97,7 @@ Chunk တွေကို ပြိုင်တူ (parallel) render လုပ်
 
 /app/dashboard/loading.tsx
 
-```
+```tsx
 export default function Loading() {
   return <div>Loading...</div>;
 }
