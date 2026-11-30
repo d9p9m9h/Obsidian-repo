@@ -288,7 +288,7 @@ State ဒါမှမဟုတ် တခြား သတ်မှတ်ချက
 
 `/app/ui/invoices/status.tsx`
 
-```
+```tsx
 // /app/ui/invoices/status.tsx
 import clsx from 'clsx';
 
