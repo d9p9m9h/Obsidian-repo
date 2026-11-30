@@ -377,7 +377,7 @@ Page component တွေက [`searchParams` လို့ခေါ်တဲ့ pr
 
 /app/dashboard/invoices/page.tsx
 
-```
+```tsx
 import Pagination from '@/app/ui/invoices/pagination';
 import Search from '@/app/ui/search';
 import Table from '@/app/ui/invoices/table';
@@ -420,7 +420,7 @@ export default async function Page(props: {
 
 /app/ui/invoices/table.tsx
 
-```
+```tsx
 // ...
 export default async function InvoicesTable({
   query,
