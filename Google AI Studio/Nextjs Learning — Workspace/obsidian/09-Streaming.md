@@ -476,7 +476,7 @@ _အဆင့်လိုက် ပေါ်လာတဲ့ (staggered)_ ပု�
 
 /app/dashboard/(overview)/page.tsx
 
-```
+```tsx
 import CardWrapper from '@/app/ui/dashboard/cards';
 // ...
 import {
@@ -506,7 +506,7 @@ export default async function Page() {
 
 /app/ui/dashboard/cards.tsx
 
-```
+```tsx
 // ...
 import { fetchCardData } from '@/app/lib/data';
  
