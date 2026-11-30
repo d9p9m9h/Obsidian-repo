@@ -513,7 +513,7 @@ Searching... Delba
 
 Terminal
 
-```
+```bash
 pnpm i use-debounce
 ```
 
@@ -521,7 +521,7 @@ pnpm i use-debounce
 
 /app/ui/search.tsx
 
-```
+```tsx
 // ...
 import { useDebouncedCallback } from 'use-debounce';
  
@@ -545,7 +545,7 @@ const handleSearch = useDebouncedCallback((term) => {
 
 Dev Tools Console
 
-```
+```tsx
 Searching... Delba
 ```
 
@@ -614,7 +614,7 @@ SEO optimization အတွက် ကူညီပေးတယ်
 
 /app/dashboard/invoices/page.tsx
 
-```
+```tsx
 // ...
 import { fetchInvoicesPages } from '@/app/lib/data';
  
@@ -643,7 +643,7 @@ export default async function Page(
 
 /app/dashboard/invoices/page.tsx
 
-```
+```tsx
 // ...
  
 export default async function Page(props: {
