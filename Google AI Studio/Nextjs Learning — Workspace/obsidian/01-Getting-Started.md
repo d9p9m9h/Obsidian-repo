@@ -59,7 +59,7 @@ Install လုပ်ပြီးတဲ့နောက် project ကို code 
 
 Terminal
 
-```
+```bash
 cd nextjs-dashboard
 ```
 
@@ -139,7 +139,7 @@ User interface တွေကို တည်ဆောက်တဲ့အခါ ယ
 
 /app/lib/placeholder-data.ts
 
-```
+```ts
 const invoices = [
   {
     customer_id: customers[0].id,
