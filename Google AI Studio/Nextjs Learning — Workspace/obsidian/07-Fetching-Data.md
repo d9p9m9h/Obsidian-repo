@@ -573,7 +573,7 @@ JavaScript မှာ promise တွေအားလုံးကို တစ်�
 
 /app/lib/data.ts
 
-```
+```ts
 export async function fetchCardData() {
   try {
     const invoiceCountPromise = sql`SELECT COUNT(*) FROM invoices`;

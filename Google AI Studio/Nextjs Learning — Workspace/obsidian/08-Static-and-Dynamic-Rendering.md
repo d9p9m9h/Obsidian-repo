@@ -137,7 +137,7 @@ Cookie တွေနဲ့ URL search params
 
 /app/lib/data.ts
 
-```
+```ts
 export async function fetchRevenue() {
   try {
     // We artificially delay a response for demo purposes.
@@ -159,7 +159,7 @@ export async function fetchRevenue() {
 
 အခု tab အသစ်တစ်ခုမှာ [http://localhost:3000/dashboard/](http://localhost:3000/dashboard/) ကို ဖွင့်ကြည့်ပြီး page load လုပ်ချိန် ဘယ်လောက် ပိုကြာသွားသလဲ သတိထားကြည့်ပါ။ Terminal ထဲမှာလည်း အောက်ပါ message တွေကို မြင်ရပါလိမ့်မယ်:
 
-```
+```ts
 Fetching revenue data...
 Data fetch completed after 3 seconds.
 ```
