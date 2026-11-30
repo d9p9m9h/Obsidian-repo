@@ -197,7 +197,7 @@ D
 
 `/app/ui/home.module.css`
 
-```
+```css
 /* /app/ui/home.module.css */
 .shape {
   height: 0;
@@ -212,7 +212,7 @@ D
 
 `/app/page.tsx`
 
-```
+```tsx
 // /app/page.tsx (CSS modules)
 import AcmeLogo from '@/app/ui/acme-logo';
 import { ArrowRightIcon } from '@heroicons/react/24/outline';
