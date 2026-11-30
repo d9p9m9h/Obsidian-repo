@@ -92,7 +92,7 @@ D
 
 /app/ui/fonts.ts
 
-```
+```ts
 import { Inter } from 'next/font/google';
  
 export const inter = Inter({ subsets: ['latin'] });
@@ -102,7 +102,7 @@ export const inter = Inter({ subsets: ['latin'] });
 
 /app/layout.tsx
 
-```
+```tsx
 import '@/app/ui/global.css';
 import { inter } from '@/app/ui/fonts';
  
