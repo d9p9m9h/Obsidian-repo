@@ -220,7 +220,7 @@ Database schema ကို ချက်ချင်းလက်ငင်း ပ�
 
 /app/dashboard/page.tsx
 
-```
+```tsx
 import { Card } from '@/app/ui/dashboard/cards';
 import RevenueChart from '@/app/ui/dashboard/revenue-chart';
 import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
@@ -279,7 +279,7 @@ export default async function Page() {
 
 /app/dashboard/page.tsx
 
-```
+```tsx
 import { Card } from '@/app/ui/dashboard/cards';
 import RevenueChart from '@/app/ui/dashboard/revenue-chart';
 import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
@@ -330,7 +330,7 @@ export default async function Page() {
 
 /app/lib/data.ts
 
-```
+```ts
 // Fetch the last 5 invoices, sorted by date
 const data = await sql<LatestInvoiceRaw[]>`
   SELECT invoices.amount, customers.name, customers.image_url, customers.email
@@ -344,7 +344,7 @@ Page ထဲမှာ `fetchLatestInvoices` function ကို import လုပ�
 
 /app/dashboard/page.tsx
 
-```
+```tsx
 import { Card } from '@/app/ui/dashboard/cards';
 import RevenueChart from '@/app/ui/dashboard/revenue-chart';
 import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
@@ -394,7 +394,7 @@ Localhost ကို ဝင်ကြည့်လိုက်ရင် database �
 
 တစ်ဖန် ငွေတောင်းခံလွှာတွေနဲ့ ဖောက်သည်တွေအားလုံးကို fetch လုပ်ပြီး data ကို JavaScript သုံးကာ ကိုင်တွယ်ပြုပြင်ချင်စိတ် ဖြစ်မိနိုင်ပါတယ်။ ဥပမာ- ငွေတောင်းခံလွှာနဲ့ ဖောက်သည် စုစုပေါင်း အရေအတွက်ကို ရဖို့ `Array.length` ကို သုံးနိုင်ပါတယ်-
 
-```
+```ts
 const totalInvoices = allInvoices.length;
 const totalCustomers = allCustomers.length;
 ```
