@@ -16,7 +16,7 @@ status: draft
 
 Terminal
 
-```
+```bash
 npm install -g pnpm
 ```
 
@@ -24,7 +24,7 @@ Next.js app တစ်ခု ဖန်တီးဖို့အတွက် termin
 
 Terminal
 
-```
+```bash
 npx create-next-app@latest nextjs-dashboard --example "https://github.com/vercel/next-learn/tree/main/dashboard/starter-example" --use-pnpm
 ```
 

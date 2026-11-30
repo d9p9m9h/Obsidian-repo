@@ -159,7 +159,7 @@ URL params တွေနဲ့ ရှာဖွေမှုကို တည်ဆ�
 
 /app/ui/search.tsx
 
-```
+```tsx
 'use client';
  
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
