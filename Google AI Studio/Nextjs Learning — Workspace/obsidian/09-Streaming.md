@@ -308,7 +308,7 @@ export default async function Page() {
 
 /app/ui/dashboard/revenue-chart.tsx
 
-```
+```tsx
 import { generateYAxis } from '@/app/lib/utils';
 import { CalendarIcon } from '@heroicons/react/24/outline';
 import { lusitana } from '@/app/ui/fonts';
@@ -369,7 +369,7 @@ export default async function RevenueChart() { // Make component async, remove t
 >
 > /app/dashboard/(overview)/page.tsx
 >
-> ```
+> ```tsx
 > import { Card } from '@/app/ui/dashboard/cards';
 > import RevenueChart from '@/app/ui/dashboard/revenue-chart';
 > import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
