@@ -504,7 +504,7 @@ Import လုပ်ဖို့ လိုအပ်မယ့် function နာ�
 
 /app/dashboard/page.tsx
 
-```
+```tsx
 const revenue = await fetchRevenue();
 const latestInvoices = await fetchLatestInvoices(); // wait for fetchRevenue() to finish
 const {
