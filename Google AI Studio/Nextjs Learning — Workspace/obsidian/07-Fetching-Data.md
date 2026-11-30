@@ -403,7 +403,7 @@ const totalCustomers = allCustomers.length;
 
 /app/lib/data.ts
 
-```
+```ts
 const invoiceCountPromise = sql`SELECT COUNT(*) FROM invoices`;
 const customerCountPromise = sql`SELECT COUNT(*) FROM customers`;
 ```
@@ -419,7 +419,7 @@ Import လုပ်ဖို့ လိုအပ်မယ့် function နာ�
 > [!tip]- အဖြေကြည့်ရန် (Solution)
 > /app/dashboard/page.tsx
 >
-> ```
+> ```tsx
 > import { Card } from '@/app/ui/dashboard/cards';
 > import RevenueChart from '@/app/ui/dashboard/revenue-chart';
 > import LatestInvoices from '@/app/ui/dashboard/latest-invoices';
