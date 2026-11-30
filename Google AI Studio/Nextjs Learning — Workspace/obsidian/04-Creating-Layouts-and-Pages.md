@@ -226,7 +226,7 @@ Next.js မှာ layout တွေ သုံးခြင်းရဲ့ အာ�
 
 /app/layout.tsx
 
-```tz
+```tsx
 import '@/app/ui/global.css';
 import { inter } from '@/app/ui/fonts';
  
