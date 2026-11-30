@@ -186,7 +186,7 @@ TypeScript ကို မသိသေးရင်လည်း ကိစ္စမ�
 
 /app/lib/definitions.ts
 
-```
+```ts
 export type Invoice = {
   id: string;
   customer_id: string;
@@ -231,7 +231,7 @@ Project ရဲ့ package တွေကို install လုပ်ဖို့ `p
 
 Terminal
 
-```
+```bash
 pnpm i
 ```
 
