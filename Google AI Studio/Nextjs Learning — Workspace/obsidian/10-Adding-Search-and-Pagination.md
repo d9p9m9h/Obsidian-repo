@@ -681,7 +681,7 @@ export default async function Page(props: {
 
 /app/ui/invoices/pagination.tsx
 
-```
+```tsx
 'use client';
  
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
@@ -703,7 +703,7 @@ export default function Pagination({ totalPages }: { totalPages: number }) {
 
 /app/ui/invoices/pagination.tsx
 
-```
+```tsx
 'use client';
  
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
