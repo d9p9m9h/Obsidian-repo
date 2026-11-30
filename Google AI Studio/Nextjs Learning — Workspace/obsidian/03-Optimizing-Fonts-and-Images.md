@@ -197,7 +197,7 @@ Application ထဲက သတ်မှတ်ထားတဲ့ element တွေ�
 
 /app/page.tsx
 
-```
+```tsx
 // ...
  
 export default function Page() {
