@@ -114,66 +114,39 @@ SEO course စတင်တဲ့အခါ scraper ရလဒ်ရဲ့ ပထ�
 ---
 # FIXED & UPDATE (CHATGPT)
 
-အခု Next.js ရဲ့ လက်ရှိ SEO Course ကို စစ်ကြည့်ပြီးပြီ။ ပြဿနာက Script ရဲ့ Chapter link ရှာဖွေတဲ့ logic နဲ့ Next.js Learn ရဲ့ navigation ပုံစံ မကိုက်တာ ဖြစ်နိုင်ခြေများပါတယ်။
+ဟုတ်တယ်။ Code ကို ပြန်ပြင်ဖို့ လိုပါတယ်။
 
-အဓိကတွေ့ရှိချက်က Next.js SEO Course မှာ Chapter အားလုံးရဲ့ URL တွေကို Course Overview တစ်ခုတည်းမှာ စုမထားပါဘူး။
+အရင်က ပေးခဲ့တဲ့ Code နှစ်ခုစလုံးက မင်းရဲ့ လိုအပ်ချက်နဲ့ မကိုက်သေးပါဘူး။
 
-ဥပမာ -
+အခုလုပ်ရမယ့်အရာက -
 
-* Course Overview → `Start Chapter 1`
+* `scrape-course.mjs` ကို Single-Chapter Scraper အဖြစ် ပြောင်းမယ်။
 
-* Chapter 1 → `Start Chapter 2`
+* URL တစ်ခုထည့်ရင် အဲဒီ Page တစ်ခုတည်းကိုပဲ သိမ်းမယ်။
 
-* Chapter 2 → `Start Chapter 3`
+* Chapter navigation ကို လုံးဝ မလိုက်တော့ဘူး။
 
-ဒီပုံစံနဲ့ နောက် Chapter ကို တစ်ဆင့်ချင်း သွားရတာပါ။ Next.js +2
+* Markdown, HTML, Screenshot နဲ့ Local Images တွေ သိမ်းမယ်။
 
-ဒါကြောင့် မူလ Script ရဲ့ ဒီအပိုင်းက အဓိကပြဿနာပါ။
+အရင် Script ထဲက npm packages (`playwright`, `turndown`) တွေကို ပြန် install လုပ်စရာမလိုပါဘူး။
 
-```js
-const PREFIX = COURSE_INDEX.replace(/\/$/, "") + "/";
-```
+### အသုံးပြုမယ့် Code အသစ်
 
-ပြီးတော့...
+ဒီအောက်က Code နဲ့ `scrape-course.mjs` ကို အစားထိုးပါ။
 
-```js
-.filter((h) => h.startsWith(prefix))
-```
-
-Chapter 2 URL ကို `COURSE_INDEX` အဖြစ် ပေးလိုက်ရင် `PREFIX` က Chapter 2 ရဲ့ URL ကိုပဲ အခြေခံသွားပါတယ်။ ဒါပေမဲ့ Chapter 3 က Chapter 2 ရဲ့ URL အောက်မှာ မရှိဘဲ တူညီတဲ့ `/learn/seo/` အောက်က sibling URL ဖြစ်နေပါတယ်။
-
-ဒါ့အပြင် Course Overview ကိုပဲ စစ်ရင်လည်း Chapter 1 link တစ်ခုသာ ရှာတွေ့နိုင်ပါတယ်။ အဲဒီအတွက် URL တွေကို တစ်ခါတည်းစုတဲ့နည်းအစား Chapter တစ်ခုပြီးတိုင်း `Start Chapter N` link ကို လိုက်သွားတဲ့နည်း ပြောင်းသင့်ပါတယ်။
-
-### ပြင်ဆင်ထားတဲ့ Script
-
-မူလ `scrape-course.mjs` ကို အောက်က Version နဲ့ အစားထိုးဖို့ အကြံပြုပါတယ်။ ဒီ Version က Chapter 1 ကနေစပြီး နောက် Chapter link ကို တစ်ခုချင်း လိုက်ရှာသွားပါလိမ့်မယ်။
-
-```javascript
+`````javascript
 
 import { chromium } from "playwright";
 import TurndownService from "turndown";
-import fs from "node:fs";
+import fs from "node:fs/promises";
 import path from "node:path";
 
-const COURSE_INDEX = process.argv[2];
-const OUT = process.argv[3] ?? "chapters";
+const TARGET_URL = process.argv[2];
+const OUTPUT_ROOT = process.argv[3] ?? "archive";
 
-// ပထမဆုံး 3 Chapters ကိုပဲ စမ်းသပ်မယ်။
-const MAX_CHAPTERS = 3;
-
-if (!COURSE_INDEX) {
-  throw new Error(
-    "Please provide the course overview URL."
-  );
+if (!TARGET_URL) {
+  throw new Error("Please provide a chapter URL.");
 }
-
-const indexUrl = new URL(COURSE_INDEX);
-
-// Course overview ရဲ့ URL prefix
-const COURSE_PREFIX =
-  `${indexUrl.origin}${indexUrl.pathname.replace(/\/+$/, "")}/`;
-
-fs.mkdirSync(OUT, { recursive: true });
 
 const td = new TurndownService({
   headingStyle: "atx",
@@ -181,12 +154,24 @@ const td = new TurndownService({
   bulletListMarker: "-",
 });
 
-td.addRule("emptyAnchor", {
+// Preserve code blocks and language labels.
+td.addRule("codeBlocks", {
   filter: (node) =>
-    node.nodeName === "A" && !node.textContent.trim(),
-  replacement: () => "",
+    node.nodeName === "PRE" && node.querySelector("code"),
+  replacement: (_content, node) => {
+    const code = node.querySelector("code");
+    const language = [...code.classList]
+      .find((name) => name.startsWith("language-"))
+      ?.replace("language-", "") ?? "";
+
+    const value = code.textContent.replace(/\n$/, "");
+    const fence = value.includes("```") ? "````" : "```";
+
+    return `\n\n${fence}${language}\n${value}\n${fence}\n\n`;
+  },
 });
 
+// Preserve solution sections.
 td.addRule("details", {
   filter: "details",
   replacement: (_content, node) => {
@@ -199,186 +184,246 @@ td.addRule("details", {
     const body = td.turndown(clone.innerHTML).trim();
 
     if (/solution|answer/i.test(summary)) {
-      return `
-
-**\`[SOLUTION-START]\`**
-
-${body}
-
-**\`[SOLUTION-END]\`**
-
-`;
+      return `\n\n**[SOLUTION-START]**\n\n${body}\n\n**[SOLUTION-END]**\n\n`;
     }
 
-    return `
-
-**${summary}**
-
-${body}
-
-`;
+    return `\n\n**${summary}**\n\n${body}\n\n`;
   },
 });
 
 const browser = await chromium.launch();
 
 try {
-  const page = await browser.newPage();
-
-  // Course overview ကိုဖွင့်မယ်။
-  await page.goto(COURSE_INDEX, {
-    waitUntil: "domcontentloaded",
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
   });
 
-  // Start Chapter 1 ကို ရှာမယ်။
-  let currentUrl = await page.evaluate(() => {
-    const links = [...document.querySelectorAll("a[href]")];
+  const page = await context.newPage();
 
-    const firstChapter = links.find((a) =>
-      /^Start Chapter 1$/i.test(
-        a.textContent.replace(/\s+/g, " ").trim()
+  // Open ONLY the supplied URL.
+  await page.goto(TARGET_URL, {
+    waitUntil: "domcontentloaded",
+    timeout: 60000,
+  });
+
+  await page.locator("h1").first().waitFor({
+    state: "visible",
+    timeout: 20000,
+  });
+
+  // Expand solutions and load lazy images.
+  await page.evaluate(async () => {
+    document.querySelectorAll("main details").forEach((d) => {
+      d.open = true;
+    });
+
+    const main = document.querySelector("main") ?? document.body;
+
+    const buttons = [...main.querySelectorAll("button, [role='button']")];
+
+    buttons
+      .filter((button) =>
+        /^(show|view|reveal)\s+(solution|answer)/i.test(
+          (button.innerText || button.getAttribute("aria-label") || "").trim()
+        )
+      )
+      .forEach((button) => button.click());
+
+    const height = document.documentElement.scrollHeight;
+
+    for (let y = 0; y < height; y += window.innerHeight) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 150));
+    }
+
+    window.scrollTo(0, 0);
+
+    await Promise.all(
+      [...document.querySelectorAll("main img")].map((img) =>
+        img.decode().catch(() => {})
       )
     );
-
-    return firstChapter?.href ?? null;
   });
 
-  if (!currentUrl || !currentUrl.startsWith(COURSE_PREFIX)) {
-    throw new Error(
-      "Start Chapter 1 link not found. Check the course overview URL."
-    );
-  }
+  await page.waitForTimeout(800);
 
-  const visited = new Set();
-  let count = 0;
+  // Extract only the chapter's main content.
+  const data = await page.evaluate(() => {
+    const main = document.querySelector("main") ?? document.body;
+    const clone = main.cloneNode(true);
 
-  while (currentUrl && count < MAX_CHAPTERS) {
-    if (visited.has(currentUrl)) {
-      throw new Error("Duplicate chapter URL detected.");
-    }
+    const originalImages = [...main.querySelectorAll("img")];
+    const clonedImages = [...clone.querySelectorAll("img")];
 
-    visited.add(currentUrl);
+    const imageUrls = [];
 
-    await page.goto(currentUrl, {
-      waitUntil: "domcontentloaded",
+    clonedImages.forEach((img, index) => {
+      const original = originalImages[index];
+      const src = original.currentSrc || original.src;
+
+      if (src && src.startsWith("http")) {
+        img.setAttribute("src", src);
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        imageUrls.push(src);
+      }
     });
 
-    await page.locator("main h1").waitFor({
-      state: "visible",
-      timeout: 15000,
+    clone.querySelectorAll("picture source").forEach((source) => {
+      source.remove();
     });
 
-    const data = await page.evaluate(() => {
-      const main = document.querySelector("main") ?? document.body;
-
-      const title =
+    return {
+      title:
         main.querySelector("h1")?.textContent.trim() ??
-        document.title;
+        document.title,
+      html: clone.outerHTML,
+      imageUrls: [...new Set(imageUrls)],
+      stylesheets: [
+        ...document.querySelectorAll('link[rel="stylesheet"]'),
+      ].map((link) => link.href),
+    };
+  });
 
-      // Expand HTML details elements.
-      main.querySelectorAll("details").forEach((d) => {
-        d.open = true;
+  const safeTitle = data.title
+    .replace(/[\\/:*?"<>|]/g, "")
+    .trim() || "Chapter";
+
+  const chapterDir = path.resolve(OUTPUT_ROOT, safeTitle);
+  const assetsDir = path.join(chapterDir, "assets");
+
+  await fs.mkdir(assetsDir, { recursive: true });
+
+  let html = data.html;
+
+  // Download images and replace their URLs with local paths.
+  for (let i = 0; i < data.imageUrls.length; i++) {
+    const imageUrl = data.imageUrls[i];
+
+    try {
+      const response = await context.request.get(imageUrl, {
+        timeout: 30000,
       });
 
-      // Convert image paths to absolute URLs.
-      main.querySelectorAll("img").forEach((img) => {
-        img.setAttribute("src", img.src);
-      });
+      if (!response.ok()) {
+        throw new Error(`HTTP ${response.status()}`);
+      }
 
-      const text = main.innerText || main.textContent || "";
+      const contentType =
+        response.headers()["content-type"]?.split(";")[0] ?? "";
 
-      const chapterMatch = text.match(
-        /You've Completed Chapter\s+(\d+)/i
+      const typeExtensions = {
+        "image/jpeg": ".jpg",
+        "image/png": ".png",
+        "image/webp": ".webp",
+        "image/svg+xml": ".svg",
+        "image/gif": ".gif",
+        "image/avif": ".avif",
+      };
+
+      const urlExtension = path.extname(
+        new URL(imageUrl).pathname
       );
 
-      const nextLink = [...main.querySelectorAll("a[href]")]
-        .find((a) =>
-          /^Start Chapter\s+\d+$/i.test(
-            a.textContent.replace(/\s+/g, " ").trim()
-          )
-        );
+      const extension =
+        typeExtensions[contentType] || urlExtension || ".img";
 
-      return {
-        title,
-        html: main.innerHTML,
-        chapterNumber: Number(chapterMatch?.[1] ?? 0),
-        nextUrl: nextLink?.href ?? null,
-      };
-    });
+      const filename =
+        `image-${String(i + 1).padStart(2, "0")}${extension}`;
 
-    count++;
+      await fs.writeFile(
+        path.join(assetsDir, filename),
+        await response.body()
+      );
 
-    const chapterNumber = data.chapterNumber || count;
-    const nn = String(chapterNumber).padStart(2, "0");
+      const localPath = `assets/${filename}`;
+      html = html.replaceAll(imageUrl, localPath);
 
-    const safeTitle = data.title
-      .replace(/[\\/:*?"<>|]/g, "")
-      .trim();
-
-    const md = td
-      .turndown(data.html)
-      .replace(/\n{3,}/g, "\n\n")
-      .trim();
-
-    const file = path.join(
-      OUT,
-      `${nn} ${safeTitle}.md`
-    );
-
-    fs.writeFileSync(
-      file,
-      `[Chapter ${chapterNumber}](${currentUrl})\n\n# ${data.title}\n\n${md}\n`,
-      "utf8"
-    );
-
-    console.log(`✔ Chapter ${chapterNumber}: ${data.title}`);
-    console.log(`  Saved: ${file}`);
-
-    // နောက် Chapter ကို ဆက်သွားမယ်။
-    currentUrl =
-      data.nextUrl && data.nextUrl.startsWith(COURSE_PREFIX)
-        ? data.nextUrl
-        : null;
-
-    if (currentUrl && count < MAX_CHAPTERS) {
-      await page.waitForTimeout(1500);
+      console.log(`✔ Image saved: ${filename}`);
+    } catch (error) {
+      console.warn(`⚠ Image download failed: ${imageUrl}`);
+      console.warn(error.message);
     }
   }
 
-  console.log(`\nDone! Scraped ${count} chapters.`);
+  // Convert chapter HTML to Markdown.
+  const markdown = td
+    .turndown(html)
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  const markdownContent = [
+    `Source: ${TARGET_URL}`,
+    "",
+    `# ${data.title}`,
+    "",
+    markdown,
+    "",
+  ].join("\n");
+
+  await fs.writeFile(
+    path.join(chapterDir, `${safeTitle}.md`),
+    markdownContent,
+    "utf8"
+  );
+
+  // Save extracted HTML and original stylesheet references.
+  const escapeAttribute = (value) =>
+    value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+
+  const styleLinks = data.stylesheets
+    .map((url) =>
+      `<link rel="stylesheet" href="${escapeAttribute(url)}">`
+    )
+    .join("\n");
+
+  const htmlDocument = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${data.title}</title>
+${styleLinks}
+</head>
+<body>
+${html}
+</body>
+</html>`;
+
+  await fs.writeFile(
+    path.join(chapterDir, `${safeTitle}.html`),
+    htmlDocument,
+    "utf8"
+  );
+
+  // Save a visual reference of the rendered chapter.
+  await page.screenshot({
+    path: path.join(chapterDir, `${safeTitle}.png`),
+    fullPage: true,
+  });
+
+  console.log("\n----------------------------");
+  console.log("Chapter archived successfully!");
+  console.log(`Title: ${data.title}`);
+  console.log(`Output: ${chapterDir}`);
+  console.log("----------------------------");
+
 } finally {
   await browser.close();
 }
+`````
+
+မှတ်ချက်: `.png` က မူရင်းမြင်ကွင်းကို ထိန်းသိမ်းပေးပြီး `.html` က DOM structure ကို သိမ်းပေးတာပါ။ CSS references တွေက မူရင်း website ကို ပြန်ချိတ်ထားတာဖြစ်လို့ HTML ကို offline မှာ pixel-perfect ပြန်ဖွင့်နိုင်မယ်လို့တော့ အာမမခံနိုင်ပါဘူး။ Markdown ထဲက code နဲ့ ပုံတွေကိုလည်း စမ်းသပ်ပြီး တိုက်စစ်ဖို့ လိုပါတယ်။
+
+### အခု စမ်းသပ်ရန်
+
+Code အစားထိုးပြီးရင် ဒီလို Run ပါ။
+
+```powershell
+node scrape-course.mjs "https://nextjs.org/learn/seo/introduction-to-seo" "../Course/chapters"
 ```
 
-### အခု လုပ်ရမယ့်အဆင့်
+ဒီတစ်ခါ Chapter တစ်ခုတည်းပဲ သိမ်းမှာပါ။
 
-အဆင့် ၁ — Script ကို အစားထိုးပါ။
+အခု မင်းရဲ့ ပထမဆုံးလုပ်ရမယ့်အလုပ်က `scrape-course.mjs` ကို အပေါ်က Code နဲ့ အစားထိုးပြီး Save လုပ်တာပါ။ ပြီးရင် Run လုပ်ပြီး Output ကို အတူစစ်ကြမယ်။
 
-`MAX_CHAPTERS = 3` ကို အခုအချိန်မှာ မပြောင်းပါနဲ့။ ပထမဆုံး Chapter 3 ခုကိုပဲ စမ်းသပ်ကြည့်မယ်။
-
-အဆင့် ၂ — Run ပါ။
-
-PowerShell သို့မဟုတ် Terminal မှာ Course Overview URL ကိုပဲ ထည့်ပါ။
-
-```bash
-node scrape-course.mjs https://nextjs.org/learn/seo ../Course/chapters
-```
-
-<badge color="success">မျှော်မှန်းထားတဲ့ Output</badge>
-
-```text
-✔ Chapter 1: Why is SEO so important?
-✔ Chapter 2: Search Systems
-✔ Chapter 3: What are Web Crawlers?
-
-Done! Scraped 3 chapters.
-```
-
-အဆင့် ၃ — ရလဒ်စစ်ပါ။
-
-`chapters/` ထဲမှာ Markdown file ၃ ခု ထွက်လာသင့်ပါတယ်။ Chapter တစ်ခုချင်းစီမှာ Content အပြည့်အစုံပါမပါ၊ အထူးသဖြင့် Solution တွေ ပါမပါ စစ်ရပါမယ်။
-
-> နောက်ထပ် သတိထားရမှာက `details` HTML element တွေကိုသာ ဒီ Script က အလိုအလျောက် expand လုပ်ထားတာပါ။ Next.js က Solution တွေကို အခြား React component နဲ့ render လုပ်ထားရင် သီးခြားစစ်ဆေးဖို့ လိုပါသေးတယ်။
-
-အရင်ဆုံး ဒီ Version ကို Run ကြည့်ပါ။ Error ထပ်တက်ရင် Terminal မှာ ရလာတဲ့ Output အပြည့်အစုံနဲ့ သင်အသုံးပြုခဲ့တဲ့ command ကို ပို့ပေးပါ။ အဲဒီအပေါ်မူတည်ပြီး နောက်အဆင့်ကို ဆက်ပြင်ကြမယ်။
