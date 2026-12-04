@@ -4,7 +4,7 @@ title: Creating Layouts and Pages
 title_my: Layout တွေနဲ့ Page တွေ ဖန်တီးခြင်း
 source: https://nextjs.org/learn/dashboard-app/creating-layouts-and-pages
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.5"
 ---
 [အခန်း 04](https://nextjs.org/learn/dashboard-app/creating-layouts-and-pages)

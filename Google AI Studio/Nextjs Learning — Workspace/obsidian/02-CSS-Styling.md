@@ -4,7 +4,7 @@ title: CSS Styling
 title_my: CSS ဖြင့် Styling ပြုလုပ်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/css-styling
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 02](https://nextjs.org/learn/dashboard-app/css-styling)
 

@@ -4,7 +4,7 @@ title: Navigating Between Pages
 title_my: Page တွေကြား ကူးပြောင်းခြင်း
 source: https://nextjs.org/learn/dashboard-app/navigating-between-pages
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.5"
 ---
 [အခန်း 05](https://nextjs.org/learn/dashboard-app/navigating-between-pages)

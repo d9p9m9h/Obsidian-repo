@@ -4,7 +4,7 @@ title: Adding Metadata
 title_my: Metadata ထည့်သွင်းခြင်း
 source: https://nextjs.org/learn/dashboard-app/adding-metadata
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.2"
 ---
 [အခန်း 15](https://nextjs.org/learn/dashboard-app/adding-metadata)

@@ -4,7 +4,7 @@ title: Fetching Data
 title_my: Data Fetch လုပ်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/fetching-data
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.6"
 ---
 [အခန်း 7](https://nextjs.org/learn/dashboard-app/fetching-data)

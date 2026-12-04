@@ -4,7 +4,7 @@ title: Improving Accessibility
 title_my: အသုံးပြုရလွယ်ကူမှုကို မြှင့်တင်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/improving-accessibility
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2"
 ---
 [အခန်း 13](https://nextjs.org/learn/dashboard-app/improving-accessibility)

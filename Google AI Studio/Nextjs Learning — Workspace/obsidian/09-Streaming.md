@@ -4,7 +4,7 @@ title: Streaming
 title_my: Streaming
 source: https://nextjs.org/learn/dashboard-app/streaming
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 09](https://nextjs.org/learn/dashboard-app/streaming)
 

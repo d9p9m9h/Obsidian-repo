@@ -4,7 +4,7 @@ title: Optimizing Fonts and Images
 title_my: Font နှင့် ပုံတွေကို Optimize လုပ်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/optimizing-fonts-images
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 03](https://nextjs.org/learn/dashboard-app/optimizing-fonts-images)
 

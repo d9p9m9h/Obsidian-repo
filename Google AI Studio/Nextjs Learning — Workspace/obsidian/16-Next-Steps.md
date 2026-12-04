@@ -4,7 +4,7 @@ title: Next Steps
 title_my: နောက်ထပ် ခြေလှမ်းများ
 source: https://nextjs.org/learn/dashboard-app/next-steps
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.3"
 ---
 [အခန်း 16](https://nextjs.org/learn/dashboard-app/next-steps)

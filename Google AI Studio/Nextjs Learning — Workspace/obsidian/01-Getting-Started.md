@@ -4,7 +4,7 @@ title: Getting Started
 title_my: စတင်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/getting-started#creating-a-new-project
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 1](https://nextjs.org/learn/dashboard-app/getting-started#creating-a-new-project)
 
