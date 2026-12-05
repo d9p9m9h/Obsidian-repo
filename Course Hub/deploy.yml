@@ -1,0 +1,65 @@
+# Temporary GitHub Pages deploy for Course Hub (static export).
+# Put this file at: .github/workflows/deploy.yml
+# One-time setup (repo Settings):
+#   1) Pages -> Build and deployment -> Source: "GitHub Actions"
+#   2) Environments -> github-pages -> Deployment branches: allow "side/spinoff" too
+#      (by default only the default branch may deploy)
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, side/spinoff]
+  workflow_dispatch: # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push replaces a running older one.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: "true" # switches next.config.ts to static export
+      BASE_PATH: /${{ github.event.repository.name }} # https://<user>.github.io/<repo>/
+      APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build static site
+        run: npm run build # writes ./out
+
+      - name: Disable Jekyll
+        run: touch out/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

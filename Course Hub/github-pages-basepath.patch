@@ -1,0 +1,106 @@
+diff --git a/next.config.ts b/next.config.ts
+index 0b6fc4a..5f29b6f 100644
+--- a/next.config.ts
++++ b/next.config.ts
+@@ -1,8 +1,21 @@
+ import type { NextConfig } from "next";
+ 
+-// Keep next.config.ts minimal and Vercel-compatible (no standalone or static export).
++// Vercel / local: plain Next.js build, no base path.
++// GitHub Pages: the workflow sets GITHUB_PAGES=true and BASE_PATH=/<repo-name>,
++// which switches on static export (Pages can only host static files).
++const isGitHubPages = process.env.GITHUB_PAGES === "true";
++const basePath = isGitHubPages ? (process.env.BASE_PATH ?? "") : "";
++
+ const nextConfig: NextConfig = {
+   reactStrictMode: true,
++  basePath,
++  // Exposed to client code so withBasePath() can read it (see src/lib/base-path.ts).
++  env: { NEXT_PUBLIC_BASE_PATH: basePath },
++  ...(isGitHubPages && {
++    output: "export" as const,
++    trailingSlash: true,
++    images: { unoptimized: true },
++  }),
+ };
+ 
+ export default nextConfig;
+diff --git a/src/components/layout/command-palette.tsx b/src/components/layout/command-palette.tsx
+index 952affa..d85ff7c 100644
+--- a/src/components/layout/command-palette.tsx
++++ b/src/components/layout/command-palette.tsx
+@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
+ import MiniSearch from "minisearch";
+ import { BookOpen, FileText, Hash, Search } from "lucide-react";
+ import { Button } from "@/components/ui/button";
++import { withBasePath } from "@/lib/base-path";
+ import {
+   Command,
+   CommandDialog,
+@@ -55,7 +56,7 @@ export function CommandPalette() {
+     setLoading(true);
+     setLoadError(null);
+ 
+-    fetch("/search-index.json")
++    fetch(withBasePath("/search-index.json"))
+       .then((res) => {
+         if (!res.ok) throw new Error("Failed to load search index");
+         return res.json() as Promise<SearchIndexDoc[]>;
+diff --git a/src/components/markdown/markdown-renderer.tsx b/src/components/markdown/markdown-renderer.tsx
+index afff026..a08a361 100644
+--- a/src/components/markdown/markdown-renderer.tsx
++++ b/src/components/markdown/markdown-renderer.tsx
+@@ -5,6 +5,7 @@ import { MarkdownAsync, type Components } from "react-markdown";
+ import rehypePrettyCode from "rehype-pretty-code";
+ import rehypeSlug from "rehype-slug";
+ import remarkGfm from "remark-gfm";
++import { withBasePath } from "@/lib/base-path";
+ import {
+   rawCodeTransformer,
+   rehypeCodeBlockMeta,
+@@ -61,7 +62,7 @@ export async function MarkdownRenderer({
+       // Course assets are referenced with absolute /course-assets/... paths and plain lazy-loaded <img>.
+       // eslint-disable-next-line @next/next/no-img-element
+       <img
+-        src={src}
++        src={typeof src === "string" ? withBasePath(src) : src}
+         alt={alt ?? ""}
+         loading="lazy"
+         decoding="async"
+diff --git a/src/components/markdown/mermaid-diagram.tsx b/src/components/markdown/mermaid-diagram.tsx
+index 253d55e..d4c807f 100644
+--- a/src/components/markdown/mermaid-diagram.tsx
++++ b/src/components/markdown/mermaid-diagram.tsx
+@@ -7,6 +7,7 @@ import { Code2, Workflow } from "lucide-react";
+ import { useTheme } from "next-themes";
+ import { Button } from "@/components/ui/button";
+ import { CopyCodeButton } from "./copy-code-button";
++import { withBasePath } from "@/lib/base-path";
+ 
+ interface MermaidDiagramProps {
+   code: string;
+@@ -53,7 +54,7 @@ function loadMermaid(): Promise<MermaidApi> {
+       }
+ 
+       const script = document.createElement("script");
+-      script.src = "/vendor/mermaid.min.js";
++      script.src = withBasePath("/vendor/mermaid.min.js");
+       script.async = true;
+       script.dataset.mermaidScript = "true";
+       script.onload = () => {
+diff --git a/src/lib/base-path.ts b/src/lib/base-path.ts
+new file mode 100644
+index 0000000..75693a7
+--- /dev/null
++++ b/src/lib/base-path.ts
+@@ -0,0 +1,10 @@
++// Prefixes a site-absolute path (like "/vendor/x.js") with the deployment base path.
++// Why: next/link and next/router add the base path by themselves, but plain <img src>,
++// fetch() and <script src> do not. The base path is empty on Vercel/local and
++// "/<repo-name>" on GitHub Pages (set in next.config.ts through the BASE_PATH env var).
++export function withBasePath(path: string): string {
++  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
++  // Leave external URLs, protocol-relative URLs and relative paths untouched.
++  if (!path.startsWith("/") || path.startsWith("//")) return path;
++  return `${basePath}${path}`;
++}
