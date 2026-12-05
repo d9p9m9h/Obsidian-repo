@@ -4,7 +4,7 @@ title: Adding Authentication
 title_my: Authentication ထည့်သွင်းခြင်း
 source: https://nextjs.org/learn/dashboard-app/adding-authentication
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.1"
 ---
 [အခန်း 14](https://nextjs.org/learn/dashboard-app/adding-authentication)

@@ -4,7 +4,7 @@ title: Static and Dynamic Rendering
 title_my: Static နဲ့ Dynamic Rendering
 source: https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 08](https://nextjs.org/learn/dashboard-app/static-and-dynamic-rendering)
 

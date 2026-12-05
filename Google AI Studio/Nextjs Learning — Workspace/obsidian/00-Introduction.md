@@ -4,7 +4,7 @@ title: App Router
 title_my: App Router
 source: https://nextjs.org/learn/dashboard-app
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 00](https://nextjs.org/learn/dashboard-app)
 

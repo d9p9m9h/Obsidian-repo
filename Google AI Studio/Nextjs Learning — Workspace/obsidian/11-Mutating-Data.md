@@ -4,7 +4,7 @@ title: Mutating Data
 title_my: Data ပြောင်းလဲပြင်ဆင်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/mutating-data
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 11](https://nextjs.org/learn/dashboard-app/mutating-data)
 

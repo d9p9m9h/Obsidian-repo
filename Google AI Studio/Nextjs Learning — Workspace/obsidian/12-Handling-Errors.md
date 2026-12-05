@@ -4,7 +4,7 @@ title: Handling Errors
 title_my: Error များကို ကိုင်တွယ်ဖြေရှင်းခြင်း
 source: https://nextjs.org/learn/dashboard-app/error-handling
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2"
 ---
 [အခန်း 12](https://nextjs.org/learn/dashboard-app/error-handling)

@@ -4,7 +4,7 @@ title: Setting Up Your Database
 title_my: Database ကို ပြင်ဆင်သတ်မှတ်ခြင်း
 source: https://nextjs.org/learn/dashboard-app/setting-up-your-database
 type: translation
-status: draft
+status: published
 glossary: "_glossary@2.5"
 ---
 [အခန်း 06](https://nextjs.org/learn/dashboard-app/setting-up-your-database)

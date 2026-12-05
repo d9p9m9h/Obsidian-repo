@@ -4,7 +4,7 @@ title: Adding Search and Pagination
 title_my: ရှာဖွေမှုနဲ့ စာမျက်နှာခွဲပြသမှု ထည့်သွင်းခြင်း
 source: https://nextjs.org/learn/dashboard-app/adding-search-and-pagination
 type: translation
-status: draft
+status: published
 ---
 [အခန်း 10](https://nextjs.org/learn/dashboard-app/adding-search-and-pagination)
 
