@@ -219,7 +219,10 @@ export default function Error({
 
 error တွေကို အဆင်ပြေချောမွေ့စွာ ကိုင်တွယ်ဖြေရှင်းနိုင်တဲ့ နောက်ထပ်နည်းလမ်းတစ်ခုကတော့ `notFound` function ကို အသုံးပြုခြင်း ဖြစ်ပါတယ်။ `error.tsx` က uncaught exception တွေကို ဖမ်းယူရာမှာ အသုံးဝင်ပေမဲ့ `notFound` ကိုတော့ မရှိတဲ့ resource တစ်ခုကို fetch လုပ်ဖို့ ကြိုးစားတဲ့အခါ အသုံးပြုနိုင်ပါတယ်။
 
-ဥပမာအနေနဲ့ [http://localhost:3000/dashboard/invoices/2e94d1ed-d220-449f-9f11-f0bbceed9645/edit](http://localhost:3000/dashboard/invoices/2e94d1ed-d220-449f-9f11-f0bbceed9645/edit) ကို ဝင်ကြည့်ပါ။
+ဥပမာအနေနဲ့ 
+> [http://localhost:3000/dashboard/invoices/2e94d1ed-d220-449f-9f11-f0bbceed9645/edit](http://localhost:3000/dashboard/invoices/2e94d1ed-d220-449f-9f11-f0bbceed9645/edit)
+
+ကို ဝင်ကြည့်ပါ။
 
 ဒါက database ထဲမှာ မရှိတဲ့ UUID အတုတစ်ခု ဖြစ်ပါတယ်။
 
