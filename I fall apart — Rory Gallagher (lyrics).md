@@ -1,64 +1,59 @@
-Ooh, I fall apart  
-Ooh, yeah  
-Hmm-hmm, yeah
+# I fall apart — Rory Gallagher
 
-She told me that I'm not enough (yeah)  
-And she left me with a broken heart (yeah)  
-She fooled me twice, and it's all my fault (yeah)  
-She cut too deep, now she left me scarred (yeah)  
-Now there's so many thoughts goin' through my brain (yeah)  
-And now I'm takin' these shots like it's Novocaine, yeah
+> ***Like a cat that's playing with a ball of twine*** 
+> ***That you call my heart***
 
-Ooh, I fall apart, down to my core  
-Ooh, I fall apart, down to my core  
-Ooh, didn't it know before  
-Surprised when you caught me off guard  
-All this damn jewelry I bought  
-You was my shorty, I thought
+> ***Oh, but, baby, is it so hard***  
+> ***To tell the two apart?***
 
-Never caught a feelin' this hard  
-Harder than the liquor I pour  
-Tell me you don't want me no more  
-But I can't let go, everybody told me so
+> ***And so slowly you unwind me***  
+> ***Till I fall apart***
 
-Feelin' like I sold my soul  
-Devil in the form of a whore  
-Devil in the form of a whore  
-You said that-, no, you said that-  
-No, you said we'd be together, oh
+---
 
-Ooh, I fall apart, down to my core  
-Ooh, I fall apart, down to my core  
-Ooh, didn't it know before  
-Surprised when you caught me off guard  
-All this damn jewelry I bought  
-You was my shorty, I thought
+> ***I'm only living for the hour***  
+> ***That I see your face***  
 
-Ice keep pourin', and the drink keep flowin'  
-Try to brush it off, but it keep on goin'  
-Covered in scars and I can't help showin'  
-Whippin' in the foreign and the tears keep rollin'  
-Ice keep droppin', and the drink keep flowin'  
-Try to brush it off, but it keep on goin'  
-All these scars, can't help from showin'  
-Whippin' in the foreign and the tears keep rollin', yeah
+> ***When that happens, I don't***  
+> ***Want to be no other place***  
 
-Ooh, I fall apart, down to my core  
-Ooh, I fall apart, down to my core  
-Ooh, didn't know it before  
-Surprised when you caught me off guard  
-All this damn jewelry I bought  
-You was my shorty, I thought
+> ***Till the end of time***  
+> ***You'll be on my mind***
 
-Ay, ay  
-Is you  
-Ay, ay  
-Ay, ay  
-Is you  
-Ay, ay
+---
 
-Source: [Musixmatch](https://www.musixmatch.com/pro/)
+> ***I don't mind waiting for your love***  
+> ***For time I've got plenty of***  
 
-Songwriters: Carlo Montagnese / Austin Richard Post / William Thomas Walsh
+> ***Rain or shine - please, bring out your love***  
+> ***Make it shine like the stars above***
 
-I Fall Apart lyrics © Emi April Music Inc., Sony/atv Ballad, Songs Of Hear The Art, Nyankingmusic, Posty Publishing, Wmmw Publishing, Universal Music Works
+---
+
+> ***I'm only living for the moment***  
+> ***When I hear your voice***  
+
+> ***Oh, I'm waiting***  
+> ***I don't have any choice***  
+
+> ***And the day is long***  
+> ***So won't you come where you should be?***
+
+---
+
+> ***Like a cat that's playing with a ball of twine***
+> ***That you call my heart***  
+
+> ***Oh, but, baby, is it so hard***  
+> ***To tell the two apart?***  
+
+> ***And so slowly you unwind me***  
+> ***Till I fall apart***
+
+---
+
+Source: [LyricFind](https://lyrics.lyricfind.com/)
+
+Songwriters: Rory Gallagher
+
+I Fall Apart lyrics © BMG Rights Management
