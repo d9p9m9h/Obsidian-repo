@@ -15,10 +15,12 @@
 > > ***That I see your face***  
 > 
 > > ***When that happens, I don't***  
-> > ***Want to be no other place***  
+> > ***Wanna be no other place***  
 > 
 > > ***Till the end of time***  
 > > ***You'll be on my mind***
+---
+> $$Guitar Solo$$
 ---
 > [! Bridge]
 > > ***I don't mind waiting for your love***  
