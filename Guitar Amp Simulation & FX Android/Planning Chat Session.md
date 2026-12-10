@@ -78,3 +78,26 @@ Project memory က Claude က အလိုအလျောက် အကျဉ်�
 ```
 
 နောက်တစ်ဆင့်မှာ `04_prompt-playbook.md` နဲ့ `03_aistudio-system-instructions.md` ကို လုပ်ပေးပါမယ်။ Obsidian အတွက်ဆိုရင် frontmatter (tags, status) ထည့်ပေးရမလား၊ ရိုးရိုး Markdown ပဲလား ပြောပါ။
+
+---
+ရိုးရိုး Markdown နဲ့ ဖိုင် ၂ ခု ထုတ်ပေးပြီးပါပြီ: `03_aistudio-system-instructions.md` နဲ့ `04_prompt-playbook.md`။
+
+**03 မှာ ပါတာ**
+- AI Studio ထဲ ဘယ်လိုထည့်မလဲဆိုတဲ့ အဆင့်များ
+- Full version နဲ့ Compact version (character limit ကန့်သတ်ရင်သုံးဖို့)
+- Instructions ကို AI က လိုက်နာမလိုက်နာ စစ်တဲ့ verification prompt
+- Version ပြောင်းမှတ်ဖို့ change log
+
+**04 မှာ ပါတာ**
+- Prompt 0–9 (အရင် guide ထဲကထက် Prompt 0 မှာ "မသေချာတာ ဘာလဲ" ဆိုတဲ့မေးခွန်း ထပ်ထည့်ထားပြီး၊ Prompt 4 မှာ oversampling on/off switch ပါတယ်)
+- Prompt တစ်ခုချင်းစီအတွက် စမ်းသပ်ရမယ့် checklist
+- Utility prompts U1–U7: compile error၊ latency regression၊ xrun/crackling၊ aliasing၊ click၊ code review၊ AI က rule ကျော်လာရင် ပြန်သတိပေးဖို့
+- Plan B prompts B1–B3: AI Studio မှာ NDK/Oboe မရရင် UI ကိုအရင်ဆောက်၊ Android Studio မှာ engine ထည့်ဖို့
+
+**မှတ်ထားရန် ၂ ချက်**
+- Prompt 3 ထဲက DSP တန်ဖိုးတွေက `05_dsp-spec.md` နဲ့ တူအောင်ထားပါတယ်။ တစ်ဖက်ကို ပြင်ရင် နောက်တစ်ဖက်ကိုလည်း ပြင်ပါ။
+- Obsidian မှာ သိမ်းရင် `03` ကို `04` ထဲက Prompt တွေနဲ့ link ချိတ်ထားရင် အဆင်ပြေပါလိမ့်မယ် (ဥပမာ `[[03_aistudio-system-instructions]]`)။
+
+အခု ဖိုင် ၆ ခုလုံး ပြည့်စုံသွားပါပြီ။ ပထမဆုံးလုပ်ရမှာက OboeTester နဲ့ ဖုန်းရဲ့ baseline latency တိုင်းပြီး `06_progress-log.md` ထဲမှတ်တာပါ၊ အဲဒီနောက် Prompt 0 ကို AI Studio မှာ စမ်းပါ။ ရလာတဲ့အဖြေကို ပြန်ပို့ပေးရင် Plan A/B ရွေးဖို့ ကူညီပေးပါမယ်။
+
+---
