@@ -20,7 +20,7 @@
 > > ***Till the end of time***  
 > > ***You'll be on my mind***
 ---
-> $$Guitar Solo$$
+> $$ Guitar Solo $$
 ---
 > [! Bridge]
 > > ***I don't mind waiting for your love***  
