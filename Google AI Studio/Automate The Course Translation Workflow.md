@@ -103,3 +103,36 @@ Part 3 မှာ Copilot instructions၊ prompt files (`/review-chapter` စတ�
 Files: course-translation-part2.zip, validate.ts, scrape.ts, README.md
 
 ---
+Part 2 ကို ဖိုင်အားလုံးဖတ်ပြီး scratch ထဲမှာ run စစ်ပြီးပါပြီ။ တကယ်အလုပ်လုပ်ပါတယ်၊ ဒါပေမဲ့ pipeline မပြည့်စုံသေးတဲ့ နေရာ ၄ ခု တွေ့ပါတယ်။
+
+**စစ်ထားတာ**
+
+- zip ထဲက ၃၄ ဖိုင်လုံးကို ဖတ်ပြီး `npm ci` နဲ့ `typecheck` pass ဖြစ်ပါတယ်။
+- `_demo` run ကြည့်တော့ 01-good က ok (warning ၁ ခု) ဖြစ်ပြီး 02-bad က error ၉ ခု ပြပါတယ်။ အရင် chat ပြောခဲ့တဲ့ ရလဒ်နဲ့ ထပ်တူပါပဲ။
+- Convert ပိုင်းက ကောင်းပါတယ်။ Shiki code block၊ tab label၊ `<details>`၊ lazy image၊ next/image URL၊ Mermaid၊ iframe ကို ကိုင်တွယ်ထားပါတယ်။
+- Playwright scraper ကိုတော့ ဒီမှာ Chromium မရလို့ run မစမ်းရဘူး၊ ကုဒ်ဖတ်ပဲ စစ်ထားတာပါ။ ဒါကြောင့် chapter တစ်ခုနဲ့ `--headed` စမ်းဖို့ လိုသေးတယ်။
+
+**တွေ့တဲ့ gap ၄ ခု**
+
+1. **Finalize step မရှိဘူး။** Validator က translation frontmatter ထဲက `source_hash` နဲ့ stale စစ်ပါတယ်။ AI Studio output မှာ frontmatter မပါပါဘူး၊ ထည့်ပေးမယ့် script လည်း မရှိလို့ stale check က အခုချိန်မှာ အလုပ်မလုပ်ဘူး။
+2. **Status ပြောင်းမယ့် command မရှိဘူး။** `translated → reviewed → approved` ကို လက်နဲ့ပဲ ပြင်ရမယ်၊ `03-reviewed/` ကိုလည်း script တစ်ခုမှ မသုံးဘူး။
+3. **Tab content ပျောက်နိုင်တယ်။** Framework က inactive tab panel ကို DOM ကနေ ဖယ်ထားရင် (npm/pnpm tab လို) ပါမလာဘူး။ Fix က tab တစ်ခုချင်း click ပြီး panel HTML ကို ချက်ချင်းသိမ်းတာပါ။
+4. **Obsidian export မရှိဘူး။** Approve ပြီးတဲ့ chapter ကို vault ထဲ ထည့်မယ့်အဆင့်ကို script မရေးရသေးဘူး။ ပုံတွေက `../assets/` relative path သုံးထားလို့ vault ထဲမှာ path ညှိပေးရမယ်။
+
+**Part 3 မစခင် ဆုံးဖြတ်ရမယ့်ဟာ**
+
+Validator default က `codeBlocks: exact` ဆိုတော့ code comment တွေကို မဘာသာပြန်ရဘူး။ Comment ပါ ဘာသာပြန်ချင်ရင် `lenient` ပြောင်းရမယ်။ System instruction ရေးတဲ့အခါ ဒီစည်းမျဉ်းနဲ့ ကိုက်ရမှာမို့ ဘယ်ဟာယူမလဲ ပြောပေးပါ။
+
+**အချိန်ကန့်သတ်ချက်**
+
+Ember free က ၁၅ ရက်နေ့အထိဆိုရင် ဒီနေ့ ၁၁ ရက်ဆိုတော့ ၄ ရက်ပဲ ကျန်ပါတော့မယ်။ ဒါကြောင့် Part 3 ရဲ့ Copilot instructions နဲ့ prompt files တွေကို model တစ်ခုတည်းနဲ့ မချည်နှောင်ဘဲ ရေးပါမယ်။
+
+**အဆိုပြုတဲ့ အစီအစဉ်**
+
+1. Part 2.5: gap ၄ ခုကို ဖာမယ် (`finalize`၊ `mark`၊ tab fix၊ Obsidian export)
+2. Part 3: Copilot instructions၊ `/review-chapter` စတဲ့ prompt files၊ AI Studio system instruction၊ style guide၊ glossary template
+3. ရွေးချယ်စရာ: Gemini API key နဲ့ translate script (browser automation ထက် ပိုယုံကြည်ရတယ်)
+
+Next.js course အတွက် ဆောက်ထားပြီးသား system instruction၊ glossary၊ style sample တွေကို ပို့ပေးနိုင်မလား။ Part 3 ကို အဲဒါကို အခြေခံပြီး ရေးရင် ရလဒ် အများကြီး ပိုကောင်းပါလိမ့်မယ်။ မပို့ခင်ထိ Part 2.5 ကို အရင်စလုပ်ထားမလား၊ ဒါမှမဟုတ် အစီအစဉ် ပြောင်းချင်ရင် ပြောပါ။
+
+---
