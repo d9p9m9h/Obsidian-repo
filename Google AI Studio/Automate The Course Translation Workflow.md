@@ -66,3 +66,40 @@ course-translation/
 4. **Next.js course ကို template လုပ်ပါ**: အဲဒီအတွက် ဆောက်ထားပြီးသား system instruction၊ glossary၊ register/style sample တွေကို `config/` template အဖြစ် ပြောင်းသုံးပါ။ Glossary ကို course တစ်ခုချင်း freeze လုပ်ပြီး term အသစ်တွေကို `new-terms.md` မှာ စုထားရင် နောက် course တွေမှာ ပြန်သုံးလို့ရပါတယ်။
 
 နောက်တစ်ပိုင်းကို Part 2 (scraper + validator) က စမလား။ ဒါက pipeline ရဲ့ အခြေခံဖြစ်ပြီး ကျန်အပိုင်းတွေက အဲဒါပေါ်မှာ မူတည်နေလို့ ဒီအစီအစဉ်ကို အကြံပြုပါတယ်။
+
+---
+Part 2 ကို `course-translation-part2.zip` အဖြစ် ပြီးအောင်လုပ်ထားပါတယ်။ Scraper ကိုတော့ browser မရလို့ တကယ် run မကြည့်ရသေးပါဘူး။
+
+**ထည့်ထားတာတွေ**
+
+- `scrape`: Playwright နဲ့ page ကို render လုပ်ပြီး scroll၊ accordion/tab ကို expand လုပ်ကာ `00-raw` ထဲ HTML သိမ်းပြီး `01-source/*.md` ထုတ်ပေးပါတယ်။ ဒါကြောင့် AI tool တွေမမြင်နိုင်တဲ့ hidden content ကိုပါ ရပါတယ်။
+- `convert`: raw HTML ကနေ browser မလိုဘဲ ပြန်ထုတ်ပေးပါတယ်။ `course.yml` selector ပြင်ရင် ဒါနဲ့ပဲ ပြန်ထုတ်လို့ရပါတယ်။
+- `validate`: English source နဲ့ Burmese translation ကို structure နှိုင်းယှဉ်စစ်ပါတယ်။
+- `status`: chapter တစ်ခုချင်းစီရဲ့ အခြေအနေကို ကြည့်ပါတယ်။
+
+**Validator က ဘာတွေစစ်လဲ**
+
+- code block (အရေအတွက်၊ language၊ content)၊ link၊ image URL၊ table shape၊ heading level
+- ဘာသာပြန်ထွက်လာတာ ဖြတ်ပြတ်သွားတာ (truncation)
+- AI preamble နဲ့ outer ` ```markdown ` fence
+- Zawgyi အသုံးပြုထားခြင်း နဲ့ Burmese မပါတဲ့ စာတိုက်ရိုက်ကျန်ခဲ့ခြင်း
+- Source page ပြောင်းသွားလို့ translation ဟောင်းဖြစ်နေခြင်း (`stale source_hash`)
+
+**စမ်းထားတာ**
+
+- Clean unzip ကနေ `npm ci`၊ typecheck နဲ့ offline demo ကို run ကြည့်ပါတယ်။ `_demo` ထဲမှာ `01-good` က pass ဖြစ်ပြီး `02-bad` က error ၉ ခု ပြပါတယ်။
+- Zawgyi၊ untranslated၊ wrapped fence နဲ့ lenient code mode ကို edge case အနေနဲ့ စမ်းထားပါတယ်။
+- `scrape.ts` ရဲ့ browser အပိုင်း (scroll၊ expand၊ discover) ကိုတော့ ဒီ sandbox မှာ Chromium မရလို့ live မစမ်းရသေးပါ။ ဖိုင်ထဲ ပါပေမယ့် အရင်ဆုံး chapter တစ်ခုတည်းနဲ့ စမ်းပါ။
+
+```bash
+npm install && npm run setup:browser
+npm run scrape -- --course <slug> --chapter 01-intro --headed
+```
+
+`01-source/01-intro.md` ကို ဖွင့်ကြည့်ပြီး code block၊ tab၊ folded content ပြည့်စုံမပြည့်စုံ စစ်ပါ။ မပြည့်စုံရင် `course.yml` ရဲ့ `selectors` ကိုပြင်ပြီး `npm run convert` နဲ့ ပြန်ထုတ်ပါ။ တခြား ကန့်သတ်ချက်တွေ (rendered Mermaid SVG source မယူနိုင်ခြင်း၊ `mmdc` syntax စစ်ခြင်း မပါသေးခြင်း) ကို README မှာ ရေးထားပါတယ်။
+
+Part 3 မှာ Copilot instructions၊ prompt files (`/review-chapter` စတာတွေ)၊ AI Studio system instruction နဲ့ style guide ပါမယ်။ Part 3 စမယ့်အခါ scrape စမ်းတဲ့ရလဒ်ကို သိရရင် selector တွေကိုပါ ညှိပေးနိုင်ပါတယ်။
+
+Files: course-translation-part2.zip, validate.ts, scrape.ts, README.md
+
+---
