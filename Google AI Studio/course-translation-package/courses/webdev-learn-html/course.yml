@@ -1,0 +1,33 @@
+# courses/webdev-learn-html/course.yml
+title: "web.dev Learn HTML"
+license: "web.dev (CC BY 4.0 / Apache 2.0 - verify page license and include source attribution)"
+
+# First run: npm run scrape -- --course webdev-learn-html --discover
+# Then paste the printed chapters list below and check the order.
+chapters:
+  - id: 01-overview
+    url: https://web.dev/learn/html/overview
+
+discover:
+  url: https://web.dev/learn/html
+  linkSelector: "a[href*='/learn/html/']"
+  include: "/learn/html/[^/]+$"
+
+selectors:
+  content: "article" # if breadcrumbs/TOC get included, test ".devsite-article-body" instead
+  remove:
+    - "nav"
+    - "footer"
+    - ".devsite-toc"
+    - ".devsite-article-meta"
+    - ".devsite-page-rating"
+    - ".devsite-banner"
+
+validation:
+  codeBlocks: exact
+  inlineCode: warn
+  allowExtraContent: false
+  minBlockRatio: 0.85
+  minBurmeseRatio: 0.25
+  teachingCallout: "Tech Section"
+  glossary: warn

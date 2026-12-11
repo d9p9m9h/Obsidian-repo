@@ -26,11 +26,15 @@ export interface CourseConfig {
 		allowExtraContent: boolean; // true when the translation adds sections (e.g. teaching notes)
 		minBlockRatio: number; // translated top-level blocks / source blocks, below = truncated
 		minBurmeseRatio: number; // Myanmar letters / (Myanmar + Latin letters) in prose
+		teachingCallout: string; // label of the teaching callout, e.g. "Tech Section" ('' = none)
+		techSectionForbidden: string[]; // words that must not appear inside teaching callouts
+		glossary: 'warn' | 'error' | 'off'; // MY terms must always be written as my(en)
 	};
 }
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, '..', '..');
+export const CONFIG_DIR = path.join(ROOT, 'config');
 
 export function courseDirs(slug: string) {
 	const root = path.join(ROOT, 'courses', slug);
@@ -79,6 +83,9 @@ const DEFAULTS = {
 		allowExtraContent: false,
 		minBlockRatio: 0.85,
 		minBurmeseRatio: 0.25,
+		teachingCallout: '',
+		techSectionForbidden: ['လက်တွေ့ဘဝ', 'နေ့စဉ်ဘဝ', 'real-life', 'real life', 'real-world', 'Laravel'],
+		glossary: 'warn',
 	},
 } as const;
 
@@ -102,6 +109,10 @@ export function loadConfig(slug: string): CourseConfig {
 			expand: sel.expand ?? [...DEFAULTS.selectors.expand],
 			reveal: sel.reveal ?? [...DEFAULTS.selectors.reveal],
 		},
-		validation: { ...DEFAULTS.validation, ...(user.validation ?? {}) },
+		validation: {
+			...DEFAULTS.validation,
+			techSectionForbidden: [...DEFAULTS.validation.techSectionForbidden],
+			...(user.validation ?? {}),
+		} as CourseConfig['validation'],
 	};
 }

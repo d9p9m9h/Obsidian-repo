@@ -1,0 +1,33 @@
+# courses/nextjs-seo/course.yml
+title: "Next.js Learn: Search Engine Optimization (SEO)"
+license: "Official Next.js Learn course - check attribution & permission before public distribution"
+
+# First run: npm run scrape -- --course nextjs-seo --discover
+# Then paste the printed chapters list below and verify the chapter order.
+chapters:
+  - id: 01-introduction-to-seo
+    url: https://nextjs.org/learn/seo/introduction-to-seo
+
+discover:
+  url: https://nextjs.org/learn/seo
+  linkSelector: "a[href*='/learn/seo/']"
+  include: "/learn/seo/.+"
+
+selectors:
+  content: "main"
+  remove:
+    - "nav"
+    - "footer"
+    - "aside"
+    - "[role='complementary']"
+    - "[data-feedback]"
+    - ".feedback"
+
+validation:
+  codeBlocks: exact
+  inlineCode: warn
+  allowExtraContent: false
+  minBlockRatio: 0.85
+  minBurmeseRatio: 0.25
+  teachingCallout: "Tech Section"
+  glossary: warn

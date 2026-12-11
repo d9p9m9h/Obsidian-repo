@@ -14,7 +14,7 @@ chapters:
 # discover:
 #   url: https://example.com/course
 #   linkSelector: "nav a[href*='/course/']"
-#   include: "/course/[^/]+$"        # optional regex filter
+#   include: "/course/.+"           # optional regex filter
 
 selectors:
   content: "main" # ONE css selector for the lesson body
@@ -29,6 +29,15 @@ selectors:
 validation:
   codeBlocks: exact # exact | lenient (lenient ignores comments inside code)
   inlineCode: warn # warn | error | off
-  allowExtraContent: false # true if the translation adds sections (e.g. teaching notes)
+  allowExtraContent: false # true if the translation adds extra non-callout sections
   minBlockRatio: 0.85 # below this = output was probably cut off
   minBurmeseRatio: 0.25 # Myanmar letters / (Myanmar + Latin letters) in prose
+  teachingCallout: "Tech Section" # Obsidian callout label to exempt from structure parity ('' = disabled)
+  techSectionForbidden:
+    - "လက်တွေ့ဘဝ"
+    - "နေ့စဉ်ဘဝ"
+    - "real-life"
+    - "real life"
+    - "real-world"
+    - "Laravel"
+  glossary: warn # warn | error | off

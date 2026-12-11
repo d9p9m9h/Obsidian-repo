@@ -1,0 +1,85 @@
+# Pruned book/app-specific terms preserved from _glossary.md (v2.6) for reference.
+terms:
+  - en: Invoice
+    my: ငွေတောင်းခံလွှာ
+    handling: MY
+  - en: customer
+    my: ဖောက်သည်
+    handling: MY
+  - en: drop
+    my: ဖျက်ပစ်
+    handling: MY
+  - en: database secrets
+    my: database လျှို့ဝှက်အချက်အလက်
+    handling: MY
+  - en: 2-factor authentication
+    aliases: [2FA]
+    handling: EN
+  - en: Dashboard
+    handling: EN
+  - en: NextAuth.js
+    handling: EN
+  - en: Credentials provider
+    handling: EN
+  - en: Postgres
+    aliases: [PostgreSQL, postgres.js]
+    handling: EN
+  - en: SQL
+    handling: EN
+  - en: SQL injection
+    handling: EN
+  - en: database schema
+    handling: EN
+  - en: database query
+    handling: EN
+  - en: relational database
+    handling: EN
+  - en: Neon
+    handling: EN
+  - en: Supabase
+    handling: EN
+  - en: Vercel
+    handling: EN
+  - en: TailwindCSS
+    handling: EN
+  - en: CSS Modules
+    handling: EN
+  - en: clsx
+    handling: EN
+  - en: Turbopack
+    handling: EN
+  - en: loading skeleton
+    aliases: [skeleton]
+    handling: EN
+  - en: UUID
+    handling: EN
+  - en: auto-incrementing key
+    handling: EN
+  - en: enumeration attack
+    handling: EN
+  - en: Ebook
+    handling: EN
+  - en: Deno
+    handling: EN
+  - en: Bun
+    handling: EN
+  - en: MUI
+    handling: EN
+  - en: Radix UI
+    handling: EN
+  - en: shadcn/ui
+    handling: EN
+  - en: Prisma
+    handling: EN
+  - en: Drizzle
+    handling: EN
+  - en: Express
+    handling: EN
+  - en: Fastify
+    handling: EN
+  - en: React Native
+    handling: EN
+  - en: Expo
+    handling: EN
+  - en: TMDB
+    handling: EN

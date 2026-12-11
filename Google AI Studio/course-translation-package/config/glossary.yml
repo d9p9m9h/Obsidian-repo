@@ -1,0 +1,539 @@
+# Global glossary converted from _glossary.md (v2.6) + updated Part 3 rules.
+#
+# handling: MY   -> translate and ALWAYS write as my(en) on EVERY occurrence
+#                   e.g. စွမ်းဆောင်ရည်(performance)
+# handling: EN   -> keep English only (no Burmese translation, no brackets)
+# handling: VERB -> keep English verb root + Burmese helper (e.g. deploy လုပ်, install လုပ်)
+
+terms:
+  # ---------- MY (ALWAYS write my(en) on every occurrence) ----------
+  - en: License
+    my: လိုင်စင်
+    handling: MY
+  - en: account
+    my: အကောင့်
+    handling: MY
+  - en: performance
+    my: စွမ်းဆောင်ရည်
+    handling: MY
+  - en: accessibility
+    my: အသုံးပြုရလွယ်ကူမှု
+    handling: MY
+  - en: user experience
+    my: အသုံးပြုသူအတွေ့အကြုံ
+    handling: MY
+  - en: latency
+    my: နှောင့်နှေးကြန့်ကြာမှု
+    handling: MY
+  - en: metric
+    my: တိုင်းတာချက်
+    handling: MY
+  - en: security
+    my: လုံခြုံရေး
+    handling: MY
+  - en: best practices
+    my: အကောင်းဆုံးနည်းလမ်းများ
+    handling: MY
+  - en: in parallel
+    my: တစ်ပြိုင်နက်တည်း
+    handling: MY
+  - en: sensitive data
+    my: အရေးကြီးတဲ့ လျှို့ဝှက် data
+    handling: MY
+  - en: conditionally
+    my: အခြေအနေအလိုက်
+    handling: MY
+  - en: style collision
+    my: style ချင်း ထပ်တာ
+    handling: MY
+  - en: pagination
+    my: စာမျက်နှာခွဲပြသမှု
+    handling: MY
+  - en: search term
+    my: ရှာဖွေစာသား
+    handling: MY
+  - en: programmatically
+    my: code နဲ့
+    handling: MY
+  - en: native input
+    my: browser မူရင်း input
+    handling: MY
+  - en: keystroke
+    my: စာလုံးတစ်လုံး ရိုက်နှိပ်မှု
+    handling: MY
+  - en: usability
+    my: အသုံးပြုရအဆင်ပြေမှု
+    handling: MY
+  - en: warning
+    my: သတိပေးချက်
+    handling: MY
+  - en: API Reference
+    my: API ကိုးကားချက်
+    handling: MY
+  - en: Troubleshooting
+    my: ပြဿနာ ဖြေရှင်းခြင်း
+    handling: MY
+  - en: in-memory
+    my: memory ထဲမှာ
+    handling: MY
+  - en: coercion
+    aliases: [coerce]
+    my: အမျိုးအစား ပြောင်းလဲခြင်း
+    handling: MY
+  - en: mutate
+    my: ပြောင်းလဲပြင်ဆင်
+    handling: MY
+  - en: placeholder data
+    my: ယာယီအစားထိုး data
+    handling: MY
+  - en: strict input checks
+    my: တင်းကျပ်တဲ့ input စစ်ဆေးမှု
+    handling: MY
+  - en: host restrictions
+    my: host ကန့်သတ်ချက်
+    handling: MY
+  - en: pre-populate
+    my: ကြိုတင်ဖြည့်သွင်း
+    handling: MY
+  - en: ID collision
+    my: ID ချင်း ထပ်တာ
+    handling: MY
+  - en: identity
+    my: ကိုယ်ပိုင်အထောက်အထား
+    handling: MY
+  - en: colocation
+    aliases: [colocate]
+    my: တစ်နေရာတည်း အတူတွဲထားရှိခြင်း
+    handling: MY
+  - en: sequential data fetching
+    my: အစဉ်လိုက် data fetch လုပ်ခြင်း
+    handling: MY
+  - en: assistive technologies
+    aliases: [AT]
+    my: အထောက်အကူပြု နည်းပညာတွေ
+    handling: MY
+  - en: Labelling
+    my: Label ပေးခြင်း
+    handling: MY
+  - en: File
+    my: ဖိုင်
+    handling: MY
+    note: If ဖိုင်(file) feels repetitive in file-path discussions, override to EN per course
+
+  # ---------- VERB (English root + Burmese helper verb) ----------
+  - en: install
+    my: install လုပ်
+    handling: VERB
+  - en: run
+    my: run ပေး / run ခိုင်း / run လိုက်
+    handling: VERB
+  - en: import
+    my: import လုပ်
+    handling: VERB
+  - en: export
+    my: export ပေး
+    handling: VERB
+  - en: deploy
+    my: deploy လုပ်
+    handling: VERB
+  - en: prerender
+    my: prerender လုပ်
+    handling: VERB
+  - en: index
+    my: index လုပ်
+    handling: VERB
+  - en: simulate
+    my: simulate လုပ်
+    handling: VERB
+  - en: uncomment
+    my: uncomment လုပ်
+    handling: VERB
+  - en: submit
+    my: submit လုပ်
+    handling: VERB
+  - en: validate
+    aliases: [validation]
+    my: validate လုပ် / validation
+    handling: VERB
+  - en: redirect
+    my: redirect လုပ်
+    handling: VERB
+  - en: encode
+    my: encode လုပ်
+    handling: VERB
+  - en: re-render
+    my: re-render လုပ်
+    handling: VERB
+  - en: hash
+    my: hash လုပ်
+    handling: VERB
+  - en: configure
+    aliases: [configuration]
+    my: configure လုပ် / configuration
+    handling: VERB
+  - en: encrypt
+    my: encrypt လုပ်
+    handling: VERB
+  - en: parse
+    my: parse လုပ်
+    handling: VERB
+  - en: refresh
+    my: refresh လုပ်
+    handling: VERB
+  - en: save
+    my: save လုပ်
+    handling: VERB
+  - en: highlight
+    my: highlight လုပ်
+    handling: VERB
+  - en: toggle
+    my: toggle လုပ်
+    handling: VERB
+  - en: revalidate
+    my: revalidate လုပ်
+    handling: VERB
+  - en: optimize
+    aliases: [optimization]
+    my: optimize လုပ် / optimization
+    handling: VERB
+  - en: seed
+    my: seed လုပ်
+    handling: VERB
+  - en: push
+    my: push လုပ်
+    handling: VERB
+  - en: destructure
+    my: destructure လုပ်
+    handling: VERB
+
+  # ---------- EN (Keep English only) ----------
+  - en: Code
+    handling: EN
+  - en: Folder
+    handling: EN
+  - en: Project
+    handling: EN
+  - en: Terminal
+    handling: EN
+  - en: Package
+    handling: EN
+  - en: package manager
+    handling: EN
+  - en: Command Line Interface
+    aliases: [CLI]
+    handling: EN
+  - en: codebase
+    handling: EN
+  - en: script
+    handling: EN
+  - en: plugin
+    handling: EN
+  - en: library
+    handling: EN
+  - en: framework
+    handling: EN
+  - en: syntax
+    handling: EN
+  - en: documentation
+    handling: EN
+  - en: feature
+    handling: EN
+  - en: pattern
+    handling: EN
+  - en: template
+    handling: EN
+  - en: repository
+    aliases: [Repo]
+    handling: EN
+  - en: git
+    handling: EN
+  - en: GitHub
+    handling: EN
+  - en: branch
+    handling: EN
+  - en: pull request
+    handling: EN
+  - en: JavaScript Runtime
+    handling: EN
+  - en: Node
+    handling: EN
+  - en: NPM
+    handling: EN
+  - en: yarn
+    handling: EN
+  - en: pnpm
+    handling: EN
+  - en: Dependencies
+    handling: EN
+  - en: devDependencies
+    handling: EN
+  - en: TypeScript
+    handling: EN
+  - en: ESLint
+    handling: EN
+  - en: linter
+    handling: EN
+  - en: linting error
+    handling: EN
+  - en: console
+    handling: EN
+  - en: dev tools
+    handling: EN
+  - en: browser
+    handling: EN
+  - en: DOM
+    handling: EN
+  - en: HTML element
+    handling: EN
+  - en: Semantic HTML
+    handling: EN
+  - en: attribute
+    handling: EN
+  - en: Link
+    handling: EN
+  - en: Button
+    handling: EN
+  - en: Font
+    handling: EN
+  - en: custom font
+    handling: EN
+  - en: fallback font
+    handling: EN
+  - en: system font
+    handling: EN
+  - en: font weight
+    handling: EN
+  - en: subset
+    handling: EN
+  - en: favicon
+    handling: EN
+  - en: viewport
+    handling: EN
+  - en: responsive
+    handling: EN
+  - en: aspect ratio
+    handling: EN
+  - en: WebP
+    handling: EN
+  - en: AVIF
+    handling: EN
+  - en: static asset
+    handling: EN
+  - en: hero image
+    handling: EN
+  - en: CSS rule
+    handling: EN
+  - en: CSS reset
+    handling: EN
+  - en: stylesheet
+    handling: EN
+  - en: styling
+    handling: EN
+  - en: styling conflict
+    handling: EN
+  - en: CSS bundle
+    handling: EN
+  - en: scope
+    aliases: [locally scoped, global scope]
+    handling: EN
+  - en: compress
+    aliases: [minify]
+    handling: EN
+  - en: layout shift
+    handling: EN
+  - en: Cumulative Layout Shift
+    handling: EN
+  - en: Focus Outline
+    handling: EN
+  - en: screen reader
+    handling: EN
+  - en: aria labels
+    handling: EN
+  - en: keyboard navigation
+    handling: EN
+  - en: Client-Side
+    handling: EN
+  - en: Server-Side
+    handling: EN
+  - en: Web API
+    handling: EN
+  - en: URLSearchParams
+    handling: EN
+  - en: URL Path
+    handling: EN
+  - en: URL segment
+    handling: EN
+  - en: pathname
+    handling: EN
+  - en: query parameter
+    aliases: [query string]
+    handling: EN
+  - en: cookie
+    handling: EN
+  - en: network request
+    handling: EN
+  - en: request time
+    handling: EN
+  - en: request waterfall
+    aliases: [waterfall]
+    handling: EN
+  - en: Content Delivery Network
+    aliases: [CDN]
+    handling: EN
+  - en: build time
+    handling: EN
+  - en: runtime
+    handling: EN
+  - en: cache
+    handling: EN
+  - en: bundle
+    handling: EN
+  - en: port
+    handling: EN
+  - en: localhost
+    handling: EN
+  - en: production
+    handling: EN
+  - en: environment variables
+    handling: EN
+  - en: deployment
+    handling: EN
+  - en: SEO
+    handling: EN
+  - en: search engine
+    handling: EN
+  - en: search engine crawler
+    handling: EN
+  - en: crawling
+    handling: EN
+  - en: Metadata
+    handling: EN
+  - en: Open Graph
+    handling: EN
+  - en: progressive enhancement
+    handling: EN
+  - en: Single Page Application
+    aliases: [SPA]
+    handling: EN
+  - en: Static Site Generator
+    aliases: [SSG]
+    handling: EN
+  - en: Server-Side Rendering
+    aliases: [SSR]
+    handling: EN
+  - en: Hydration
+    handling: EN
+  - en: lazy loading
+    aliases: [lazy load]
+    handling: EN
+  - en: code-splitting
+    handling: EN
+  - en: prefetching
+    handling: EN
+  - en: Authentication
+    handling: EN
+    note: Kept EN per _glossary.md v2.6 (switch to MY if you want Burmese+bracket later)
+  - en: Authorization
+    handling: EN
+  - en: JSON Web Token
+    aliases: [JWT]
+    handling: EN
+  - en: token
+    handling: EN
+  - en: session
+    handling: EN
+  - en: credentials
+    handling: EN
+  - en: secret key
+    handling: EN
+  - en: callback
+    handling: EN
+  - en: middleware
+    handling: EN
+  - en: event listener
+    handling: EN
+  - en: Error Handling
+    handling: EN
+  - en: error boundary
+    handling: EN
+  - en: fallback UI
+    aliases: [fallback]
+    handling: EN
+  - en: error message
+    handling: EN
+  - en: Synchronous
+    handling: EN
+  - en: Asynchronous
+    handling: EN
+  - en: Promises
+    handling: EN
+  - en: async
+    handling: EN
+  - en: await
+    handling: EN
+  - en: debounce
+    handling: EN
+  - en: WebSocket
+    handling: EN
+  - en: Proxy
+    handling: EN
+  - en: API endpoint
+    handling: EN
+  - en: API layer
+    handling: EN
+  - en: third-party service
+    handling: EN
+  - en: back-end resource
+    handling: EN
+  - en: Data Fetching
+    handling: EN
+  - en: container
+    handling: EN
+  - en: parameter
+    handling: EN
+  - en: argument
+    handling: EN
+  - en: code snippet
+    handling: EN
+  - en: utility function
+    handling: EN
+  - en: client-side navigation
+    handling: EN
+  - en: transition
+    handling: EN
+  - en: bookmark
+    handling: EN
+  - en: analytics
+    handling: EN
+  - en: tracking
+    handling: EN
+  - en: filter
+    handling: EN
+  - en: string literal
+    handling: EN
+  - en: ternary operator
+    handling: EN
+
+fixed_phrases:
+  - en: "In this chapter..."
+    my: "ဒီအခန်းမှာ..."
+  - en: "Here are the topics we'll cover"
+    my: "လေ့လာမယ့် ခေါင်းစဉ်များ"
+  - en: "It's time to take a quiz!"
+    my: "Quiz လေး ဖြေကြည့်ရအောင်!"
+  - en: "Test your knowledge and see what you've just learned."
+    my: "လေ့လာပြီးတာတွေကို စမ်းသပ်ကြည့်ပါ။"
+  - en: "Practice:"
+    my: "လေ့ကျင့်ခန်း:"
+  - en: "Hint"
+    my: "အရိပ်အမြွက် (Hint)"
+  - en: "Note"
+    my: "မှတ်ချက်"
+  - en: "Good to know"
+    my: "သိထားသင့်တာ"
+  - en: "Once you're ready, expand the toggle below for the solution"
+    my: "အဆင်သင့်ဖြစ်ရင် အောက်က အဖြေကို ကြည့်ပါ"
+  - en: "Recommended reading"
+    my: "ထပ်ဆင့်ဖတ်ရန်"
+  - en: "Further reading"
+    my: "ထပ်ဆင့်ဖတ်ရန်"

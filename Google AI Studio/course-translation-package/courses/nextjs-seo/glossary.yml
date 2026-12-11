@@ -1,0 +1,61 @@
+terms:
+  - en: App Router
+    handling: EN
+  - en: Server Component
+    aliases: [React Server Component, RSC]
+    handling: EN
+  - en: Client Component
+    handling: EN
+  - en: Component
+    handling: EN
+  - en: Routing
+    handling: EN
+  - en: File-system routing
+    handling: EN
+  - en: Nested routing
+    handling: EN
+  - en: route
+    handling: EN
+  - en: route segment
+    handling: EN
+  - en: dynamic route segment
+    handling: EN
+  - en: child route
+    handling: EN
+  - en: nested layout
+    handling: EN
+  - en: root layout
+    handling: EN
+  - en: static rendering
+    handling: EN
+  - en: dynamic rendering
+    handling: EN
+  - en: partial rendering
+    handling: EN
+  - en: Streaming
+    handling: EN
+  - en: Suspense
+    handling: EN
+  - en: Route Handler
+    handling: EN
+  - en: Server Action
+    handling: EN
+  - en: Canonical URL
+    handling: EN
+  - en: Robots.txt
+    handling: EN
+  - en: Sitemap
+    handling: EN
+  - en: Core Web Vitals
+    handling: EN
+  - en: Largest Contentful Paint
+    aliases: [LCP]
+    handling: EN
+  - en: First Input Delay
+    aliases: [FID]
+    handling: EN
+  - en: Interaction to Next Paint
+    aliases: [INP]
+    handling: EN
+  - en: Web Crawler
+    handling: EN
