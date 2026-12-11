@@ -9,7 +9,9 @@
     "setup:browser": "playwright install chromium",
     "scrape": "tsx scripts/scrape/scrape.ts",
     "convert": "tsx scripts/convert/convert.ts",
+    "prompt": "tsx scripts/prepare/prepare.ts",
     "validate": "tsx scripts/validate/validate.ts",
+    "finalize": "tsx scripts/finalize/finalize.ts",
     "status": "tsx scripts/status.ts",
     "typecheck": "tsc --noEmit"
   },
