@@ -1,0 +1,3 @@
+node_modules/
+.auth/
+courses/*/00-raw/

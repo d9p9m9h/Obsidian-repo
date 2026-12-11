@@ -1,0 +1,34 @@
+# Copy this folder to courses/<your-course-slug>/ and edit.
+title: "Course title"
+license: "Check the course license / get permission before publishing a translation"
+
+# Option A: list the chapters yourself (order matters)
+chapters:
+  - id: 01-intro            # used as the file name everywhere: 01-source/01-intro.md ...
+    url: https://example.com/course/intro
+  - id: 02-setup
+    url: https://example.com/course/setup
+
+# Option B: let the scraper find them, then paste the printed list above
+#   npm run scrape -- --course <slug> --discover
+# discover:
+#   url: https://example.com/course
+#   linkSelector: "nav a[href*='/course/']"
+#   include: "/course/[^/]+$"        # optional regex filter
+
+selectors:
+  content: "main"                     # ONE css selector for the lesson body
+  remove:                             # added to the built-in list (script, style, button, form, anchors...)
+    - "nav"
+    - "footer"
+    - ".sidebar"
+    - ".cookie-banner"
+  # expand: ['button[aria-expanded="false"]', '[role="tab"]']   # clicked inside content
+  # reveal: ['details', '[role="tabpanel"]']                    # un-hidden before saving
+
+validation:
+  codeBlocks: exact          # exact | lenient (lenient ignores comments inside code)
+  inlineCode: warn           # warn | error | off
+  allowExtraContent: false   # true if the translation adds sections (e.g. teaching notes)
+  minBlockRatio: 0.85        # below this = output was probably cut off
+  minBurmeseRatio: 0.25      # Myanmar letters / (Myanmar + Latin letters) in prose

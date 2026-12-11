@@ -1,0 +1,13 @@
+title: "Demo course (offline test data)"
+license: "demo only"
+chapters:
+  - id: 01-good
+    url: https://example.com/demo/good
+  - id: 02-bad
+    url: https://example.com/demo/bad
+selectors:
+  content: "main"
+  remove: ["nav", "footer"]
+validation:
+  codeBlocks: exact
+  inlineCode: warn
