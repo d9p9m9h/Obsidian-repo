@@ -33,7 +33,7 @@ npm run scrape -- --course <slug> --chapter 01-intro --headed
 ## Commands
 
 | Command | လုပ်ဆောင်ချက် |
-|---|---|
+| --- | --- |
 | `scrape -- --course X` | browser နဲ့ ဖွင့်၊ hidden content expand၊ `00-raw` သိမ်း၊ `01-source` ထုတ် |
 | `scrape ... --discover` | chapter link စာရင်း ရှာပြီး print ထုတ် (course.yml ထဲ ကူးထည့်) |
 | `scrape ... --chapter ID --force` | chapter တစ်ခုချင်း ပြန်လုပ် |
