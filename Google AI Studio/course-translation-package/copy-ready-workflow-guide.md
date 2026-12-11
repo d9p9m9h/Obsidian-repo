@@ -35,7 +35,7 @@ npm run status -- --course _demo
 
 ### Step A1: Course Folder ပြင်ဆင်ခြင်း
 
-- **Ready-made starter များ**: `courses/nextjs-seo/` နဲ့ `courses/webdev-learn-html/` ကို အသင့်သုံးနိုင်ပါတယ်။
+- **Ready-made starter များ**: `courses/webdev-learn-html/` နဲ့ `courses/webdev-learn-html/` ကို အသင့်သုံးနိုင်ပါတယ်။
 
 - **Course အသစ် (ဥပမာ `webdev-learn-css`)**: `courses/_template` (သို့ `courses/webdev-learn-html`) ကို `courses/<slug>` အဖြစ် copy ကူးပြီး `course.yml` ကို ပြင်ပါ။
 
@@ -44,7 +44,7 @@ npm run status -- --course _demo
 `course.yml` ထဲက `discover:` block ကို စစ်ပြီး run ပါ:
 
 ```bash
-npm run scrape -- --course nextjs-seo --discover
+npm run scrape -- --course webdev-learn-html --discover
 ```
 
 - Terminal မှာ ထွက်လာတဲ့ `chapters:` YAML စာရင်းကို `courses/<slug>/course.yml` ထဲ copy ကူးထည့်ပြီး **အစီအစဉ် (order)** ကို စစ်ပါ။
@@ -60,14 +60,14 @@ npm run scrape -- --course nextjs-seo --discover
 တစ် Course လုံး မဆွဲခင် Chapter 1 တစ်ခုတည်းနဲ့ selector မှန်/မမှန် စစ်ပါ:
 
 ```bash
-npm run scrape -- --course nextjs-seo --chapter 01-introduction-to-seo --headed --images
+npm run scrape -- --course webdev-learn-html --chapter 01-welcome --headed --images
 ```
 
-- `courses/nextjs-seo/01-source/01-introduction-to-seo.md` ကို VS Code မှာ ဖွင့်ကြည့်ပါ။
+- `courses/webdev-learn-html/01-source/01-welcome.md` ကို VS Code မှာ ဖွင့်ကြည့်ပါ။
 - မလိုတဲ့ nav/quiz/feedback စာတွေ ပါလာရင် `course.yml` ရဲ့ `selectors.remove` (သို့ `selectors.content`) ကို ပြင်ပြီး browser မလိုဘဲ offline ပြန်ထုတ်စစ်ပါ:
 
   ```bash
-  npm run convert -- --course nextjs-seo --chapter 01-introduction-to-seo
+  npm run convert -- --course webdev-learn-html --chapter 01-welcome
   ```
 
 - **Optional Flags for `scrape`**:
@@ -81,13 +81,13 @@ npm run scrape -- --course nextjs-seo --chapter 01-introduction-to-seo --headed 
 Pilot chapter အဆင်ပြေပြီဆိုမှ တစ် Course လုံး ဆွဲပါ:
 
 ```bash
-npm run scrape -- --course nextjs-seo --images
+npm run scrape -- --course webdev-learn-html --images
 ```
 
 - *(Optional — နောက်ပိုင်း `course.yml` selector ပြင်မိရင်)*:
 
   ```bash
-  npm run convert -- --course nextjs-seo --images
+  npm run convert -- --course webdev-learn-html --images
   ```
 
 ### Step A5: Glossary ပြင်ဆင်ခြင်း (Optional)
@@ -105,14 +105,14 @@ npm run scrape -- --course nextjs-seo --images
 - **ပုံမှန် Chapter (တစ်ဖိုင်တည်း + Tech Section တစ်ခါတည်း ထည့်)**:
 
   ```bash
-  npm run prompt -- --course nextjs-seo --chapter 01-introduction-to-seo
+  npm run prompt -- --course webdev-learn-html --chapter 01-welcome
   ```
 
 - **Recommended — Chapter ကြီးရင် (သို့) Code Block များရင် (Two-Pass + Placeholders + Split)**:
 
   ```bash
   # Pass 1: ဘာသာပြန်သီးသန့် + @@CODE_n@@ placeholder + H2 အလိုက် 10,000 chars ခွဲ
-  npm run prompt -- --course nextjs-seo --chapter 05-web-vitals --mode translate --placeholders --max-chars 10000
+  npm run prompt -- --course webdev-learn-html --chapter 05-web-vitals --mode translate --placeholders --max-chars 10000
   ```
 
 - **Optional Flags for `prompt`**:
@@ -144,10 +144,10 @@ AI Studio output ထဲက မတော်တဆ outer ` ```markdown ` fence က
 
 ```bash
 # 1) Clean, Merge Parts, Restore Placeholders, Stamp Frontmatter
-npm run finalize -- --course nextjs-seo --chapter 01-introduction-to-seo --stage translated
+npm run finalize -- --course webdev-learn-html --chapter 01-welcome --stage translated
 
 # 2) Structural + Glossary + Tech Section + Zawgyi Validate
-npm run validate -- --course nextjs-seo --chapter 01-introduction-to-seo
+npm run validate -- --course webdev-learn-html --chapter 01-welcome
 ```
 
 - **Optional Flags for `validate`**:
@@ -164,15 +164,15 @@ VS Code Copilot Chat (Model: `meta/muse-ember-1.1:free`) မှာ အောက�
 1. **Review Report ထုတ်ခိုင်းခြင်း** *(မူရင်း translated ဖိုင်ကို မထိပါ)*:
 
    ```text
-   /review-chapter course: nextjs-seo chapter: 01-introduction-to-seo
+   /review-chapter course: webdev-learn-html chapter: 01-welcome
    ```
 
-   → `reports/01-introduction-to-seo.review.md` ထွက်လာမယ် (Glossary `my(en)` စစ်ချက်၊ Tech Section ရှုထောင့်ကွဲ/real-life analogy ပါမပါ စစ်ချက်၊ New Terms candidate တွေ ပါမယ်)။
+   → `reports/01-welcome.review.md` ထွက်လာမယ် (Glossary `my(en)` စစ်ချက်၊ Tech Section ရှုထောင့်ကွဲ/real-life analogy ပါမပါ စစ်ချက်၊ New Terms candidate တွေ ပါမယ်)။
 
 2. *(Optional — `--mode translate` နဲ့ ဘာသာပြန်သီးသန့် လုပ်ခဲ့ရင်)* **Tech Section ထည့်ခြင်း**:
 
    ```text
-   /add-tech-section course: nextjs-seo chapter: 01-introduction-to-seo
+   /add-tech-section course: webdev-learn-html chapter: 01-welcome
    ```
 
    *(AI Studio နဲ့ ထည့်ချင်ရင် `npm run prompt -- --course <slug> --chapter <id> --mode teach` သုံးနိုင်ပါတယ်)*။
@@ -180,21 +180,21 @@ VS Code Copilot Chat (Model: `meta/muse-ember-1.1:free`) မှာ အောက�
 3. **Report အတိုင်း Fix များ Apply လုပ်ခြင်း**:
 
    ```text
-   /apply-fixes course: nextjs-seo chapter: 01-introduction-to-seo
+   /apply-fixes course: webdev-learn-html chapter: 01-welcome
    ```
 
-   → `03-reviewed/01-introduction-to-seo.md` ထွက်လာပြီး `validate --stage reviewed` ကို အလိုအလျောက် စစ်ပေးမယ်။
+   → `03-reviewed/01-welcome.md` ထွက်လာပြီး `validate --stage reviewed` ကို အလိုအလျောက် စစ်ပေးမယ်။
 
 4. *(Optional — SVG Mermaid placeholder ပါလာရင် / Diagram မသေသပ်ရင်)*:
 
    ```text
-   /polish-mermaid course: nextjs-seo chapter: 01-introduction-to-seo
+   /polish-mermaid course: webdev-learn-html chapter: 01-welcome
    ```
 
 *(Manual Command — Copilot မသုံးဘဲ terminal ကနေ စစ်ချင်ရင်)*:
 
 ```bash
-npm run validate -- --course nextjs-seo --chapter 01-introduction-to-seo --stage reviewed --strict
+npm run validate -- --course webdev-learn-html --chapter 01-welcome --stage reviewed --strict
 ```
 
 ---
@@ -212,13 +212,13 @@ npm run validate -- --course nextjs-seo --chapter 01-introduction-to-seo --stage
 
 ```bash
 # Approve only (0 error ဖြစ်မှ status = approved ပြောင်းပေးမည်)
-npm run finalize -- --course nextjs-seo --chapter 01-introduction-to-seo --stage approved
+npm run finalize -- --course webdev-learn-html --chapter 01-welcome --stage approved
 
 # (Optional) Approve + Obsidian Vault ထဲသို့ တိုက်ရိုက် copy ကူးပေးရန် (assets/ ပါ အလိုအလျောက် ပါမည်)
-npm run finalize -- --course nextjs-seo --chapter 01-introduction-to-seo --stage approved --export "D:/Obsidian/Courses"
+npm run finalize -- --course webdev-learn-html --chapter 01-welcome --stage approved --export "D:/Obsidian/Courses"
 
 # (Copilot Chat ကနေ လုပ်ချင်ရင်)
-# /finalize-chapter course: nextjs-seo chapter: 01-introduction-to-seo
+# /finalize-chapter course: webdev-learn-html chapter: 01-welcome
 ```
 
 ---
@@ -227,7 +227,7 @@ npm run finalize -- --course nextjs-seo --chapter 01-introduction-to-seo --stage
 
 ```bash
 # Course တစ်ခုလုံးရဲ့ chapter status ကြည့်ရန်
-npm run status -- --course nextjs-seo
+npm run status -- --course webdev-learn-html
 ```
 
 **Status Flow**:
@@ -236,8 +236,8 @@ npm run status -- --course nextjs-seo
 - **မူရင်း Website စာမျက်နှာ ပြောင်းမပြောင်း စစ်ချင်ရင်**:
 
   ```bash
-  npm run scrape -- --course nextjs-seo --force --images
-  npm run status -- --course nextjs-seo
+  npm run scrape -- --course webdev-learn-html --force --images
+  npm run status -- --course webdev-learn-html
   ```
 
   - ဘာသာပြန်ပြီးသား chapter တစ်ခုရဲ့ မူရင်းစာမျက်နှာ ပြောင်းသွားရင် `manifest.json` မှာ `SOURCE CHANGED` ပေါ်လာပြီး `validate` က `STALE_TRANSLATION` error နဲ့ သတိပေးပါမယ်။

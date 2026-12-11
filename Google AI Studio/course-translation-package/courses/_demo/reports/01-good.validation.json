@@ -1,0 +1,23 @@
+{
+  "id": "01-good",
+  "stage": "translated",
+  "checkedAt": "2026-12-11T19:07:45.155Z",
+  "errors": [],
+  "warnings": [
+    {
+      "level": "warn",
+      "code": "ANCHORS",
+      "message": "1 in-page anchor link(s) (\"#summary\"). Check they still point to the translated headings."
+    }
+  ],
+  "stats": {
+    "sourceBlocks": 17,
+    "translatedBlocks": 17,
+    "techSections": 0,
+    "codeBlocks": 5,
+    "links": 2,
+    "images": 1,
+    "glossaryTerms": 209,
+    "burmeseRatio": 0.47
+  }
+}

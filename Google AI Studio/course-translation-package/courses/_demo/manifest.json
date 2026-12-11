@@ -1,0 +1,27 @@
+{
+  "course": "_demo",
+  "chapters": [
+    {
+      "id": "01-good",
+      "url": "https://example.com/demo/good",
+      "status": "validated",
+      "updatedAt": "2026-12-11T19:07:45.157Z",
+      "title": "Fetching Data",
+      "sourceHash": "sha256:430501f35fa4e8755db26e7fa15d55d87e088c390d014d59799512f04392bf6e",
+      "errors": 0,
+      "warnings": 1,
+      "validatedAt": "2026-12-11T19:07:45.157Z"
+    },
+    {
+      "id": "02-bad",
+      "url": "https://example.com/demo/bad",
+      "status": "failed",
+      "updatedAt": "2026-12-11T19:07:45.209Z",
+      "title": "Forms",
+      "sourceHash": "sha256:76920198cf7de00575feafe6cca6071ee65ee3792b16cbfce7f808eeb0b180b9",
+      "errors": 9,
+      "warnings": 3,
+      "validatedAt": "2026-12-11T19:07:45.209Z"
+    }
+  ]
+}

@@ -5,8 +5,50 @@ license: "web.dev (CC BY 4.0 / Apache 2.0 - verify page license and include sour
 # First run: npm run scrape -- --course webdev-learn-html --discover
 # Then paste the printed chapters list below and check the order.
 chapters:
-  - id: 01-overview
-    url: https://web.dev/learn/html/overview
+  - id: 01-welcome
+    url: https://web.dev/learn/html/welcome?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fwelcome
+  - id: 02-overview
+    url: https://web.dev/learn/html/overview?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Foverview
+  - id: 03-document-structure
+    url: https://web.dev/learn/html/document-structure?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fdocument-structure
+  - id: 04-metadata
+    url: https://web.dev/learn/html/metadata?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fmetadata
+  - id: 05-semantic-html
+    url: https://web.dev/learn/html/semantic-html?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fsemantic-html
+  - id: 06-headings-and-sections
+    url: https://web.dev/learn/html/headings-and-sections?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fheadings-and-sections
+  - id: 07-attributes
+    url: https://web.dev/learn/html/attributes?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fattributes
+  - id: 08-text-basics
+    url: https://web.dev/learn/html/text-basics?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ftext-basics
+  - id: 09-links
+    url: https://web.dev/learn/html/links?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Flinks
+  - id: 10-lists
+    url: https://web.dev/learn/html/lists?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Flists
+  - id: 11-navigation
+    url: https://web.dev/learn/html/navigation?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fnavigation
+  - id: 12-tables
+    url: https://web.dev/learn/html/tables?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ftables
+  - id: 13-forms
+    url: https://web.dev/learn/html/forms?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fforms
+  - id: 14-images
+    url: https://web.dev/learn/html/images?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fimages
+  - id: 15-audio-video
+    url: https://web.dev/learn/html/audio-video?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Faudio-video
+  - id: 16-template
+    url: https://web.dev/learn/html/template?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ftemplate
+  - id: 17-apis
+    url: https://web.dev/learn/html/apis?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fapis
+  - id: 18-focus
+    url: https://web.dev/learn/html/focus?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ffocus
+  - id: 19-inline-text
+    url: https://web.dev/learn/html/inline-text?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Finline-text
+  - id: 20-details
+    url: https://web.dev/learn/html/details?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fdetails
+  - id: 21-dialog
+    url: https://web.dev/learn/html/dialog?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fdialog
+  - id: 22-conclusion
+    url: https://web.dev/learn/html/conclusion?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fconclusion
 
 discover:
   url: https://web.dev/learn/html

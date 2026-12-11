@@ -1,0 +1,79 @@
+{
+  "id": "02-bad",
+  "stage": "translated",
+  "checkedAt": "2026-12-11T19:07:45.208Z",
+  "errors": [
+    {
+      "level": "error",
+      "code": "AI_PREAMBLE",
+      "message": "Translation starts with chatter: \"Sure, here is the translation:\""
+    },
+    {
+      "level": "error",
+      "code": "STALE_TRANSLATION",
+      "message": "source_hash in the translation differs from the current source: the source page changed."
+    },
+    {
+      "level": "error",
+      "code": "TRUNCATED",
+      "message": "Only 9 top-level blocks vs 12 in the source (75%). Output cut off or sections skipped?"
+    },
+    {
+      "level": "error",
+      "code": "HEADING_COUNT",
+      "message": "Headings: 5 in source, 4 in translation."
+    },
+    {
+      "level": "error",
+      "code": "CODE_COUNT",
+      "message": "Code blocks: 2 in source, 1 in translation."
+    },
+    {
+      "level": "error",
+      "code": "CODE_MISSING",
+      "message": "Missing/changed code block(s): \"export async function create(formData: FormData) { const id ...\", \"npm run dev\""
+    },
+    {
+      "level": "error",
+      "code": "LINKS",
+      "message": "Link URLs differ. Missing: \"https://react.dev/reference\"; unexpected: \"https://react.dev/docs\"."
+    },
+    {
+      "level": "error",
+      "code": "IMAGES",
+      "message": "Image URLs differ. Missing: \"https://example.com/images/form.png\"; unexpected: -."
+    },
+    {
+      "level": "error",
+      "code": "ZAWGYI",
+      "message": "Possible Zawgyi text (1 suspicious sequence(s)). Output must be Myanmar Unicode."
+    }
+  ],
+  "warnings": [
+    {
+      "level": "warn",
+      "code": "CODE_EXTRA",
+      "message": "Unexpected code block(s): \"export async function create(formData: FormData) { const id ...\""
+    },
+    {
+      "level": "warn",
+      "code": "GLOSSARY_VERB_MISSING",
+      "message": "VERB term \"validate\" appeared 1 time(s) in source, but English root is missing (expected e.g. \"validate လုပ် / validation\")."
+    },
+    {
+      "level": "warn",
+      "code": "MYANMAR_DIGITS",
+      "message": "Found 2 Myanmar digit(s) (e.g. ၁, ၂). Style guide prefers ASCII 0-9."
+    }
+  ],
+  "stats": {
+    "sourceBlocks": 12,
+    "translatedBlocks": 9,
+    "techSections": 0,
+    "codeBlocks": 2,
+    "links": 1,
+    "images": 1,
+    "glossaryTerms": 209,
+    "burmeseRatio": 0.4
+  }
+}

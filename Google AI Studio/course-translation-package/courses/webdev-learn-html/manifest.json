@@ -1,0 +1,146 @@
+{
+  "course": "webdev-learn-html",
+  "chapters": [
+    {
+      "id": "01-welcome",
+      "url": "https://web.dev/learn/html/welcome?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fwelcome",
+      "status": "converted",
+      "updatedAt": "2026-12-11T19:39:30.042Z",
+      "scrapedAt": "2026-12-11T19:27:57.010Z",
+      "title": "Welcome to Learn HTML!\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences.",
+      "sourceHash": "sha256:b70a2214f849de25d8e1ef3ec54eabef9cc66492cc5e5dd1c06cc11cfad56b3e"
+    },
+    {
+      "id": "02-overview",
+      "url": "https://web.dev/learn/html/overview?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Foverview",
+      "status": "converted",
+      "updatedAt": "2026-12-11T19:42:57.729Z",
+      "scrapedAt": "2026-12-11T19:42:55.155Z",
+      "title": "Overview of HTML\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences.",
+      "sourceHash": "sha256:36c4657773718a7ee0d65ba96b27b1a509148cd613fa09822e69e1a788a63e9d"
+    },
+    {
+      "id": "03-document-structure",
+      "url": "https://web.dev/learn/html/document-structure?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fdocument-structure",
+      "status": "converted",
+      "updatedAt": "2026-12-11T19:44:56.488Z",
+      "scrapedAt": "2026-12-11T19:44:54.758Z",
+      "title": "Document structure\n    \n\n    \n    \n      \n    \n\n    \n      \n      Stay organized with collections\n    \n    \n      \n      Save and categorize content based on your preferences.",
+      "sourceHash": "sha256:735f6f1980f5b8a71dc7a4f034571c28b113975cb8095f67132b1abe4f1a44d5"
+    },
+    {
+      "id": "04-metadata",
+      "url": "https://web.dev/learn/html/metadata?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fmetadata",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "05-semantic-html",
+      "url": "https://web.dev/learn/html/semantic-html?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fsemantic-html",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "06-headings-and-sections",
+      "url": "https://web.dev/learn/html/headings-and-sections?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fheadings-and-sections",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "07-attributes",
+      "url": "https://web.dev/learn/html/attributes?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fattributes",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "08-text-basics",
+      "url": "https://web.dev/learn/html/text-basics?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ftext-basics",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "09-links",
+      "url": "https://web.dev/learn/html/links?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Flinks",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "10-lists",
+      "url": "https://web.dev/learn/html/lists?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Flists",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "11-navigation",
+      "url": "https://web.dev/learn/html/navigation?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fnavigation",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "12-tables",
+      "url": "https://web.dev/learn/html/tables?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ftables",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "13-forms",
+      "url": "https://web.dev/learn/html/forms?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fforms",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "14-images",
+      "url": "https://web.dev/learn/html/images?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fimages",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "15-audio-video",
+      "url": "https://web.dev/learn/html/audio-video?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Faudio-video",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "16-template",
+      "url": "https://web.dev/learn/html/template?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ftemplate",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "17-apis",
+      "url": "https://web.dev/learn/html/apis?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fapis",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "18-focus",
+      "url": "https://web.dev/learn/html/focus?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Ffocus",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "19-inline-text",
+      "url": "https://web.dev/learn/html/inline-text?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Finline-text",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "20-details",
+      "url": "https://web.dev/learn/html/details?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fdetails",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "21-dialog",
+      "url": "https://web.dev/learn/html/dialog?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fdialog",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    },
+    {
+      "id": "22-conclusion",
+      "url": "https://web.dev/learn/html/conclusion?continue=https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%23article-https%3A%2F%2Fweb.dev%2Flearn%2Fhtml%2Fconclusion",
+      "status": "pending",
+      "updatedAt": "2026-12-11T19:27:48.398Z"
+    }
+  ]
+}
