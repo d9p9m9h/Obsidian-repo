@@ -254,3 +254,49 @@ npm run status -- --course webdev-learn-html
 | `npm run finalize -- --course X` | Clean, merge parts, restore placeholders, stamp frontmatter, export | `--chapter ID`, `--stage translated\|reviewed\|approved`, `--export DIR` |
 | `npm run validate -- --course X` | Structure, code, link, image, glossary, Tech Section, Zawgyi စစ် | `--chapter ID`, `--stage translated\|reviewed`, `--strict` |
 | `npm run status -- --course X` | Chapter အားလုံးရဲ့ status, error/warning အရေအတွက် ပြ | — |
+
+---
+
+**တိုတိုဖြေရရင် — Workflow script (`npm run prompt`) ကို သုံးမယ်ဆိုရင် `glossary.yml` ကို သီးသန့် upload ပေးစရာ မလိုပါဘူး။**
+
+### ဘယ်အချိန် Upload ပေးဖို့ လို/မလို
+
+1. **`npm run prompt` သုံးတဲ့အခါ (Recommended — မလိုပါ)**
+   * `npm run prompt -- --course webdev-learn-html --chapter 04-metadata` ကို run လိုက်ရင် script က `config/glossary.yml` နဲ့ `courses/webdev-learn-html/glossary.yml` နှစ်ခုလုံးကို ဖတ်ပြီး **ဒီ `04-metadata.md` ထဲမှာ တကယ်ပါတဲ့ terms တွေကိုပဲ စစ်ထုတ်ကာ** `reports/04-metadata.prompt.md` ထဲ အလိုအလျောက် ထည့်ပေးပါတယ်။
+   * AI Studio ထဲ `config/system-instruction.md` (System Instructions မှာ) နဲ့ `reports/04-metadata.prompt.md` (Chat ထဲမှာ) ကို paste ထည့်ရုံပါပဲ။ Term 150+ လုံး upload ထည့်ပေးတာထက် token ပိုသက်သာပြီး AI အာရုံမများစေပါဘူး။
+2. **Script မသုံးဘဲ `.md` ဖိုင် တိုက်ရိုက် upload လုပ်ပြီး ဘာသာပြန်ခိုင်းတဲ့အခါ (လိုပါတယ်)**
+   * အခုလို `04-metadata.md` ကို Chat ထဲ တိုက်ရိုက် upload ပေးပြီး ဘာသာပြန်ခိုင်းမယ်ဆိုရင်တော့ `glossary.yml` (နဲ့ `system-instruction.md`) ကိုပါ တွဲပေးမှ `MY` (`my(en)`), `EN`, `VERB` စည်းမျဉ်းတွေကို AI က တိတိကျကျ လိုက်နာနိုင်မှာပါ။
+
+*(သတိပြုစရာ တစ်ခု)* — သင်တင်ပေးထားတဲ့ `courses/webdev-learn-html/glossary.yml` ထဲမှာ global `config/glossary.yml` ထဲက terms 150+ လုံးပါ ထပ်တူ ထည့်ထားတာ တွေ့ရပါတယ်။ Pipeline က `config/glossary.yml` ကို အလိုအလျောက် load လုပ်ပြီးသားမို့ `courses/webdev-learn-html/glossary.yml` ထဲမှာ HTML/web.dev သီးသန့် terms တွေပဲ ထားရင် ပိုသန့်ရှင်းပါတယ် (အခုအတိုင်းထားလည်း duplicate error တော့ မတက်ပါဘူး)။
+
+---
+
+### ဘာသာမပြန်ခင် သင့် `04-metadata.md` ကို စစ်ကြည့်ပေးချက် (အရမ်းအရေးကြီး!)
+
+ပထမဆုံး scrape ဖြစ်တာမို့ `04-metadata.md` ကို ဖတ်ကြည့်တဲ့အခါ **ပုံတွေ (`../assets/*.png`) နဲ့ markdown structure ကောင်းကောင်း ထွက်လာပေမဲ့** ဘာသာမပြန်ခင် ပြင်သင့်တဲ့ အချက် **၃ ခု** တွေ့ရပါတယ်:
+
+1. **Title / H1 နဲ့ အောက်ခြေမှာ Website UI စာတွေ ရောပါနေပါတယ်**:
+   * **ထိပ်ဆုံး H1**: `# Metadata Stay organized with collections Save and categorize content based on your preferences.` (Collection bookmark UI စာတွေ ပါလာတာပါ)
+   * **On this page TOC**: `#the_required_meta_tags_revisited` စတဲ့ anchor list
+   * **Quiz အဖြေတွေ ပွင့်ထွက်နေခြင်း**: `Check your understanding` အောက်မှာ `Try again.` / `Correct!` ဆိုတဲ့ hidden feedback စာတွေ ပါလာပါတယ်
+   * **အောက်ဆုံး Nav & Rating**: `Previous arrow_back Document structure`, `Next Semantic HTML arrow_forward`, `Was this helpful?`
+   * **ပြင်နည်း (Browser ပြန်ဖွင့်စရာ မလိုပါ)**:
+     `courses/webdev-learn-html/00-raw/04-metadata.html` ကို VS Code မှာ ဖွင့်ပြီး `Ctrl+F` နဲ့ `"Stay organized with collections"`, `"On this page"`, `"Was this helpful?"`, `"arrow_back"` တို့ကို ရှာကြည့်ပါ။ အဲဒါတွေကို အုပ်ထားတဲ့ HTML tag/class (ဥပမာ `<devsite-toc>`, `<devsite-bookmark>` စသည်) တွေကို `courses/webdev-learn-html/course.yml` ရဲ့ `selectors.remove` ထဲ ထည့်ပြီး:
+     ```bash
+     npm run convert -- --course webdev-learn-html --chapter 04-metadata
+     ```
+     ပြန် run လိုက်ရုံနဲ့ သန့်သွားပါလိမ့်မယ်။
+
+2. **Chapter ရှည်ပြီး Code Block 9 ခု (HTML ရှည်ကြီးအပါအဝင်) ပါနေပါတယ်**:
+   * `04-metadata.md` က စာလုံး ~15,600 ရှိတာမို့ AI Studio မှာ တစ်ခါတည်း ပြန်ရင် output ဖြတ်ကျတာမျိုး မဖြစ်အောင်:
+     ```bash
+     npm run prompt -- --course webdev-learn-html --chapter 04-metadata --mode translate --placeholders --max-chars 10000
+     ```
+     နဲ့ ထုတ်သုံးတာ အကောင်းဆုံးပါ (`@@CODE_1@@` ... `@@CODE_9@@` နဲ့ part ခွဲပေးပြီး `npm run finalize` က ပြန်ပေါင်းပေးပါလိမ့်မယ်)။
+
+3. **Code Blocks တွေမှာ Language tag (`html`) မပါသေးပါ**:
+   * Code block တွေက ` ``` ` အလွတ်ဖြစ်နေပါတယ် (web.dev ရဲ့ HTML code block element ကြောင့်ပါ)။ Validation တော့ မထိခိုက်ပေမဲ့ HTML syntax highlight လိုချင်ရင် `00-raw/04-metadata.html` ထဲက `<pre>` tag ပုံစံကို ကြည့်ပြီး ညှိလို့ရပါတယ်။
+
+**ဘယ်လို ဆက်လုပ်ချင်ပါသလဲ?**
+1. `00-raw/04-metadata.html` ထဲက `"Stay organized"`, `"On this page"`, `"Was this helpful?"` နားက HTML code snippet လေးတွေ ကူးပေးရင် `webdev-learn-html/course.yml` အတွက် `selectors.remove` အတိအကျ ထုတ်ပေးပါမယ် (ဒါဆို `web.dev/learn/*` chapter အားလုံး တစ်ခါတည်း သန့်သွားပါမယ်)။
+2. ဒါမှမဟုတ် ဒီဖိုင်အတိုင်းပဲ ဘာသာပြန်စမ်းချင်ရင်လည်း အခုတန်း ပြန်ပေးလို့ ရပါတယ်။
