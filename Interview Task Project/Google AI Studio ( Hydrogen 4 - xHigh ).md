@@ -299,7 +299,7 @@ OpenCode features တွေက ဒီလောက်သိရင် Interview Ta
 
 ## You
 
-ငါ ဖြေခဲ့တဲ့ role က intern role ။ ငါကတော့ intern အနေနဲ့ပဲ စချင်တယ်။ 
+ငါ ဖြေခဲ့တဲ့ role က intern role ။ အခု ငါတို့ လုပ်မယ့် project ရလဒ်ကို ကြည့်ပြီး တော့ ငါ့ကို paid intern ဒါမှမဟုတ် unpaid intern အဖြစ် သတ်မှတ်ပေးလိမ့်မယ်။ ငါကတော့ intern အနေနဲ့ပဲ စချင်တယ်။ 
 
 **အသုံးပြုမယ့် tech stack က ကျတော့**
 - React
