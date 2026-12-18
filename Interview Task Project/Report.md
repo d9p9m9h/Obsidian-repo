@@ -1,78 +1,72 @@
- # STEP 2
+# STEP 3
 
-Task ပြီးပါပြီ။ Report ကို အောက်မှာ ရေးထားပါတယ်။
+Task ပြီးပါပြီ။ Report အောက်မှာ ရေးထားပါတယ်။
 
-## 1. Files ဖန်တီး/ပြောင်းလဲမှု
+## 1. Plan (before editing)
+- Part A: `limits.ts`, `types.ts` ထပ်ထည့် → `app/api/validate/route.ts` → `ValidatorForm.tsx` (client) → `page.tsx` က Server Component အတိုင်း `ValidatorForm` ကို render။
+- Part B: textarea တစ်ခုချင်းစီအောက် native file input + label၊ `file.text()` နဲ့ ဖတ်၊ extension/size/empty ကို client မှာ စစ်၊ error ကို `role="alert"` နဲ့ ပြ။
+- `checkStructure` နဲ့ parser ကို မထိပါ။ Dependency အသစ် မထည့်ပါ။
 
-**ဖန်တီးထားသော files**
-- `lib/validate/types.ts` — `IssueLevel`, `IssueCategory`, `Issue` types
-- `lib/validate/markdown.ts` — `parseMarkdown`, `collectNodes`, အပိုထည့်ထားသော `isParent` guard
-- `lib/validate/structure.ts` — `checkStructure`, `checkHeadings`, `checkCodeBlocks`, `checkUrls`
+## 2. Files created and changed
+**အသစ်**
+- `app/api/validate/route.ts` — `POST` handler; invalid JSON / non-string / empty-after-trim / ကျော် `MAX_CHARS` → 400 `{ error }`၊ အောင်မြင် → 200 `{ issues: checkStructure(source, translated) }`။
+- `app/components/ValidatorForm.tsx` — `"use client"`; textarea state, status state, issues, file error state အားလုံး ဒီမှာ။ Validate flow, results list, upload ၂ ခု။
+- `lib/validate/limits.ts` — `MAX_CHARS`, `MAX_FILE_BYTES`.
 
-**ပြောင်းလဲသော files**
-- `package.json` — dependency 4 ခု ထည့်ထား
-- `pnpm-lock.yaml` — install ကြောင့် အလိုအလျောက် ပြောင်း
+**ပြောင်း**
+- `app/page.tsx` — Server Component အတိုင်း; textarea/button အစား `<ValidatorForm />`။
+- `lib/validate/types.ts` — `ValidateRequest`, `ValidateResponse` ထပ်ထည့် (ရှိပြီးသား types မပြောင်း)။
 
-`app/page.tsx`, `app/layout.tsx`, `app/components/*`, `AGENTS.md` ကို ဒီ task မှာ မထိပါ။ (`git status` မှာ `M AGENTS.md` မြင်ရတာက user ကိုယ်တိုင် "Respons language" section ထည့်ထားလို့ပါ။)
+`ValidationStatusPanel.tsx` ကို မပြင်ပါ (`role="status"` + `aria-live="polite"` ရှိပြီးသား)။ `structure.ts`, `markdown.ts` ကို မထိပါ။
 
-## 2. Dependencies ထည့်ထားမှု
+## 3. Dependencies
+မထည့်ပါ (0)။ `package.json` / `pnpm-lock.yaml` မပြောင်း။
 
-| Package | Version | ဘာကြောင့် |
+## 4. Command results
+
+**Executed**
+| Command | ရလဒ် |
+|---|---|
+| `pnpm lint` | ✅ exit 0 — `$ eslint` ပဲ ထွက်၊ error/warning မရှိ |
+| `pnpm exec tsc --noEmit` | ✅ exit 0 — output မရှိ |
+| `pnpm build` | ✅ exit 0 — `✓ Compiled successfully in 4.9s`, `Finished TypeScript in 5.3s`, `✓ Generating static pages (5/5)`; `/` = static, `/api/validate` = ƒ dynamic |
+
+**curl (`curl.exe`, dev server, `POST /api/validate`)**
+| Case | Status | Body |
 |---|---|---|
-| `unified` | `11.0.5` | Markdown ကို AST အဖြစ် parse လုပ်ဖို့ pipeline |
-| `remark-parse` | `11.0.0` | Markdown ကို mdast tree ပြောင်းပေးဖို့ |
-| `remark-gfm` | `4.0.1` | GFM syntax (table, autolink စသဖြင့်) ဖတ်နိုင်ဖို့ |
-| `@types/mdast` | `4.0.4` (dev) | pnpm strict resolution မှာ `mdast` types ရှာမတွေ့လို့ ထည့် |
+| (a) heading level ကွဲ valid pair | 200 | `{"issues":[{"code":"STRUCT_HEADING_LEVEL","level":"error","category":"structure","message":"Heading 2 should be level 2, found level 3.","line":2}]}` |
+| (b) identical docs | 200 | `{"issues":[]}` |
+| (c) malformed JSON | 400 | `{"error":"Request body must be valid JSON."}` |
+| (d) missing `translated` | 400 | ``{"error":"`translated` must be a string."}`` |
+| (e) empty `source` | 400 | ``{"error":"`source` must not be empty."}`` |
 
-## 3. Command ရလဒ်များ
+**Browser UI (in-app browser, dev server — visually exercised)**
+- စဖွင့်ချိန်: "Ready to validate", Validate button disabled။
+- နှစ်ခုလုံးဖြည့်ပြီး click → "Validation completed. 1 error, 0 warnings found." + list: `ERROR` · `STRUCT_HEADING_LEVEL` · message · `(line 2)`။
+- Result ပြီးနောက် textarea ပြင် → status "Ready to validate" ပြန်၊ list ရှင်း။
+- Identical docs → "Validation completed. No errors or warnings were found." + "No structure issues found"။
+- `bad.txt` upload → `role="alert"` "Please choose a .md or .markdown file.", textarea မပြောင်း။
+- `good-burmese.md` (UTF-8 Burmese) upload → textarea ထဲ မြန်မာစာသား မှန်မှန်ဝင်၊ status reset → ပြန် validate → zero issues။
+- Console errors: 0။
 
-| Command | ရလဒ် | အဓိက output |
-|---|---|---|
-| `pnpm lint` | ✅ pass (exit 0) | `$ eslint` ပဲ ထွက်ပြီး error/warning မရှိ |
-| `pnpm exec tsc --noEmit` | ✅ pass (exit 0) | output မရှိ |
-| `pnpm build` | ✅ pass (exit 0) | `✓ Compiled successfully in 20.6s`, `Finished TypeScript in 4.5s`, `✓ Generating static pages (4/4)` |
+**Hand-traced (not executed)**
+- UI ၏ loading state (local response မြန်လွန်းလို့ မမြင်ရ），network failure error message၊ non-2xx error message display၊ too-large file၊ empty file၊ `file.text()` read error တို့ကို code လမ်းကြောင်းအရသာ စစ်ထားပြီး browser မှာ မစမ်းရသေးပါ။
 
-**ပထမ run မှာ ရှိခဲ့တဲ့ error များနဲ့ ပြင်ဆင်မှု**
-- `TS2307: Cannot find module 'mdast'` → `pnpm add -D @types/mdast` နဲ့ ဖြေရှင်း
-- `node.children is of type 'unknown'` → `isParent(node): node is Parent` guard နဲ့ ဖြေရှင်း
-- `Node is not assignable to Link | Image` → `isUrlNode(node): node is Link | Image` guard နဲ့ ဖြေရှင်း
+**Not done**
+- Automated tests မရှိ (ညွှန်ကြားချက်အတိုင်း)။ Commit/push မလုပ်ပါ။
 
-`as` cast မရှိပါ၊ `any` မရှိပါ။
+## 5. Decisions not specified in the prompt
+- Results list ကို status panel နဲ့ textareas အကြား၊ `<section aria-label="Validation results">` ထဲမှာ ထားတယ်။
+- Response shape ကို client မှာ `isIssue` / `isValidateResponse` guards နဲ့ စစ်တယ်; မကိုက်ရင် `error` status "The server response did not match the expected format."။
+- Non-2xx ဆိုရင် server ရဲ့ `error` message ကို သုံးမယ်၊ JSON မဟုတ်ရင် "Validation request failed with status N."။
+- `status.kind === "loading"` ဖြစ်နေစဉ် textarea ပြင်တာက result ကို reset မလုပ်ပါ (`complete`/`error` မှသာ reset) — in-flight response ကို ဆက်စောင့်ဖို့။
+- Route ထဲမှာ `checkStructure` ကို try/catch မခတ်ပါ (never throw လို့ သတ်မှတ်ထားတဲ့ pure function)။ Server က မူရင်း string ကို ပြင်မထားဘဲ တိုက်ရိုက် pass လုပ်တယ် (trim က emptiness စစ်ဖို့ပဲ)။
+- Loading ဖြစ်နေစဉ် button text "Validating..." ပြောင်းတယ်။
+- File စစ်တဲ့အစီအစဉ်: extension → empty → too large; message အားလုံး English။
+- `lib/validate/limits.ts` ကို client component က import တယ် (constant ပဲ၊ server-only code မပါ)။
 
-## 4. Check တစ်ခုချင်း စည်းမျဉ်းနှင့် ဥပမာ (hand-traced, not executed — လက်နဲ့ ခြေရာခံထားသည်၊ run မလုပ်ထားပါ)
-
-**a) `checkHeadings`**
-- စည်းမျဉ်း: Source နဲ့ Translation မှာ heading အရေအတွက် တူရမယ်၊ နောက် index တစ်ခုချင်းစီရဲ့ depth (`#` အရေအတွက်) တူရမယ်။
-- ဥပမာ (Source 3 lines / Translated 2 lines):
-  - Source: `# Title` / `## Section`
-  - Translated: `# ခေါင်းစဉ်` / `### ကဏ္ဍ`
-  - ရလဒ်: index 0 တူ (1 vs 1)၊ index 1 မတူ (2 vs 3) → `{ code: "STRUCT_HEADING_LEVEL", level: "error", category: "structure", message: "Heading 2 should be level 2, found level 3.", line: 2 }`
-
-**b) `checkCodeBlocks`**
-- စည်းမျဉ်း: code block အရေအတွက် တူရမယ်၊ index တစ်ခုချင်းစီရဲ့ language နဲ့ content (value) တူရမယ်။
-- ဥပမာ:
-  - Source: ```` ```js\nconst a = 1;\n``` ````
-  - Translated: ```` ```python\nconst a = 1;\n``` ````
-  - ရလဒ်: `{ code: "STRUCT_CODE_LANG", level: "error", category: "structure", message: 'Code block 1 should use language "js", found "python".', line: 1 }` (content တူတာမို့ `STRUCT_CODE_CONTENT` မထွက်ပါ)
-
-**c) `checkUrls`**
-- စည်းမျဉ်း: link နဲ့ image က URL တွေကို document order အတိုင်း စုပြီး အရေအတွက်နဲ့ တစ်ခုချင်းစီရဲ့ URL တူရမယ်။
-- ဥပမာ:
-  - Source: `[docs](https://a.com)`
-  - Translated: `[စာတမ်း](https://b.com)`
-  - ရလဒ်: `{ code: "STRUCT_URL_MISMATCH", level: "error", category: "structure", message: 'URL 1 should be "https://a.com", found "https://b.com".', line: 1 }`
-
-**Count မတူတဲ့အခါ**: `STRUCT_HEADING_COUNT`, `STRUCT_CODE_COUNT`, `STRUCT_URL_COUNT` ထွက်မယ်၊ ဒါပေမယ့် နှစ်ဖက်လုံးမှာ ရှိတဲ့ index တွေကို ဆက်နှိုင်းယှဉ်တာမို့ ပြဿနာတွေ တတ်နိုင်သလောက် မြင်ရမယ်။ Empty string နှစ်ခုဆို `[]` ပြန်မယ်။
-
-## 5. မသေချာမှု / prompt မှာ မပါဘဲ ဆုံးဖြတ်ထားမှုများ
-
-- `structure.ts` မှာ `collectUrls` နဲ့ `isUrlNode` ကို ထည့်ထားတယ် — link နဲ့ image ကို document order တစ်ခုတည်း စုနိုင်ဖို့ပါ (link တွေကိုအရင်၊ image တွေကိုနောက် ခွဲစုရင် order မှားမှာမို့)။
-- `markdown.ts` ကနေ `isParent` ကို export လုပ်ထားတယ် — `structure.ts` က walker မှာ ပြန်သုံးဖို့ပါ။
-- `countLabel` helper ထည့်ထားတယ် — message တွေမှာ "1 heading" / "2 headings" စသဖြင့် grammar မှန်ဖို့ပါ။
-- Count mismatch issue တွေမှာ `line` မထည့်ထားပါ (node တစ်ခုတည်းနဲ့ မသက်ဆိုင်လို့)။ Per-index issue တွေမှာ translated node ရဲ့ `position?.start.line` ကို သုံးထားတယ်။
-- `lang` မရှိတဲ့ code block ကို message မှာ `"none"` လို့ ပြထားတယ်။
-- `@types/mdast` ရဲ့ `Node` က union မဟုတ်ဘဲ base interface ဖြစ်တာကြောင့် `collectNodes` က `Node[]` ပြန်ပြီး၊ `filter(isHeading)` / `filter(isCode)` predicates နဲ့ သီးသန့် type ခွဲထားတယ်။
-- `pnpm add` က ရှိပြီးသား peer warning တစ်ခု ပြတယ်: `✗ 1 peer dependency has issues: eslint` — ဒီ task နဲ့ မဆိုင်ပါ၊ မပြင်ထားပါ။
-- Next.js agent-feedback reporting pass ကို ညွှန်ကြားချက်အတိုင်း မလုပ်ပါ။
-
----
+## 6. Unverified or uncertain items
+- **Route Handler body-size default limit — not verified**: installed docs မှာ Route Handler အတွက် default limit မဖော်ပြပါ။ Server Actions 1MB နဲ့ proxy 10MB က ဒီ project နဲ့ မသက်ဆိုင်ပါ (proxy/middleware မရှိ)။ ကိုယ်တိုင် `MAX_CHARS` ကို route ထဲမှာ စစ်ထားတယ်။
+- Browser UI မှာ loading spinner၊ network error၊ 400 error message ပြသမှု၊ too-large/empty/read-error file case တွေကို မစမ်းရသေးပါ — hand-traced သာ။
+- `pnpm dev` က "Slow filesystem detected" warning ပြခဲ့တယ် — environment ဆိုင်ရာပဲဖြစ်ပြီး functionality မထိခိုက်ပါ။
+- `checkStructure` / parser မှာ bug မတွေ့ပါ။
