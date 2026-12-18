@@ -406,3 +406,87 @@ FINAL REPORT FORMAT
 "OK" ပြောရင် ချက်ချင်းရေးမယ်။ Parser (၂) ကို မင်းက ပြောင်းချင်ရင် ပြောပါ၊ prompt နဲ့ Notion edit နှစ်ခုလုံး ပြန်ပြင်ပေးမယ်။
 
 ---
+## STEP 3
+
+Approve လုပ်တာ လက်ခံပါတယ်။ Notion ကို အရင် update လုပ်ပြီးမှ prompt ထုတ်ပေးပါမယ်။
+
+Notion Decision Log ကို update လုပ်ပြီးပါပြီ။
+
+- Step 2 completed record ထည့်ပြီး (status: reported only, not verified)
+- Needs verification 3 ခု ထည့်ပြီး
+- Parser နဲ့ `checkStructure` ကို Confirmed အဖြစ် ပြောင်းပြီး၊ next task ကို "UI/API wiring + file upload" လို့ မှတ်ပြီး
+- Open items 2 ခု ထည့်ပြီး (code-block comment rule၊ count mismatch ပြီးနောက် index နဲ့ ဆက်နှိုင်းယှဉ်ခြင်း)
+
+## OpenCode prompt (STEP 3)
+Plan mode မှာ အရင် paste လုပ်ပါ။ Plan ကို review လုပ်ပြီးမှ Build mode ပြောင်းပါ။ Mode ပြောင်းတဲ့ key ကို installed version မှာ စစ်ပါ။
+
+```
+# STEP 3 — Wire Validate to checkStructure (API + UI) and add Markdown file upload
+
+Start in PLAN mode. Do not edit any file until I approve your plan.
+
+## Context
+- Next.js App Router, TypeScript, Tailwind CSS, pnpm only. Follow AGENTS.md, including its response-language section.
+- Existing: app/page.tsx, app/layout.tsx, app/components/ValidationStatusPanel.tsx (states: idle, loading, complete, error), two textareas, a disabled Validate button, and lib/validate/{types,markdown,structure}.ts with checkStructure(source, translated): Issue[].
+- Read these files first. Do not assume their contents.
+
+## Goal
+The user pastes or uploads a .md file into each textarea, clicks Validate, and sees the issues returned by checkStructure.
+
+## Part A — Wiring (finish and verify before starting Part B)
+1. API: create app/api/validate/route.ts (POST). Request body: { source: string, translated: string }. Response 200: { issues: Issue[] }. Response 400: { error: string } for invalid JSON, a missing or non-string field, an empty value after trim, or a value longer than MAX_CHARS. Call checkStructure as-is.
+2. Put constants in lib/validate/limits.ts: MAX_CHARS = 1_000_000 and MAX_FILE_BYTES = 1_000_000. Add shared types ValidateRequest and ValidateResponse to lib/validate/types.ts (add only; do not change existing types).
+3. UI: create app/components/ValidatorForm.tsx as a Client Component ("use client") that owns the textarea state, the status state, and the issues. Keep app/page.tsx a Server Component that renders it. Keep both labels "MD⇩" and the current placeholders unchanged (they are intentional).
+4. Validate button: enabled only when both textareas are non-empty after trim and status is not loading. On click: status loading, then fetch POST /api/validate, then complete or error. Handle network failure, non-2xx, and invalid JSON in the response, each with a readable error message.
+5. Results: render a simple list below the status panel showing level, code, message, and line (when present). Render plain text only; never use dangerouslySetInnerHTML. Show the level as a text label, not by color alone. Zero issues: show "No structure issues found".
+6. Editing a textarea or uploading a file after a result resets status to idle and clears the issues.
+7. Adapt ValidationStatusPanel minimally to its existing props. Make sure status changes are announced (aria-live) if they are not already.
+
+## Part B — File upload
+1. Add an upload control next to each textarea: a native <input type="file" accept=".md,.markdown,text/markdown"> with a proper <label>.
+2. Read the file in the browser with file.text() (UTF-8, so Burmese text works). No server upload and no new dependency. The content replaces the textarea value and stays editable.
+3. Client checks before reading: extension is .md or .markdown (case-insensitive); file.size <= MAX_FILE_BYTES; file is not empty.
+4. On any failure (wrong type, too large, empty, read error) show an inline message near that control with role="alert". Do not change the textarea content.
+5. Reset input.value after each selection so the same file can be chosen again.
+
+## Constraints
+- No new dependencies. No tests (test runner is not decided). No `any`. No `as` casts.
+- Do not change checkStructure or the parser logic. If you think there is a bug, report it and stop. Do not fix it silently.
+- Do not touch AGENTS.md. Do not commit or push.
+- Keep the code simple enough for a junior developer to explain. Add short comments only where a line is not obvious.
+- Check Route Handler conventions and request-body-size behavior against the installed Next.js docs (node_modules/next/dist/docs if present). If you cannot verify, write "not verified". Do not guess.
+
+## Verification (run these and report actual results)
+1. pnpm lint, pnpm exec tsc --noEmit, pnpm build.
+2. Start the dev server and call the API with curl: (a) a valid pair that differs in one heading level; (b) two identical documents (expect issues: []); (c) malformed JSON; (d) a missing field; (e) an empty string. Report each status code and body.
+3. If you cannot use a browser, say the UI states were not visually exercised.
+Separate clearly: executed / hand-traced / not done.
+
+## Report format (Burmese, technical terms in English)
+1. Plan (before editing)
+2. Files created and changed
+3. Dependencies (expect none)
+4. Command results
+5. Decisions you made that this prompt did not specify
+6. Unverified or uncertain items
+```
+
+## Confirmed
+- Next task ကို Depar ရွေးထားပြီးဖြစ်ပါတယ်: UI/API wiring နဲ့ file upload
+
+## Proposals (ကျွန်တော်ထည့်ထားတာ၊ ဒါတွေက decision မဟုတ်သေးပါ)
+- Upload ကို browser ထဲမှာပဲ `file.text()` နဲ့ ဖတ်ပါမယ်။ Server upload မလုပ်ပါဘူး၊ dependency လည်း မလိုပါဘူး။
+- Client Component (`ValidatorForm`) ကို သီးခြားခွဲပြီး `page.tsx` ကို Server Component အဖြစ် ထားပါမယ်။
+- Input ပြောင်းရင် status ကို `idle` ပြန်ထားပါမယ်။ Stale result မမြင်ရအောင်ပါ။
+- Server ဘက်မှာ input validation (400) ထည့်ပါမယ်။
+- Curl နဲ့ API ကို တကယ် run ပြီး စစ်ပါမယ်။
+- Error message ကို plain text နဲ့ ပြပါမယ်၊ `aria-live` ထည့်ပါမယ်။
+- `limits.ts` ထဲက ကန့်သတ်ချက်အရေအတွက်တွေက ကျွန်တော် ရွေးထားတာပါ။
+
+## Open questions
+1. Limits (1 MB file, 1,000,000 chars) ကို သဘောတူလား၊ ပြင်မလား။
+2. Route Handler request-body size limit အကြောင်း ကျွန်တော်မသေချာပါဘူး၊ OpenCode ကို installed docs နဲ့ စစ်ခိုင်းထားပါတယ်။
+
+OpenCode report ပြန်ရရင် ChatGPT review ကို အရင်လုပ်ပြီးမှ ကျွန်တော့်ဆီ final audit ပို့ပါ။
+
+---
