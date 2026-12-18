@@ -311,3 +311,43 @@ Task ပြီးပါပြီ။ Report အောက်မှာ ရေးထ
 **Build mode** ကို ပြောင်းပေးပါ၊ ပြီးရင် ဒီအတိုင်း အကောင်အထည်ဖော်ပါမယ်။
 
 ---
+
+## STEP 4
+
+ပြီးပါပြီ။ ပြောင်းထားတာတွေနဲ့ စမ်းသပ်ရလဒ်တွေ အောက်မှာ ရေးထားပါတယ်။
+
+## ပြောင်းလဲထားသော files (၃ ခု)
+- `app/components/ValidatorForm.tsx`
+  - Results list: `max-h-64 overflow-y-auto` (256px ကန့်သတ် + scroll)၊ row တစ်ခုချင်းစီကို ၂ လိုင်းပုံစံ။
+  - `ERROR` → `text-red-400`, `WARNING` → `text-amber-400`; line number ကို `Line N` pill badge (`bg-zinc-800 text-cyan-300`) နဲ့ ပြ။
+  - Upload control: native input ကို `peer sr-only` ဖျောက်ပြီး label ကို pill button "Upload .md"; ရွေးထားတဲ့ filename ကို ဘေးမှာ ပြ ("No file chosen" → filename)။
+  - 3s minimum loading: `requestValidation()` + `delay(3000)` ကို `Promise.all` နဲ့ စောင့်; success/error နှစ်မျိုးလုံး အနည်းဆုံး 3s loading ပြ။ Server route မထိပါ။
+- `app/components/ValidationStatusPanel.tsx` — loading state ကို CSS cup + steam wisps ၃ ခု + shimmer စာသား + sliding progress bar ဖြစ်အောင် ပြောင်း; panel content ကို `min-h-10` ပေးထားလို့ state တွေကြား အမြင့်မပြောင်းလွယ်ပါ; `role="status"` + `aria-live="polite"` အတိုင်း။
+- `app/globals.css` — `steam-rise`, `loading-shimmer`, `loading-slide` keyframes နဲ့ class များ; `prefers-reduced-motion: reduce` မှာ animation ရပ်။
+
+Dependency အသစ် မထည့်ပါ။ API route, `lib/validate/*`, `page.tsx` မထိပါ။
+
+## Command ရလဒ်များ (Executed)
+| Command | ရလဒ် |
+|---|---|
+| `pnpm lint` | ✅ exit 0 — error/warning မရှိ |
+| `pnpm exec tsc --noEmit` | ✅ exit 0 — output မရှိ |
+| `pnpm build` | ✅ exit 0 — `✓ Compiled successfully in 3.5s`, `Finished TypeScript in 10.1s`, `✓ Generating static pages (5/5)` |
+
+## Browser စမ်းသပ်မှု (Executed — in-app browser, localhost:3000)
+- **Loading animation**: click ပြီး 600ms အကြာ `.steam-cup` (wisp ၃ ခု)၊ `.loading-shimmer` (animation name `loading-shimmer`)၊ `.loading-bar` ရှိနေကြောင်း၊ button "Validating..." disabled ဖြစ်ကြောင်း စစ်ပြီး screenshot ရိုက်ထားတယ်။
+- **3s timing**: in-page `performance.now()` နဲ့ တိုင်းတာ click → result = **3028 ms**။
+- **Results list**: `ERROR` computed color = red (`lab(63.7 60.7 31.3)` = red-400)၊ `Line 2` badge က cyan-300 on zinc-800။ Heading ၁၂ ခုကွဲတဲ့ input နဲ့ စမ်းတဲ့အခါ item 12 ခု၊ `scrollHeight 692 > clientHeight 254`, `maxHeight 256px`, `overflowY auto` — scroll ဖြစ်ကြောင်း အတည်ပြု။
+- **Upload**:
+  - `bad.txt` → `role="alert"` "Please choose a .md or .markdown file.", filename "No file chosen" အတိုင်း, textarea မပြောင်း။
+  - `good-burmese.md` → filename "good-burmese.md" ပေါ်၊ textarea ထဲ မြန်မာစာသား ဝင်၊ status "Ready to validate" ပြန်၊ result list ရှင်း။
+- **Zero issues**: identical docs → "No structure issues found"။
+- **Console errors**: 0။
+
+## မစမ်းရသေးတာ / မသေချာတာ
+- File upload control ကို keyboard (Tab → focus ring → Enter) နဲ့ မစမ်းရသေးပါ — `peer-focus-visible:ring-2` class ထည့်ထားပေမယ့် visually မစစ်ရသေးပါ။
+- `prefers-reduced-motion: reduce` အောက် animation ရပ်တာကို browser မှာ မစမ်းရသေးပါ (CSS rule သာ ရေးထားတယ်)။
+- Port 3000 မှာ dev server တစ်ခု ရှိပြီးသားမို့ (user ရဲ့ server ဖြစ်နိုင်) အဲဒါကို မထိဘဲ စမ်းခဲ့တယ်; ငါ့ `pnpm dev` က port မလွတ်လို့ exit ဖြစ်ခဲ့ပါတယ်။
+
+---
+
