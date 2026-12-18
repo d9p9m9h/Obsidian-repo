@@ -35,6 +35,7 @@ Outside of headings, most structured text is made up of a series of paragraphs. 
 `<p>` tag; the closing tag is optional but always advised.
 
 The #about section has a heading and a few paragraphs:
+
 <iframe allow="camera; clipboard-read; clipboard-write; encrypted-media; geolocation; microphone; midi;" loading="lazy" src="https://codepen.io/web-dot-dev/embed/jOKdjQm?height=300&amp;theme-id=light&amp;default-tab=html%2Cresult&amp;editable=true" style="height: 100%; width: 100%; border: 0;" title="Pen jOKdjQm by web-dot-dev on Codepen"></iframe>
 
 This section is not a landmark as it doesn't have an accessible name. To turn this into a `region`, which is a landmark role, you can use `aria-labelledby` to provide the accessible name:
@@ -78,6 +79,7 @@ If the quote from Blendan Smooth was taken from her offline magazine, you would 
 The citation element `<cite>` has no implicit role and should get its accessible name from its contents; don't include an `aria-label`.
 
 To provide credit where credit is due when you can't make the content visible, there is the `cite` attribute which takes as its value the URL of the source document or message for the information quoted. This attribute is valid on both `<q>` and `<blockquote>`. While it's a URL, it is machine readable but not visible to the reader:
+
 <iframe allow="camera; clipboard-read; clipboard-write; encrypted-media; geolocation; microphone; midi;" loading="lazy" src="https://codepen.io/web-dot-dev/embed/NWzoZob?height=300&amp;theme-id=light&amp;default-tab=html%2Cresult&amp;editable=true" style="height: 100%; width: 100%; border: 0;" title="Pen NWzoZob by web-dot-dev on Codepen"></iframe>
 
 While the `</p>` closing tag is optional (and always recommended), the `</blockquote>` closing tag is always required.
