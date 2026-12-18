@@ -351,3 +351,44 @@ Dependency အသစ် မထည့်ပါ။ API route, `lib/validate/*`, `p
 
 ---
 
+## STEP 5
+
+## Plan — Status panel ကို LED ဆိုင်းဘုတ်ပုံစံ ပြောင်းခြင်း
+
+### ၁။ ပုံစံ (Visual)
+- Panel ကို LED board ဖြစ်အောင် — အနက်ရောင် နောက်ခံ (`bg-black` နီးပါး)၊ dot grid ပုံစံ အလင်းမှိန်မှိန်၊ border + inset shadow။
+- စာသားကို dot-matrix မီးလုံးလေးတွေနဲ့ ဖြစ်စေဖို့ CSS `radial-gradient` mask သုံးမယ်; ပြင်ပက `drop-shadow` နဲ့ neon glow ပေးမယ်။
+- State အလိုက် အရောင် (`currentColor` သုံးပြီး စာသားနဲ့ glow နှစ်ခုလုံး လိုက်ပြောင်း) —
+  - idle → teal, loading → cyan, complete (issues မရှိ) → emerald, complete (issues ရှိ) → amber, error → red။
+  - စာသားအရ (label) ကို အတိုင်းထားမယ် — အရောင်တစ်ခုတည်းကို အခြေခံမထားပါ။
+
+### ၂။ ရွေ့လျားမှု
+- **Vertical roll-in**: state အသစ်ဝင်လာတိုင်း (`key` ပြောင်း) စာသားက အောက်ကနေ အပေါ်ကို တစ်ကြိမ်တက်လာမယ် (`led-roll-in` keyframe)။
+- **Horizontal marquee**: ပြီးရင် ညာ→ဘယ် အဆက်မပြတ် ရွေ့မယ်။ ကွက်လပ်မပေါ်အောင် စာသားကို copy ၂ ခု ဆင့်ပြီး `translateX(0 → -50%)` loop လုပ်မယ်။
+- Duration ကို စာသားအရှည်အလိုက် တွက်မယ် (ရှည်လေး နှေးလေ — ဖတ်ရလွယ်အောင်); အနည်းဆုံး 8 စက္ကန့်လောက် ထားမယ်။
+- **Loading state**: cup + steam + shimmer အစား LED ticker "Validating Markdown..." (cyan) + ဘေးမှာ မီးလုံး ၃ ခု blink လုပ်တဲ့ dot animation ထည့်မယ်။
+- Panel အမြင့်ကို ပုံသေထားမယ် (state ပြောင်းလဲရင် layout မခုန်); text ကို single-line (`whitespace-nowrap`), board က `overflow-hidden`။
+
+### ၃။ ဖတ်ရလွယ်မှု / Accessibility
+- Hover သို့မဟုတ် focus ရင် marquee ရပ်မယ် (`animation-play-state: paused`)။
+- `prefers-reduced-motion: reduce` မှာ animation အားလုံး ရပ်ပြီး duplicate copy ကို ဖျောက်၊ စာသားကို ငြိမ်ငြိမ်ပြ (လိုအပ်ရင် wrap ခွင့်ပြု)။
+- `role="status"` + `aria-live="polite"` ကို ဆက်ထား; duplicate copy ကို `aria-hidden="true"` ပေးလို့ screen reader က စာသားတစ်ခုတည်း ဖတ်မယ်။
+
+### ၄။ ပြောင်းမယ့်ဖိုင် (၂ ခုပဲ)
+- `app/components/ValidationStatusPanel.tsx` — LED board markup, message တစ်ခုတည်းနေရာမှ ထုတ်ပြီး copy ၂ ခု/roll-in wrapper ဖန်တီး; state အလိုက် color class; loading dots; duration style။
+- `app/globals.css` — LED dot-matrix mask, glow, dot grid background, `led-roll-in` / `led-marquee` / `led-dot-blink` keyframes; hover pause နဲ့ reduced-motion rules။ အသုံးမလိုတော့တဲ့ cup/steam/shimmer/bar CSS ကို ဖယ်ရှားမယ်။
+- `ValidatorForm.tsx`, API route, `lib/validate/*`, `page.tsx`, `package.json` ကို မထိပါ။ Dependency အသစ် မထည့်ပါ။
+
+### ၅။ စစ်ဆေးမယ်နည်း
+1. `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`။
+2. Browser မှာ state တစ်ခုချင်းစီ (idle → loading → 1 error → zero issues → error) screenshot ရိုက်ပြီး —
+   - roll-in + marquee animation name ရှိကြောင်း၊ duplicate copy က `aria-hidden` ဖြစ်ကြောင်း၊
+   - loading dot blink နဲ့ စာသား၊
+   - hover လုပ်ရင် `animation-play-state: paused` ဖြစ်ကြောင်း၊
+   - roll-in/marquee ကြောင့် page ဘေး horizontal scroll မဖြစ်ကြောင်း၊
+   - validate ရလဒ် ≥ 3s timing မပျက်ကြောင်း စစ်မယ်။
+3. Reduced-motion ကို browser မှာ emulate လုပ်နိုင်ရင် စမ်းမယ်; မရရင် hand-trace လုပ်ပြီး မစမ်းရသေးကြောင်း report မှာ ရေးမယ်။
+
+ဒီ plan အတိုင်း လုပ်ဖို့ **Build mode** ကို ပြောင်းပေးပါ။
+
+---
