@@ -392,3 +392,47 @@ Dependency အသစ် မထည့်ပါ။ API route, `lib/validate/*`, `p
 ဒီ plan အတိုင်း လုပ်ဖို့ **Build mode** ကို ပြောင်းပေးပါ။
 
 ---
+
+## STEP 5
+
+ပြီးပါပြီ — Status / Feedback block ကို LED ဆိုင်းဘုတ်ပုံစံ ပြောင်းထားပါတယ်။
+
+## ပြောင်းထားသော files (၂ ခု)
+- **`app/components/ValidationStatusPanel.tsx`**
+  - `role="status"` + `aria-live="polite"` panel ကို LED board markup ဖြစ်အောင် ပြင်ထားတယ်။
+  - State အလိုက် အရောင်: idle → teal, loading → cyan, complete (issues မရှိ) → emerald, complete (issues ရှိ) → amber, error → red။
+  - စာသားကို copy များစွာ ဆင့်ပြီး marquee loop လုပ်တယ်; copy အရေအတွက်နဲ့ duration ကို စာသားအရှည်အလိုက် တွက်တယ် (ရှည်လေး နှေးလေ၊ အနည်းဆုံး 4s)။
+  - `key` ပြောင်းလို့ state အသစ်ဝင်တိုင်း vertical roll-in ပြန်ကစားတယ်။
+  - Loading မှာ မီးလုံး ၃ ခု blink animation ထည့်ထားတယ်။
+  - Duplicate copy တွေကို `aria-hidden="true"` ပေးထားလို့ screen reader က စာသားတစ်ခုတည်း ဖတ်တယ်။
+- **`app/globals.css`**
+  - `.led-board` dot-grid နောက်ခံ၊ `.led-text` dot-matrix mask (3px pitch)၊ `.led-roll` glow (`drop-shadow` with `currentColor`)။
+  - Keyframes: `led-roll-in` (vertical), `led-marquee` (horizontal, `--led-copies` သုံး), `led-dot-blink`။
+  - Hover ရင် marquee ရပ် (`.led-board:hover .led-track` → `paused`)။
+  - `prefers-reduced-motion: reduce` မှာ animation ရပ်၊ duplicate copy ဖျောက်၊ စာသား wrap ခွင့်ပြု။
+  - အသုံးမလိုတော့တဲ့ cup/steam/shimmer/bar CSS ကို ဖယ်ရှားတယ်။
+
+Dependency အသစ် မထည့်ပါ။ `ValidatorForm.tsx`, API route, `lib/validate/*`, `page.tsx` မထိပါ။
+
+## Command ရလဒ်များ (Executed)
+| Command | ရလဒ် |
+|---|---|
+| `pnpm lint` | ✅ exit 0 — error/warning မရှိ |
+| `pnpm exec tsc --noEmit` | ✅ exit 0 — output မရှိ |
+| `pnpm build` | ✅ exit 0 — `✓ Compiled successfully in 3.5s`, `Finished TypeScript in 6.0s`, `✓ Generating static pages (5/5)` |
+
+## Browser စမ်းသပ်မှု (Executed — localhost:3000)
+- **Idle**: LED board ပေါ်နေကြောင်း (bg `rgb(5,5,7)`), dots mask ရှိကြောင်း, `led-roll-in` + `led-marquee` animation နှစ်ခုလုံး၊ copy 6 ခု (5 ခု `aria-hidden`)၊ horizontal page overflow မရှိ။ Screenshot စစ်ပြီး LED dot-matrix ticker ပုံစံ မှန်ကြောင်း အတည်ပြု။
+- **Loading**: cyan tone, မီးလုံး ၃ ခု `led-dot-blink`, "Validating Markdown..." ticker + "Validating..." button — screenshot စစ်ပြီး။
+- **Complete (1 error)**: amber tone, copy 4 ခု, duration 8.37s, loading dots ပျောက် — screenshot စစ်ပြီး။
+- **Zero issues**: emerald tone, "No structure issues found" နဲ့အတူ — screenshot စစ်ပြီး။
+- **Error (fetch fail ကို ဖန်တီးစမ်း)**: red tone, "Validation failed: Network error..." — screenshot စစ်ပြီး။
+- **Hover pause**: board ပေါ် hover တင်ရင် `animationPlayState`: `running` → `paused`။
+- **Console errors**: 0။
+
+## မစမ်းရသေးတာ
+- `prefers-reduced-motion: reduce` ကို browser မှာ emulate မလုပ်နိုင်လို့ animation ရပ်တာကို အမြင်နဲ့ မစမ်းရသေးပါ — stylesheet ထဲမှာ rule ဝင်နေကြောင်း (`animation: none`, duplicate copy `display: none` စသည်) ကိုသာ စစ်ထားတယ်။
+- Focus ရင် marquee ရပ်တာကို မထည့်ပါ — panel ထဲမှာ focusable element မရှိလို့ hover pause ပဲ ထားတယ်။
+- Roll-in ကို state ပြောင်းတိုင်း ပြန်ကစားကြောင်း animation name နဲ့ keyshift ကိုသာ စစ်ထားပြီး frame-by-frame မမြင်ရပါ။
+
+---
