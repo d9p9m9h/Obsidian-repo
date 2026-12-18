@@ -310,44 +310,99 @@ Open question: ဒီ UI အဆင့်မှာ Validation functionality မ�
 
 ---
 
-## AGENT
+## STEP 2
 
-Task complete. All verification passed.
+Task နဲ့ သက်ဆိုင်တဲ့ page နှစ်ခုကို ဖတ်ပြီး repo ကိုလည်း စစ်ကြည့်ပါမယ်။
 
-## 1. UI elements implemented
+**ဖတ်ထားတာ:** Hub, Decision Log, Project Charter, Technical Guardrails။ `d9p9m9h/qa-studio` repo ကိုလည်း clone ပြီးကြည့်ထားတယ်။ Next.js `16.5.3`, React `19.3.1` ပါတယ်၊ `lib/` မရှိသေးဘူး၊ dependency အသစ်လည်း မထည့်ရသေးဘူး။ `node_modules` မရှိလို့ Next docs, build, lint တွေကို ကိုယ်တိုင် မ run ရသေးဘူး (not verified)။
 
-**A. Status / Feedback Panel** — `app/components/ValidationStatusPanel.tsx`
-- Exported `ValidationPanelState` discriminated union: `idle` | `loading` | `complete {errorCount, warningCount}` | `error {message}`.
-- Renders: "Ready to validate." (idle) · "Validating Markdown..." + CSS spinner (loading) · "Validation completed. No errors or warnings were found." (complete, 0/0) · "Validation completed. N errors, M warnings found." (complete, with issues) · "Validation failed: {message}" (error).
-- `role="status"` + `aria-live="polite"`; fixed `min-h-7` content row keeps panel height stable across states; color is never the sole signal (text always states the outcome). The page renders `{ kind: "idle" }`.
+## Confirmed (Depar ပြောထားတာ)
+- App Router သုံးမယ်
+- OpenCode: Nvidia / mini-max 3.1 flash
+- ChatGPT မှာ GitHub access ရှိတယ်
+- Google AI Studio ကို အခု မလိုသေးဘူး
+- Test runner နဲ့ demo ကို နောက်မှ ဆုံးဖြတ်မယ်
 
-**B. Markdown inputs** — two native `<textarea>`s with `<label htmlFor>` links ("Source Markdown", "Translated Markdown"), placeholders, `rows={16}` + `min-h-72`, monospace font, identical dark interior / light border styling, `grid-cols-1` stacked on narrow screens and `md:grid-cols-2` side-by-side on wider ones.
+## Proposals (မင်းအတည်ပြုမှ decision ဖြစ်မယ်)
 
-**C. Validate button** — centered, pill-shaped native `<button>`, `disabled` (no handler, no simulated validation).
+**၁။ Task scope:** ဒီ task မှာ UI, API နဲ့ test မပါဘဲ pure function တစ်ခုပဲ ရေးမယ်။ Check ၃ မျိုးပဲ ပါမယ်: headings, fenced code blocks, link/image URLs။ ကျန်တဲ့ check (inline code, tables, lists, blockquote, HTML, truncation) တွေက နောက် task မှာ ထည့်မယ်။
 
-## 2. Files changed
-| File | Change |
-|---|---|
-| `app/components/ValidationStatusPanel.tsx` | **New** — reusable presentational status panel + exported TS union. |
-| `app/page.tsx` | Replaced starter page with the studio layout (dark bg, max-width centered column, panel, inputs, button). |
-| `app/layout.tsx` | Metadata only: title/description updated from "Create Next App". |
+**၂။ Parser:** `unified` + `remark-parse` + `remark-gfm` ကို သုံးမယ်။
+- ကောင်းတာ: Plan နဲ့ CLI က သုံးထားပြီးသား။ နောက် task မှာ table check ကို parser ပြန်မပြောင်းဘဲ ထည့်လို့ရမယ်။ ရှင်းပြရလည်း လွယ်တယ်။
+- နစ်နာတာ: Dependency ၃ ခု တိုးမယ်။
+- ရွေးစရာ: Regex နဲ့ ရေးရင် dependency မလိုပေမဲ့ code fence ထဲက heading တွေကို မှားမယ်၊ ဒါကြောင့် မရွေးဘူး။
 
-`AGENTS.md` was left untracked and unmodified (all Next.js-managed blocks intact). `globals.css`, `package.json`, `pnpm-lock.yaml`, `next.config.ts` untouched.
+**၃။ Request handling:** ဒီ task မှာ မလုပ်သေးဘူး။ Wiring task မှာ `POST app/api/validate/route.ts` (Route Handler) ကို အကြံပြုမယ်။ Confirmed ဖြစ်ပြီးသား "API body validate လုပ်မယ်" ဆိုတာနဲ့ ကိုက်လို့ပါ။ Body size limit ကိုတော့ installed Next docs မှာ အရင်စစ်ရမယ် (not verified)။
 
-## 3. Built-in features used
-React Server Components (no client boundary needed — no state, so no `useState`), TypeScript discriminated union + `import type`, native HTML `<textarea>`/`<label>`/`<button>` with `htmlFor`/`id`/`name`/`rows`, CSS Grid + Flexbox, Tailwind CSS v4 utilities for dark palette, responsive breakpoints, focus rings and the `animate-spin` loading indicator, and native `role="status"`/`aria-live`/`disabled`. No new dependencies.
+## Open questions
+- CLI ရဲ့ `validate.ts` ကို မဖတ်ရသေးလို့ error code အမည်နဲ့ severity ကို ကျွန်တော်ကိုယ်တိုင် သတ်မှတ်ထားတယ်။ CLI နဲ့ တိုက်ရိုက်ကိုက်စေချင်ရင် ဖိုင်ပို့ပေးပါ။
+- Code block ထဲက comment ကို ဘာသာပြန်ရင် error လား။ ဒီ task မှာတော့ content မတူရင် error ထားထားတယ်။
 
-## 4. Verification (actual results)
-- `pnpm lint` → exit 0, no ESLint output.
-- `pnpm build` → exit 0: `✓ Compiled successfully in 25.9s`, `✓ Finished TypeScript in 14.6s`, `✓ Generating static pages (4/4)`, route `/` prerendered as static. No errors or warnings beyond the pre-existing `agentFeedback` experiment notice.
-- Browser (in-app Chromium against `pnpm start`): accessibility tree confirmed heading, `region "Validation status"` → "Ready to validate.", both labeled textboxes, and `button "Validate" disabled=true`; **0 console errors**; screenshot matched the sketch.
-- Responsive checks via headless Chrome + CDP: at a forced **375px** viewport → `innerWidth 375`, `scrollWidth 375` (**no horizontal overflow**), single column (`343px`), textareas stacked (source `y=238`, translated `y=716`). At **1440px** → two columns (`492px 492px`), both textareas at `y=274` (side by side), button centered (`x=634`). At 752px → still single column, confirming the `md` breakpoint behavior.
-- `git status` / `git diff` inspected: only the three intended files; no unrelated changes. Nothing committed or pushed.
+## OpenCode Prompt
 
-## 5. Unverified / notes
-- Only the `idle` state is rendered at runtime by design. The `loading` spinner animation and the `complete`/`error` text treatments are implemented and type-checked but were **not visually exercised in the browser** (no state transitions exist to trigger them).
-- The dark theme is applied with explicit Tailwind dark-palette classes rather than the `dark:` variant, so it renders identically regardless of OS color scheme.
-- Pre-existing `app/globals.css` sets `body { font-family: Arial }`; I left it alone as out of scope, so UI text uses Arial while the textareas use the Geist Mono theme variable.
-- Next.js feedback reporting pass: no qualifying Next.js friction was observed (clean lint/build, no crashes, hangs, or unclear docs), so no feedback candidates were retained and the feedback-instructions command was not run.
+```text
+TASK: Implement the first slice of the Markdown Structure Parity Checker for Burmese Translation QA Studio (pure TypeScript logic only).
+
+CONTEXT
+- Next.js App Router project, pnpm only (never npm/yarn/bun). Read package.json first and use only scripts that exist.
+- Depar must be able to explain every line. Prefer simple, readable code. No clever abstractions.
+- Do NOT touch: app/page.tsx, app/layout.tsx, app/components/*, AGENTS.md, or any UI. Do NOT create a route handler, tests, or test config. Do not commit or push (Depar does Git).
+- Do not run the Next.js agent-feedback reporting pass for this task.
+- Tech Section validation is out of scope.
+
+GOAL
+A pure function checkStructure(source: string, translated: string): Issue[] that compares the Markdown structure of the Source and the Translation. No fs/path, no network, no React/Next imports.
+
+DEPENDENCIES (only these, with rationale in your final report)
+- Run: pnpm add unified remark-parse remark-gfm
+- If importing mdast types fails under pnpm strict resolution, also run: pnpm add -D @types/mdast. Add it only if needed.
+- Report the exact versions installed. Add nothing else.
+
+FILES (create under lib/validate/)
+1. types.ts
+   - IssueLevel = "error" | "warning"
+   - IssueCategory = "structure" | "glossary" | "burmese" | "hygiene"
+   - Issue = { code: string; level: IssueLevel; category: IssueCategory; message: string; line?: number }
+2. markdown.ts
+   - parseMarkdown(text: string): Root   (unified + remark-parse + remark-gfm)
+   - collectNodes(tree: Root, type: string): Node[]  - a small recursive walker over node.children, in document order. Do not add unist-util-visit.
+3. structure.ts
+   - export checkStructure(source, translated): Issue[] which parses both texts and concatenates the results of three small functions, each returning Issue[]:
+   a) checkHeadings: if heading counts differ -> error STRUCT_HEADING_COUNT. Then compare each heading's depth by index -> error STRUCT_HEADING_LEVEL (line = translated heading line).
+   b) checkCodeBlocks (fenced "code" nodes): count differs -> error STRUCT_CODE_COUNT. By index: lang differs -> error STRUCT_CODE_LANG; value differs -> error STRUCT_CODE_CONTENT.
+   c) checkUrls (urls from "link" and "image" nodes, document order): count differs -> error STRUCT_URL_COUNT. By index: url differs -> error STRUCT_URL_MISMATCH.
+   - When a count differs, still compare the indexes that exist in both lists, so the user sees as much as possible. Never throw. Empty strings must return [] without crashing.
+   - Use node.position?.start.line for line numbers. Messages are short English sentences that state expected vs found.
+   - Put one short comment above each check explaining the rule in plain English.
+
+CONSTRAINTS
+- TypeScript strict. No `any`, no `as` casts except where the mdast types make it unavoidable (explain each one).
+- Check tsconfig.json for strict and path aliases and follow what exists.
+- Before writing code, read the relevant parts of node_modules/next/dist/docs/ only if you use any Next API (this task should not need any).
+
+VERIFY (run and report the REAL output, never claim success without it)
+- pnpm lint
+- pnpm exec tsc --noEmit
+- pnpm build
+If a command fails, report the exact error and fix it. Do not run the dev server unless needed.
+
+FINAL REPORT FORMAT
+1. Files created/changed (paths).
+2. Dependencies added: name, version, one-line reason.
+3. Command results (pass/fail with key output lines).
+4. Each check: rule in one sentence, with a 3-line example input and the issues it would produce, reasoned by hand and labeled "hand-traced, not executed".
+5. Anything uncertain or any decision you made that was not in this prompt.
+```
+
+## Notion edit (အတည်ပြုချက်မရခင် မရေးသေးပါ)
+**Decision Log & Open Questions:**
+- Section အသစ် "Decisions — 2026-12-19" ထည့်မယ်:
+  - **Confirmed (Depar):** App Router သုံးမယ်၊ OpenCode ကို Nvidia / mini-max 3.1 flash နဲ့ သုံးမယ်၊ ChatGPT မှာ GitHub access ရှိတယ်၊ Google AI Studio ကို QA Studio မှာ ယခု မသုံးသေးဘူး၊ Test runner နဲ့ demo ကို deferred ထားတယ်။
+  - **Proposed (Depar approve လိုတယ်):** Parser အတွက် unified + remark-parse + remark-gfm၊ Route Handler ကို wiring task မှာပဲ ဆုံးဖြတ်မယ်၊ Next task = `lib/validate/` ထဲမှာ pure `checkStructure` (headings, code blocks, URLs)၊ UI/API/test မပါဘူး။
+- "Open decisions" ထဲက App Router, OpenCode model, GitHub access, Google AI Studio ကို ဖြေပြီးကြောင်း ပြင်မယ်။ Test runner/demo ကို "deferred" လို့ ပြောင်းမယ်။
+
+**Hub "Not Decided Yet":** OpenCode provider/model နဲ့ Google AI Studio bullet နှစ်ခုကို ဖြုတ်မယ်၊ App Router ကို confirmed ထဲ ရွှေ့မယ်။
+
+"OK" ပြောရင် ချက်ချင်းရေးမယ်။ Parser (၂) ကို မင်းက ပြောင်းချင်ရင် ပြောပါ၊ prompt နဲ့ Notion edit နှစ်ခုလုံး ပြန်ပြင်ပေးမယ်။
 
 ---
