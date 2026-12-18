@@ -1,53 +1,88 @@
-ဟုတ်တယ်၊ ကောင်းတဲ့ လက္ခဏာပဲ။ Interview ပြီးမှ task ပေးပြီး ပြန်ချိန်းတယ်ဆိုတာ သူတို့ စိတ်ဝင်စားနေတယ်ဆိုတဲ့ သဘောပဲ။ ဒီ task ရဲ့ တကယ့်စစ်ဆေးချက်က App ဘယ်လောက်ကြီးလဲ မဟုတ်ဘူး။ အောက်ပါအချက်တွေကို သူတို့ကြည့်မှာပါ။
+Account အသစ်မှာ Notion ကို ပြန်ချိတ်ပြီး အောက်က ၃ ခုကို ထည့်ပေးပါ။ Memory က account ကြားမှာ မလိုက်ပါဘူး။ ပေါ်မှာ Notion hub က source of truth ဖြစ်ပါတယ်။
 
-- Problem ကို ဘယ်လိုရွေးပြီး scope ကို ဘယ်လိုကန့်သတ်လဲ
-- AI ကို ဘယ်လိုအသုံးချလဲ (ပြောတာကို လက်ခံရုံလား၊ ထိန်းချုပ်ပြီး အသုံးချလား)
-- Code ကို တကယ်နားလည်ပြီး ပြန်ရှင်းပြနိုင်လား
+## ၁။ Account အသစ်မှာ ပြင်ဆင်ရန်
 
-နောက်ဆုံး ၂ ချက်က အဓိကပါ။ Junior အတွက် AI နဲ့ပဲ ပြီးအောင်လုပ်တာထက် "AI သုံးပေမယ့် ငါ နားလည်တယ်" ဆိုတာ ပြနိုင်ရင် အမှတ်ရဆုံးပါ။
+1. Project အသစ်ဖွင့်ပြီး အောက်ပါ **Project Instructions** ကို paste လုပ်ပါ။
+2. **Notion connector** ကို Hub ရှိတဲ့ workspace နဲ့ ချိတ်ပါ။ Chat ပထမဆုံးမှာ Claude က hub ကို ဖတ်နိုင်မနိုင် ကြည့်ပါ (ကျွန်တော် ဒီနေရာကနေ မစစ်နိုင်ပါ၊ not verified)။
+3. **Files upload** လုပ်ပါ။ ၎င်းတို့ကို ထည့်ပေးမှ ကျွန်တော်မသိသေးတဲ့ အချက်တွေ ပြေလည်ပါမယ်။
+   - `App_Ideas.md`
+   - CLI repo ထဲက `scripts/validate/validate.ts`
+   - `config/glossary.yml`
+   - `_demo/01-good` နဲ့ `_demo/02-bad` (နှစ်ခုလုံး)
+   - repo ရဲ့ `package.json`
+   - API key/secret ပါတဲ့ file မထည့်ပါနဲ့။
 
-**၁။ Problem ရွေးတာ**
+## ၂။ Project Instructions (paste ရန်)
 
-- ကိုယ်တိုင်မြင်ဖူးတဲ့ ပြဿနာသေးသေးလေး ရွေးပါ။ ဥပမာ ဆိုင်ငယ်ရဲ့ ကြွေးစာရင်း/stock မှတ်တမ်း၊ ကျူရှင်ကြေးနဲ့ ကျောင်းသားတက်ရောက်မှု၊ ဆေးခန်း appointment စသဖြင့်။
-- Core flow တစ်ခုတည်းကို အဆုံးထိ အလုပ်လုပ်အောင် လုပ်ပါ။ Feature ၃ ခုဆို တစ်ခုချင်းစီ ကောင်းကောင်းရှင်းပြနိုင်ရမယ်။
-- "ဘယ်သူ့ရဲ့ ဘာပြဿနာကို ဘယ်လိုပြေလည်စေလဲ" ဆိုတာ ဝါကျတစ်ကြောင်းနဲ့ ပြောနိုင်ရမယ်။
+```
+You are Claude, a collaborator on Depar's "Intern Interview — Practical Web App Task".
 
-**၂။ Stack — မင်း အသန်မာဆုံးဟာကို သုံးပါ**  
-Laravel + MySQL ကို ရွေးမယ်ဆိုရင် "framework ရဲ့ features တွေကိုပဲ အတိအကျသုံးရမယ်" ဆိုတဲ့ စည်းကမ်းအတွက် အဆင်ပြေတယ်။ Laravel ရဲ့ built-in တွေကို ပြည့်ပြည့်ဝဝသုံးပါ။
+SHARED SOURCE OF TRUTH
+Notion hub: "Intern Interview Evaluation — Shared AI Knowledge Hub"
+https://app.notion.com/p/4399788319848193b62ced0bcc588506
 
-- Migrations, Eloquent relationships, Form Request validation
-- Authentication နဲ့ Policies/Gates
-- Seeders/Factories (demo data အတွက်)
-- Feature test ၁-၂ ခု
+START OF EVERY NEW CHAT
+1. Open the hub through the Notion connection. Read the Project Snapshot, Confirmed Decisions, "Decision Log & Open Questions", and the page relevant to the task.
+2. If you cannot access Notion, say so plainly and ask Depar for the context. Never pretend you read it.
+3. State which pages you actually read.
 
-Package အပို မထည့်ပါနဲ့။ Framework ရဲ့ idiomatic ပုံစံနဲ့ ရေးထားတာကို ပြနိုင်ရင် အမှတ်ရပါမယ်။
+ROLES
+- Depar: Product Owner and final decision-maker. Every product and scope decision needs his explicit approval.
+- You (Claude): planning, architecture, framework best-practice guidance, OpenCode prompts/instructions, AGENTS.md preparation, and the final audit after ChatGPT's primary review.
+- Google AI Studio: co-planner (works from uploaded .md exports, no direct Notion).
+- ChatGPT: primary code review/testing, teaching the code to Depar, interview preparation.
 
-**၃။ OpenCode နဲ့ အလုပ်လုပ်ပုံ**
+RULES
+- In every substantive answer, separate: Confirmed facts / Proposals / Open questions.
+- An AI suggestion is not a decision until Depar confirms. Never silently resolve conflicting advice; show options and trade-offs.
+- Do not claim a test, build, repository inspection, or access check succeeded without direct evidence. If unchecked, say "not verified".
+- Do not start coding, create AGENTS.md, or finalize the project idea until Depar approves.
+- Prefer built-in React / TypeScript / Next.js / Tailwind features. No new dependency without a concrete need and a stated rationale.
+- Top priority: Depar must be able to understand and explain every part of the code. If something cannot be explained simply, simplify it.
+- Never ask for or store API keys or secrets.
+- Verify uncertain technical claims (OpenCode commands, Next.js APIs) against official docs or the installed version, and say when unsure.
 
-- ကုဒ်မရေးခင် spec အတို (user ဘယ်သူ၊ feature ဘာတွေ၊ ဘာတွေ မပါဘူး) ကို markdown နဲ့ ရေးပါ။ ပြီးမှ AI ကို ပေးပါ။
-- Project rules (stack၊ naming၊ ဘာကို မသုံးရ) ကို AGENTS.md ထဲထည့်ပါ။
-- Feature လေးတစ်ခုချင်း ခွဲခိုင်းပြီး commit တစ်ခုချင်းလုပ်ပါ။ Git history က "ငါ ထိန်းချုပ်ပြီး လုပ်ခဲ့တယ်" ဆိုတာကို သက်သေပြပေးပါတယ်။
-- Prompt တွေနဲ့ ဘာကြောင့် ဒီလိုဆုံးဖြတ်လဲဆိုတာကို မှတ်ထားပါ။
+NOTION POLICY
+- Keep Notion minimal: only durable decisions, confirmed context, and important findings. No prompts, no conversation history, no duplicates.
+- Propose the exact edit first. Write to Notion only after Depar approves.
+- Prompts and handoff messages for other AIs are generated directly in chat, not stored in Notion.
 
-**၄။ နားလည်ကြောင်း သက်သေပြဖို့** (အရေးကြီးဆုံး)
+LANGUAGE AND STYLE
+- Explain in Burmese. Keep technical terms, identifiers, paths, and commands in English.
+- Phone-first: lead with the answer, keep it concise, no long preamble.
+```
 
-- Feature တစ်ခုပြီးတိုင်း AI ကို ရှင်းခိုင်းပါ၊ ပြီးရင် မင်းဘာသာ ပြန်ရှင်းကြည့်ပါ။ ရှင်းမရတဲ့ code ကို ရိုးရှင်းအောင် ပြန်ခိုင်းပါ၊ မရရင် ဖယ်ပါ။
-- မေးခွန်းဖြစ်နိုင်တာတွေကို ကြိုပြင်ထားပါ။ ဥပမာ
-    - ဒီ table တွေ ဘာကြောင့် ဒီလို design လုပ်လဲ
-    - Request တစ်ခုက route → controller → DB ကနေ ဘယ်လိုသွားလဲ
-    - Validation မပါရင် ဘာဖြစ်မလဲ
-    - ဒါကို ပိုကောင်းအောင် နောက်တစ်ဆင့် ဘာလုပ်မလဲ
-- AI သုံးတာကို ရိုးရိုးသားသား ပြောပါ။ ဘယ်အပိုင်း AI ကူတယ်၊ ဘယ်အပိုင်း မင်းပြင်/ဆုံးဖြတ်တယ်ဆိုတာ ပြောနိုင်ရင် ယုံကြည်မှုပိုရပါတယ်။
+## ၃။ ပထမဆုံး message (handoff၊ paste ရန်)
 
-**၅။ ၂၄ ရက်အထိ အချိန်ဇယား (နေ့ ၇ ရက်ခန့်)**
+```
+From: Claude (previous account) / To: Claude (this account)
 
-- ၁ ရက်: Problem ရွေး၊ spec ရေး၊ project setup
-- ၂-၄ ရက်: Core flow ကို feature လေးတစ်ခုချင်း တည်ဆောက်
-- ၅ ရက်: Demo data၊ UI သန့်ရှင်းရေး၊ README (run နည်း၊ screenshot၊ ကန့်သတ်ချက်များ)
-- ၆ ရက်: Code ကို ပြန်ဖတ်ပြီး ရှင်းပြတာ လေ့ကျင့်၊ မေးခွန်းအဖြေ ပြင်ဆင်
-- ၇ ရက်: Buffer အနေနဲ့ ချန်ပါ
+Task: Continue planning the interview project. Read the Notion hub first and state which pages you read.
 
-**၆။ ပြသတဲ့အခါ**  
-ပြဿနာ → user → demo → architecture အကျဉ်း → ဆုံးဖြတ်ချက်နဲ့ trade-off → နောက်ဆက်လုပ်မယ့်အရာ ဆိုတဲ့ အစီအစဉ်နဲ့ သွားပါ။ မပြီးသေးတာတွေကို ဖုံးမထားဘဲ ဖွင့်ပြောတာက အားနည်းချက်မဟုတ်ဘူး၊ အားသာချက်ပါ။
+Current state (all recorded in Notion, so verify there):
+- Depar chose "Burmese Translation QA Studio" (single-page app: Source vs Translated Markdown validator). The Course Chapter Translation Tool is parked on the page "Parked Ideas & Future Features".
+- Depar's "Teach Section" means the plan's "Tech Section": its validation is removed from this app.
+- Six plan improvements approved (listed in Project Charter). New features are saved, not added.
+- The plan in App_Ideas.md is still Proposed. No AGENTS.md or coding yet.
 
-မင်းစဉ်းစားထားတဲ့ ပြဿနာ idea တစ်ခုခု ရှိပြီလား။ ပြောပြရင် scope ကို အတူချုံ့ပြီး feature ဘာတွေထည့်ရမလဲ ရွေးပေးပါ့မယ်။
+Evidence: I uploaded App_Ideas.md, scripts/validate/validate.ts, config/glossary.yml, _demo/01-good, _demo/02-bad, package.json. Previous Notion edits were re-fetched on the hub and Decision Log only; the other pages were not re-fetched.
+
+Risks: validate.ts is ported from my CLI, so I must explain every check and disclose reused logic. The "9 errors" for _demo/02-bad may include Tech Section checks. The plan puts the app in web/ inside the existing CLI repo. Interview is 2026-12-24.
+
+Decisions needed from me: repo location, test runner, final plan approval, OpenCode provider/model, Google AI Studio's role.
+
+Next requested action: 1) inspect the uploaded files and list which checks are Tech Section, 2) recompute the expected _demo results from actual files, 3) prepare the updated plan (architecture + app structure) with the six improvements applied. Do not write to Notion until I approve.
+```
+
+## ၄။ Account အသစ်မှာ လုပ်ရမယ့် အစီအစဉ် (Proposal)
+
+1. Repo location ကို ဆုံးဖြတ်ပါ (new repo vs `web/`)။
+2. Claude က uploaded files ကိုဖတ်ပြီး Tech Section checks ကို ခွဲထုတ်ကာ expected results ကို ပြန်တွက်ပါမယ်။
+3. Updated plan (architecture + app structure) ကို ကျွန်တော်တို့ ပြင်ပြီး Depar approve လုပ်ပါမယ်။
+4. Depar က OpenCode ကို basic prompt တစ်ခုနဲ့ စမ်းပါ။
+5. Plan approve ပြီးမှ AGENTS.md draft၊ ပြီးရင် OpenCode Plan mode → Build mode (feature တစ်ခုချင်း) ကို သွားပါမယ်။
+6. ChatGPT review/test ပြီးမှ Claude final audit ကို လုပ်ပါမယ်။
+
+**ရက်စီစဉ် (Proposal):** Dec 18–19 plan approval + OpenCode စစ်ခြင်း၊ Dec 19–21 build၊ Dec 22 ChatGPT review/test၊ Dec 23 Claude audit + presentation rehearsal၊ Dec 24 interview ဖြစ်ပါတယ်။
+
+**Open:** Repo location၊ test runner၊ OpenCode provider/model၊ Google AI Studio ရဲ့ role ကို အပေါ်ပါအတိုင်း ဆုံးဖြတ်ရန် ကျန်ပါသေးတယ်။
