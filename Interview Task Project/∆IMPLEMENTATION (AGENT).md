@@ -266,3 +266,48 @@ Task ပြီးပါပြီ။ Report အောက်မှာ ရေးထ
 - `checkStructure` / parser မှာ bug မတွေ့ပါ။
 
 ---
+## STEP 4
+
+ရွေးချယ်ချက်တွေအတွက် ကျေးဇူးတင်ပါတယ်။ အောက်က အတည်ပြုပြီးသား plan ပါ။ (လက်ရှိ **Plan mode** မှာရှိသေးလို့ ဖိုင်မပြင်ရသေးပါ — **Build mode** ပြောင်းပေးပြီးရင် စတင်မယ်။)
+
+## အတည်ပြုပြီး Plan
+
+### ၁။ `app/components/ValidatorForm.tsx` — Results list
+- Container: `max-h-64 overflow-y-auto` (အမြင့်ကန့်သတ် + scroll) ကို ရှိပြီးသား `rounded-lg border border-zinc-600 bg-zinc-900 p-4` နဲ့ ပေါင်းမယ်။
+- Row တစ်ခုချင်းစီကို ၂ လိုင်းပုံစံ ပြောင်းမယ်:
+  - လိုင်း ၁: `ERROR` → `font-bold uppercase text-red-400` (WARNING → `text-amber-400`) + `STRUCT_...` code (cyan) + `Line 2` pill badge (`rounded bg-zinc-800 px-2 py-0.5 text-xs font-semibold text-cyan-300`)။
+  - လိုင်း ၂: message ကို `text-zinc-300` နဲ့ သီးသန့်ပြ (wrap ဖြစ်လို့ ကျစ်လျစ်)။
+- Row တွေကြား `gap-3`; "No structure issues found" ကို အတိုင်းထားမယ်။
+
+### ၂။ `app/components/ValidatorForm.tsx` — Upload UI
+- Native `<input type="file">` ကို ဆက်သုံးမယ်၊ ဒါပေမယ့် `sr-only` နဲ့ ဖျောက်ပြီး `<label htmlFor>` ကို button ပုံစံ လုပ်မယ်:
+  - `inline-flex cursor-pointer items-center rounded-full border border-cyan-600 px-4 py-1.5 text-sm font-medium text-cyan-400 hover:bg-cyan-600/10 peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-400`
+- ရွေးထားတဲ့ filename ကို ဘေးမှာ ပြမယ် (`sourceFileName` / `translatedFileName` state; မရွေးရသေးရင် "No file chosen")။
+- Error ဖြစ်ရင် ရှိပြီးသား `role="alert"` message အတိုင်း ပြ; textarea မပြောင်း။ Input `value` reset က အတိုင်းထား။
+
+### ၃။ `app/components/ValidatorForm.tsx` — 3s minimum loading
+- `requestValidation(source, translated)` ကို ခွဲထုတ်ပြီး outcome (`complete`/`error`) ကို အမြဲ return (throw မလုပ်) အောင် ရေးမယ်။
+- `handleValidate`: `Promise.all([requestValidation(...), delay(3000)])` — success ရော error ပါ အနည်းဆုံး 3s loading ပြပြီးမှ ရလဒ်ပြမယ်။ Server route ကို မထိပါ။
+
+### ၄။ `app/components/ValidationStatusPanel.tsx` + `app/globals.css` — Steam + cup + shimmer
+- `loading` state ကို ဒီလိုပြောင်းမယ် (အားလုံး CSS ပဲ၊ dependency မလို):
+  - Cup ပုံစံ (CSS border) ပေါ် steam wisp ၃ ခု တက်နေတဲ့ animation (`@keyframes steam-rise`, delay ကွဲပြားစွာ)။
+  - "Validating Markdown..." စာသားကို gradient shimmer animation။
+  - အောက်မှာ indeterminate progress bar (`loading-slide` keyframe)။
+  - `aria-hidden="true"` ကို animation element တွေမှာ ထည့်မယ်; "Validating Markdown..." စာသားနဲ့ `role="status"` + `aria-live="polite"` ကို ဆက်ထားမယ်။
+  - `@media (prefers-reduced-motion: reduce)` မှာ animation တွေ ရပ်မယ်။
+- `app/globals.css` မှာ keyframes နဲ့ class လေးတွေ ထည့်မယ်။
+
+### ပြောင်းမယ့်ဖိုင် (၃ ခုပဲ)
+- `app/components/ValidatorForm.tsx`
+- `app/components/ValidationStatusPanel.tsx`
+- `app/globals.css`
+- API route, `lib/validate/*`, `page.tsx`, `package.json` ကို မထိပါ။
+
+### Verification
+1. `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`။
+2. `pnpm dev` + browser: click ကနေ result ပေါ်ချိန် ≥ 3s ဖြစ်ကြောင်း တိုင်းမယ်; loading animation screenshot; ERROR အနီ + `Line` badge; issues ၁၀ ခုလောက်ထွက်တဲ့ input နဲ့ scroll ဖြစ်ကြောင်း (`scrollHeight > clientHeight`) စစ်မယ်; upload button + filename (valid .md) နဲ့ invalid file alert စမ်းမယ်။
+
+**Build mode** ကို ပြောင်းပေးပါ၊ ပြီးရင် ဒီအတိုင်း အကောင်အထည်ဖော်ပါမယ်။
+
+---
