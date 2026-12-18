@@ -436,3 +436,50 @@ Dependency အသစ် မထည့်ပါ။ `ValidatorForm.tsx`, API route,
 - Roll-in ကို state ပြောင်းတိုင်း ပြန်ကစားကြောင်း animation name နဲ့ keyshift ကိုသာ စစ်ထားပြီး frame-by-frame မမြင်ရပါ။
 
 ---
+
+## STEP 6
+
+UI/UX တစ်ခုလုံးကို Upgrade လုပ်ပြီးပါပြီ — လုပ်ဆောင်ချက်၊ API နဲ့ structure checker ကို မပြောင်းဘဲ ပုံစံနဲ့ UX ကို ပြန်လည်ဖန်တီးထားပါတယ်။
+
+## ပြောင်းထားသော files (၄ ခု)
+- **`app/page.tsx`** — Header (gradient logo mark၊ eyebrow "Markdown QA Workspace"၊ gradient `h1` "QA Studio"၊ ဖော်ပြချက်)၊ ambient grid + cyan glow နောက်ခံ၊ footer ("Runs on demand · nothing is stored" / "Markdown · GFM")။ Server Component အတိုင်း။
+- **`app/components/ValidatorForm.tsx`** — Workspace တစ်ခုလုံး redesign:
+  - Editor card ၂ ခု: "Source Markdown / Original document" နဲ့ "Translated Markdown / Document to validate"၊ `MD⇩` pill label၊ character counter (`0 / 1,000,000`; 90% ကျော် amber, limit ကျော် red + alert)၊ limit ကျော်ရင် Validate disabled။
+  - Upload: icon ပါ "Upload .md" button၊ filename chip (file icon နဲ့)၊ error alert ကို border ပါ card ပုံစံ။
+  - **Drag & drop**: `.md` ဖိုင်ကို card ပေါ် ဆွဲချနိုင်တယ်; drag လုပ်နေစဉ် dashed overlay "Drop Markdown file to load"။
+  - **Clear** button: textarea/filename/error ကို ရှင်းပြီး result ကိုပါ reset။
+  - **Ctrl/Cmd + Enter** နဲ့ validate လုပ်နိုင်တယ်; အောက်မှာ hint ပြ။
+  - Validate button: gradient + glow + icon (loading ဆိုရင် spinner + "Validating...")၊ mobile မှာ full width။
+  - Results: card header "Issues found" + error/warning count pills; issue တစ်ခုချင်းစီမှာ prominent **LINE** box (line number cyan)၊ level pill (error red / warning amber)၊ code chip၊ message; `max-h-64` scroll; zero issues ဆိုရင် check icon ပါ success card "No structure issues found"။ Fade-in animation။
+  - လက်ရှိ labels (`MD⇩`, placeholders, "Upload .md", "No file chosen", status messages) အားလုံး မပြောင်းပါ။
+- **`app/components/ValidationStatusPanel.tsx`** — LED board ကို rounded-2xl frame ဖြစ်အောင်၊ အပေါ်မှာ "STATUS MONITOR" + tone အလိုက် dot နဲ့ state label (Standby / Checking / Passed / Review / Failed) ထည့်ထားတယ်။ LED ticker၊ roll-in၊ loading dots အတိုင်း။
+- **`app/globals.css`** — body font ကို Geist Sans သုံးအောင်၊ `::selection`၊ `.studio-grid`၊ custom scrollbar `.studio-scroll`၊ fade-in animation (reduced-motion မှာ ရပ်)၊ LED board shadow အနည်းငယ် ပိုနက်အောင်။
+
+`app/layout.tsx`, `app/api/validate/route.ts`, `lib/validate/*`, `package.json` မထိပါ။ Dependency အသစ် မထည့်ပါ။
+
+## Command ရလဒ်များ (Executed)
+| Command | ရလဒ် |
+|---|---|
+| `pnpm lint` | ✅ exit 0 |
+| `pnpm exec tsc --noEmit` | ✅ exit 0 |
+| `pnpm build` | ✅ exit 0 — `✓ Compiled successfully in 8.0s`, `Finished TypeScript in 7.4s`, `/` static, `/api/validate` dynamic |
+
+## Browser စမ်းသပ်မှု (Executed — localhost:3000, screenshot များစစ်ပြီး)
+- **Layout**: header၊ LED status monitor၊ editor card ၂ ခု၊ button နဲ့ footer မှန်ကြောင်း screenshot စစ်; horizontal overflow မရှိ။
+- **Ticker/LED**: "Ready to validate" ticker + `STANDBY` state label မှန်။
+- **Counter & Clear**: စာရိုက်ရင် counter `30 / 1,000,000` ပြ၊ Clear button ၂ ခုပေါ်; translated Clear နှိပ်ရင် textarea ရှင်း၊ result ပျောက်၊ status Ready ပြန်၊ Validate disabled ဖြစ်။
+- **Ctrl+Enter**: textarea ကနေ shortcut နဲ့ validate စတင်၊ button "Validating..." + monitor "Checking" ဖြစ်; 3s နောက် result ပေါ်။
+- **Results (1 error)**: `ISSUES FOUND`, `1 error` / `0 warnings` pill, `LINE 2` box, red `ERROR` pill, `STRUCT_HEADING_LEVEL` chip, message — screenshot စစ်ပြီး။ Result card `ui-fade-in` class ရှိ။
+- **Zero issues**: emerald Passed + check icon card "No structure issues found" + subtext — screenshot စစ်ပြီး။
+- **Drag & drop**: `drop-test.md` ကို Dragover/Drop event နဲ့ စမ်း — overlay ပေါ်၊ drop ပြီး textarea ထဲ စာသားဝင်၊ filename "drop-test.md" ပေါ်၊ overlay ပျောက်။
+- **Invalid file**: `bad.txt` ကို change event နဲ့ စမ်း — `role="alert"` "Please choose a .md or .markdown file." ပေါ်၊ textarea မပြောင်း။
+- **Console errors**: 0။
+
+## မစမ်းရသေးတာ / မသေချာတာ
+- **Mobile/tablet responsive layout** ကို viewport အမှန်တကယ် ချုံ့ပြီး မစမ်းရသေးပါ (browser tool မှာ resize မရှိ); Tailwind classes (`grid-cols-1 md:grid-cols-2`, `w-full sm:w-auto` စသည်) အရ hand-trace သာ။
+- File size limit (too large) နဲ့ empty file case တွေကို UI မှာ အသစ်ပြန်မစမ်းရသေးပါ (လုပ်ဆောင်ချက်က မပြောင်း)။
+- `prefers-reduced-motion` ကို emulate မရလို့ CSS rule ရှိကြောင်းသာ စစ်ထားတယ်။
+- `layout.tsx` metadata ကို မပြောင်းထားပါ။
+
+---
+
