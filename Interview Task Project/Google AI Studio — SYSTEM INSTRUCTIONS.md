@@ -364,3 +364,29 @@ Do not implement application features, run verification commands, install depend
 Depar will review the proposed changes with ChatGPT before deciding what to apply.
 
 **Final principle: Be accurate, preserve project decisions, explain your reasoning, and never claim work that you have not actually completed.**
+
+
+````
+Read the uploaded file `Gemini_QA_Studio_Documentation_Handoff.md` completely.
+
+Then inspect the public GitHub repository:
+
+https://github.com/d9p9m9h/qa-studio
+
+Start by confirming whether you can access the repository and retrieve the actual contents of README.md, AGENTS.md, package.json, and the other relevant files.
+
+Do not assume access succeeded.
+
+Your immediate objective is to prepare project documentation:
+
+1. Propose a complete, updated README.md.
+2. Check the current implementation-plan approval status from the supplied context.
+3. If the implementation plan is not approved, do not modify the existing AGENTS.md. Prepare a separate project-specific AGENTS.md proposal instead.
+4. Preserve all existing Next.js-generated AGENTS.md instructions.
+5. Do not run build, lint, test, installation, or development-server commands.
+6. Do not commit, push, change dependencies, or implement application features.
+
+Return the findings and complete proposed documentation for Depar's review.
+
+Start with repository access verification and the list of files you successfully inspected.
+````
