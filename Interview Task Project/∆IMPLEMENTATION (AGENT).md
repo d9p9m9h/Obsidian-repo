@@ -39,6 +39,7 @@ React Server Components (no client boundary needed — no state, so no `useState
 - Next.js feedback reporting pass: no qualifying Next.js friction was observed (clean lint/build, no crashes, hangs, or unclear docs), so no feedback candidates were retained and the feedback-instructions command was not run.
 
 ---
+
 ## STEP 2
 
 Task ပြီးပါပြီ။ Report ကို အောက်မှာ ရေးထားပါတယ်။
@@ -117,3 +118,74 @@ Task ပြီးပါပြီ။ Report ကို အောက်မှာ �
 - Next.js agent-feedback reporting pass ကို ညွှန်ကြားချက်အတိုင်း မလုပ်ပါ။
 
 ---
+
+## Plan — Step 3 (စာဖတ်ပြီးရလဒ်နဲ့ အစီအစဉ်)
+
+### လက်ရှိဖိုင်တွေ ဖတ်ပြီးရလဒ်
+
+- `app/page.tsx` — Server Component ဖြစ်ပြီး လက်ရှိ textarea ၂ ခု၊ disabled button၊ `ValidationStatusPanel` ကို တိုက်ရိုက် render လုပ်ထားတယ်။
+- `app/components/ValidationStatusPanel.tsx` — props က `{ state }` ပဲ။ `role="status"` + `aria-live="polite"` ရှိပြီးသားမို့ accessibility အတွက် ပြင်စရာ မလိုပါ။
+- `lib/validate/{types,markdown,structure}.ts` — `checkStructure` က pure ဖြစ်ပြီး `Issue[]` ပြန်တယ်။ Bug မတွေ့ပါ၊ မပြင်ပါ။
+- `proxy.ts`/`middleware.ts` မရှိပါ။
+
+### Next.js docs စစ်ပြီးရလဒ် (`node_modules/next/dist/docs/`)
+
+- Route Handler: `app/api/validate/route.ts` မှာ `export async function POST(request: Request)` ရေးရမယ်၊ body ကို `request.json()` နဲ့ ဖတ်ရမယ်၊ `bodyParser` config မလိုပါ။
+- Route Handler တွေက default အနေနဲ့ cache မဖြစ်ပါ။
+- Body size: docs မှာ Route Handler အတွက် default limit မရှိပါ။ 1MB limit က Server Actions အတွက်၊ 10MB limit က proxy (`proxyClientMaxBodySize`) အတွက်ပါ။ ဒီ project မှာ proxy မရှိပါ။ **Exact framework limit: not verified** လို့ မှတ်ထားမယ်။ `MAX_CHARS` ကို route ထဲမှာ ကိုယ်တိုင် စစ်မယ်။
+
+### Part A — Wiring
+
+**ဖိုင်အသစ်/ပြောင်းမယ့်ဖိုင်များ**
+
+1. `lib/validate/limits.ts` (အသစ်) — `MAX_CHARS = 1_000_000`, `MAX_FILE_BYTES = 1_000_000`။
+2. `lib/validate/types.ts` (ထပ်ထည့်ပဲ) — `ValidateRequest = { source: string; translated: string }`, `ValidateResponse = { issues: Issue[] }`။ ရှိပြီးသား types မပြောင်း။
+3. `app/api/validate/route.ts` (အသစ်) — `POST`:
+    - `request.json()` မအောင်မြင်ရင် 400 `{ error }`။
+    - body က object မဟုတ်ရင်၊ `source`/`translated` က string မဟုတ်ရင်၊ trim ပြီး empty ဖြစ်ရင်၊ `MAX_CHARS` ကျော်ရင် 400။
+    - အောင်မြင်ရင် `checkStructure(source, translated)` ကို တိုက်ရိုက်ခေါ်ပြီး 200 `{ issues }`။
+    - `as` cast မသုံးဘဲ `isRecord(value): value is Record<string, unknown>` guard နဲ့ စစ်မယ်။
+4. `app/components/ValidatorForm.tsx` (အသစ်, `"use client"`) — state အားလုံး ဒီမှာ ပိုင်မယ်:
+    - `source`, `translated`, `status: ValidationPanelState`, `issues: Issue[]`, `sourceFileError`, `translatedFileError`။
+    - `ValidationStatusPanel` ကို ရှိပြီးသား props အတိုင်း သုံးမယ် (panel မပြင်ပါ)။
+    - Button: `source.trim()` နဲ့ `translated.trim()` နှစ်ခုလုံး မဟုတ်မချင်း၊ status `loading` ဖြစ်နေရင် disabled။
+    - Click: `loading` → `fetch POST /api/validate` → အောင်မြင်ရင် issues ကို သိမ်းပြီး `complete` (errorCount/warningCount ကို issues ကနေ ရေတွက်)၊ မအောင်မြင်ရင် `error`။
+    - Network failure / non-2xx / invalid JSON သုံးမျိုးလုံးအတွက် ဖတ်လို့ရတဲ့ message ပြမယ်။
+    - Results: panel အောက်မှာ `<ul>` — `LEVEL` (text label) + `code` + `message` + `(line N)`။ `dangerouslySetInnerHTML` မသုံး။ Issues မရှိရင် "No structure issues found"။
+    - Textarea ပြင်တာ/upload လုပ်တာက `complete` သို့မဟုတ် `error` အခြေအနေရှိရင် `idle` ပြန်ပြီး issues ရှင်းမယ်။
+5. `app/page.tsx` — Server Component အတိုင်းထားမယ်။ h1 နဲ့ layout container ကျန်မယ်၊ textarea/button အစား `<ValidatorForm />` ပဲ render မယ်။ Label "MD⇩" နဲ့ placeholders ကို မပြောင်းပါ။
+
+### Part B — File upload
+
+- Textarea တစ်ခုချင်းစီအောက်မှာ native `<input type="file" accept=".md,.markdown,text/markdown">` + `<label htmlFor>` ထည့်မယ်။
+- `file.text()` (UTF-8) နဲ့ ဖတ်ပြီး textarea ကို အစားထိုးမယ်၊ ပြင်လို့ရဆဲ။ Server upload မရှိ။
+- Client စစ်ချက်: extension `.md`/`.markdown` (case-insensitive)၊ `file.size <= MAX_FILE_BYTES`၊ `file.size > 0`။
+- မအောင်မြင်ရင် ထို control အောက်မှာ `role="alert"` inline message၊ textarea content မပြောင်း။
+- `input.value = ""` ကို selection တစ်ခါတိုင်း reset မယ် (အလားတူဖိုင် ပြန်ရွေးနိုင်ဖို့)။
+
+### Verification plan (implement ပြီးရင် run မယ်)
+
+1. `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build` — output အမှန်ကို report မယ်။
+2. `pnpm dev` ဖွင့်ပြီး `curl.exe` နဲ့: (a) heading level ကွဲတဲ့ valid pair → 200 + `STRUCT_HEADING_LEVEL`၊ (b) ဖိုင်တူနှစ်ခု → 200 `{issues: []}`၊ (c) malformed JSON → 400၊ (d) field မပါ → 400၊ (e) empty string → 400။ Status code နဲ့ body တစ်ခုချင်း report မယ်။
+3. In-app browser နဲ့ UI: idle → validate → complete + list၊ zero issues message၊ button disabled state၊ invalid file (`role="alert"`) ကို စမ်းမယ်။ မလုပ်နိုင်ရင် "UI states not visually exercised" လို့ ရေးမယ်။
+
+### မသတ်မှတ်ထားလို့ ကျွန်တော် ဆုံးဖြတ်ထားမှုများ (approve မလုပ်ခင် ပြောပါ)
+
+- Results list ကို status panel နဲ့ textareas အကြား ထားမယ် ("below the status panel" အတိုင်း)။
+- `ValidationStatusPanel.tsx` ကို လုံးဝ မပြင်ပါ (aria-live ရှိပြီးသား)။
+- Loading ဖြစ်နေစဉ် textarea ပြင်ရင် result reset မလုပ်ပါ (in-flight response ကို ဆက်စောင့်)။ ဒါကို ကန့်သတ်ချက်အဖြစ် report မယ်။
+- Route ထဲမှာ `checkStructure` ကို try/catch မခတ်ပါ (pure function က throw မလုပ်လို့)။
+- Error message တွေက English ဖြစ်မယ်။
+
+ဒီ plan အတိုင်း ဆက်လုပ်ခွင့်ပြုပါသလား။ Plan mode မှာရှိနေလို့ ခွင့်ပြုပြီးရင် Build mode ကို ပြောင်းပေးဖို့ လိုပါတယ်။
+
+Plan ကို အတည်ပြုပေးတာ ကျေးဇူးတင်ပါတယ်။ ဒါပေမယ့် လက်ရှိ session က **Plan mode** မှာ ရှိနေတာမို့ ဖိုင်တွေ မပြင်နိုင်သေးပါ။
+
+အကောင်အထည်ဖော်ဖို့ **Build mode** (သို့) သင့်ရဲ့ implement လုပ်တဲ့ agent ကို ပြောင်းပေးပါ။ ပြောင်းပြီးတာနဲ့ အောက်ပါအစီအစဉ်အတိုင်း ဆက်လုပ်ပါမယ်:
+
+1. `lib/validate/limits.ts`, `lib/validate/types.ts` (ထပ်ထည့်)
+2. `app/api/validate/route.ts`
+3. `app/components/ValidatorForm.tsx`, `app/page.tsx` ကို ချိတ်
+4. Part B file upload
+5. `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`, dev server + curl စမ်းသပ်မှု၊ browser UI စစ်ဆေးမှု
+6. ရလဒ်တွေကို Burmese နဲ့ report ပြုလုပ်မယ်
