@@ -483,3 +483,111 @@ UI/UX တစ်ခုလုံးကို Upgrade လုပ်ပြီးပ�
 
 ---
 
+## STEP 7
+
+**Markdown Draft Editor (Bottom-Collapsible) ကို တည်ဆောက်ပြီးပါပြီ။**
+
+## Files
+
+ပြောင်းလဲထားသော files — စုစုပေါင်း ၅ ခု (တိတိ):
+- **Created:** `app/components/MarkdownEditorPanel.tsx` — Client Component အသစ်တစ်ခုတည်း
+- **Changed:**
+  - `app/components/ValidatorForm.tsx` — `MarkdownEditorPanel` import၊ `handleApplyDraft` handler နှင့် panel ကို Validate button/hint အောက်၊ root ပိတ်ခါနီးတွင် ထည့်ထားသည်
+  - `app/layout.tsx` — CSS import ၂ ခု ထည့်ထားသည်
+  - `package.json` — dependency ၃ ခု ထည့်ထားသည်
+  - `pnpm-lock.yaml` — lockfile update
+
+`AGENTS.md`, `app/api/validate/route.ts`, `lib/validate/*`, result/status panel နှင့် အခြား file များ မထိပါ။ `MD⇩` labels၊ placeholders နှင့် လက်ရှိ text အားလုံး မပြောင်းပါ။
+
+## Dependencies
+
+### `pnpm view ... peerDependencies dependencies` output (install မလုပ်မီ run)
+
+```
+@uiw/react-md-editor@4.2.7
+peerDependencies = {"react":">=16.8.0","react-dom":">=16.8.0"}
+dependencies = {"rehype":"~13.0.0","@babel/runtime":"^7.14.6","rehype-prism-plus":"~2.0.0","@uiw/react-markdown-preview":"^5.2.0"}
+
+@uiw/react-markdown-preview@5.2.1
+peerDependencies = {"react":">=16.8.0","react-dom":">=16.8.0"}
+dependencies = {"@babel/runtime":"^7.17.2","@uiw/copy-to-clipboard":"~1.0.12","react-markdown":"~10.1.0","rehype-attr":"~4.0.0","rehype-autolink-headings":"~7.1.0","rehype-ignore":"^2.0.0","rehype-prism-plus":"~2.0.0","rehype-raw":"^7.7.0"→"^7.0.0","rehype-rewrite":"~4.0.0","rehype-slug":"~6.0.0","remark-gfm":"~4.0.0","remark-github-blockquote-alert":"^1.0.0","unist-util-visit":"^5.0.0"}
+
+rehype-sanitize@6.0.0
+peerDependencies = (empty)
+dependencies = {"@types/hast":"^3.0.0","hast-util-sanitize":"^5.0.0"}
+```
+(react-markdown-preview output တွင် `rehype-raw` သည် `^7.0.0` ဖြစ်သည်။)
+
+### Install result
+`pnpm add @uiw/react-md-editor@4.2.7 @uiw/react-markdown-preview@5.2.1 rehype-sanitize@6.0.0`
+- `+ @uiw/react-md-editor 4.2.7`, `+ @uiw/react-markdown-preview 5.2.1`, `+ rehype-sanitize 6.0.0` (Packages: +75, 60% reused, 33.2s)
+- `✓ Lockfile passes supply-chain policies`
+- `✗ 1 peer dependency has issues: eslint` — ရှိပြီးသား eslint peer warning သာ (eslint 10.17.0 vs eslint-plugin-* peers); React 19.3.1 သည် `>=16.8.0` နှင့် ကိုက်ညီပြီး conflict အသစ် မရှိပါ။
+
+### `pnpm why @uiw/react-markdown-preview`
+```
+@uiw/react-markdown-preview@5.2.1
+├─┬ @uiw/react-md-editor@4.2.7
+│ └── qa-studio@0.1.0 (dependencies)
+└── qa-studio@0.1.0 (dependencies)
+
+Found 1 version of @uiw/react-markdown-preview
+```
+Version တစ်ခုတည်းသာ ရှိသည်။
+
+## Component / Data Flow
+
+- `MarkdownEditorPanel` တွင် local state ၃ ခုသာ ရှိသည် — `isOpen` (`false`), `draft` (`""`), `draftTarget` (`"source" | "translated" | null`, ကနဦး `null`)။
+- Panel သည် `ValidatorForm` ထဲတွင် အမြဲ mount လုပ်ထားသည်; collapsed ဖြစ်နေစဉ် editor ကိုသာ မဖော်ပြဘဲ content wrapper (`id="markdown-draft-panel"`) ကို `hidden` attribute ဖြင့် ဖုံးထားသည်။ ထို့ကြောင့် draft/target သည် collapse/reopen တွင် မပျောက်ပါ။
+- Header သည် native `<button type="button">` ဖြစ်ပြီး `aria-expanded`, `aria-controls="markdown-draft-panel"` ပါသည်။
+- `Load Source` / `Load Translated` သည် လက်ရှိ textarea value ကို snapshot အတိအကျ copy လုပ်ပြီး target ကို ပြောင်းသည်။ Indicator `Editing Source Markdown` / `Editing Translated Markdown` ပြသည်။ Load မလုပ်မီ instruction ပြပြီး Apply disabled ဖြစ်သည်။
+- `MDEditor` ကို module scope တွင် `dynamic(() => import("@uiw/react-md-editor"), { ssr: false, loading: ... })` ဖြင့် ကြေညာထားသည်။ Panel ဖွင့်ပြီး target ရှိမှသာ render လုပ်သည်။ Props — `value={draft}`, `onChange={(v) => setDraft(v ?? "")}`, `preview="edit"`, `height={360}`, `disabled={isDisabled}`, `commandsFilter` က `command.name === "live"` ကိုသာ `false` ပြန်သည်, `previewOptions={{ rehypePlugins: [[rehypeSanitize]] }}`။ Wrapper တွင် `data-color-mode="dark"`။ Fullscreen button ကို ချန်ထားသည်။ `highlightEnable` သို့မဟုတ် အခြား prop မထည့်ပါ။
+- Installed package source စစ်ဆေးချက်:
+  - `lib/Types.d.ts` line 24: `disabled?: React.TextareaHTMLAttributes<HTMLTextAreaElement>['disabled']` — valid prop ဖြစ်သည်။
+  - `lib/commands/preview.js` line 74: Live command ၏ `name: 'live'` (Edit/Preview နှင့် `keyCommand: 'preview'` မျှသည်) — အတည်ပြုပြီး။
+  - Toolbar က `type: 'button'` ကို hardcode ထားသည်။
+- Apply နှိပ်လျှင် `onApply(draftTarget, draft)` ခေါ်သည် → `ValidatorForm.handleApplyDraft(target, value)` က `"source"` ဆိုလျှင် `setSource(value)`၊ `"translated"` ဆိုလျှင် `setTranslated(value)` ကိုသာ လုပ်ပြီး `resetResult()` ခေါ်သည်။ Panel ဖွင့်ထားဆဲ၊ draft/target ကျန်နေဆဲ; validation မဟုတ်သည်၊ `/api/validate` မခေါ်ပါ၊ upload filename metadata မပြောင်းပါ။
+- `isDisabled={status.kind === "loading"}` — loading အတွင်း Load buttons ၂ ခု၊ editor နှင့် Apply disabled ဖြစ်ပြီး panel header ကို collapse/expand လုပ်နိုင်ဆဲ။
+
+### `ValidatorForm` root နှင့် shortcut
+- Root element သည် `<form>` မဟုတ်ပါ — `<div className="flex flex-col gap-6 sm:gap-7">` ဖြစ်သည်။ ထို့ကြောင့် button များက form submit မလုပ်နိုင်ပါ။ ကျွန်ုပ်ထည့်ထားသော button အားလုံး `type="button"` ဖြစ်သည်။
+- လက်ရှိ `Ctrl/Cmd+Enter` handler သည် `onKeyDown={handleKeyDown}` ဖြင့် မူရင်း `<textarea>` ၂ ခု (`#source-markdown`, `#translated-markdown`) ပေါ်တွင်သာ တိုက်ရိုက်တွဲထားသည်; root တွင် keydown listener မရှိပါ။
+- `MarkdownEditorPanel` wrapper ၏ `onKeyDown` က Ctrl/Cmd+Enter အတွက် `stopPropagation()` လုပ်ထားသည်။ `ValidatorForm` ရှိ shortcut logic ကို မထိပါ။
+
+## Command Results
+
+| Command | Result |
+|---|---|
+| `pnpm lint` | ✅ `$ eslint` — error မရှိ (exit 0) |
+| `pnpm exec tsc --noEmit` | ✅ output မရှိ (exit 0) — ပထမ run တွင် `previewOptions` constant ၏ tuple inference error တစ်ခုရှိသဖြင့် inline JSX prop အနေဖြင့် ပြင်ပြီး ပြန်စစ်သည် |
+| `pnpm build` | ✅ `✓ Compiled successfully in 13.4s`, `Finished TypeScript in 17.5s`, `/` static, `/api/validate` dynamic, pages 5/5 |
+| `git diff --check` | ✅ exit 0 — LF→CRLF warning များသာ၊ whitespace error မရှိ |
+| `git status --short` | `M app/components/ValidatorForm.tsx`, `M app/layout.tsx`, `M package.json`, `M pnpm-lock.yaml`, `?? app/components/MarkdownEditorPanel.tsx` |
+
+## Browser Checks
+
+Production build ကို `pnpm start` ဖြင့် localhost:3000 တွင် စမ်းပြီး ပြီးနောက် server ကို ပိတ်ထားသည် (မူလ dev server မရှိတော့သဖြင့်).
+
+**စမ်းပြီး — အောင်မြင်:**
+- Panel စတင်ချိန် collapsed (`aria-expanded="false"`, content `hidden`, editor မ mount, instruction ပြ, Apply disabled); header button နှိပ်လျှင် ပွင့်၊ `aria-controls` id တည်ငြိမ်။
+- `Load Source` / `Load Translated` နှစ်ခုလုံး textarea value အတိအကျ copy လုပ်ကြောင်း၊ indicator ပြောင်းကြောင်း၊ target အခြားတစ်ခုကို Load လုပ်လျှင် draft/target အစားထိုးကြောင်း။
+- Burmese စာသားကို editor ထဲ `insertText` ဖြင့် ရိုက်ထည့်/select/edit လုပ်ကြောင်း၊ source textarea မပြောင်းကြောင်း၊ screenshot တွင် line wrap/caret ပုံမှန်ဖြစ်ကြောင်း (editor default font Helvetica Neue 14px/18px, `pre-wrap`, `break-word`).
+- Edit လုပ်ပြီး collapse → reopen လုပ်ရင် draft နှင့် target ကျန်နေကြောင်း (collapse စဉ် editor unmount, reopen တွင် draft ပြန်ပေါ်).
+- Preview တွင် Burmese, heading, bold, GFM table, link, fenced code block render ဖြစ်ကြောင်း; toolbar တွင် Edit/Preview/Fullscreen ရှိပြီး Live button မရှိကြောင်း; toolbar icon များ align ဖြစ်ကြောင်း (button/svg center delta max 1px, screenshot စစ်ပြီး).
+- **XSS Preview:** `<script>` stripped; `<iframe>` stripped; `<img src=x onerror=...>` တွင် handler မရှိဘဲ `<img src="x">` သာ ကျန်; `[x](javascript:alert(1))` တွင် `href` ပျောက်; alert မပေါက်။
+- **Fullscreen:** ဝင်လျှင် `.w-md-editor-fullscreen` class, rect သည် viewport တစ်ခုလုံး (1363×896 at 0,0), `body` overflow hidden, `aria-pressed="true"`; ထွက်လျှင် class ပျောက်, height 360 သို့ ပြန်, scrolling ပုံမှန်, panel ဖွင့်ထားဆဲ။ Screenshot စစ်ပြီး။
+- **Apply:** Source သို့ Apply — Source သာ ပြောင်း, Translated မပြောင်း, source filename `orig-source.md` ကျန်; Translated သို့ Apply — Translated သာ ပြောင်း, Source မပြောင်း; stale validation result ရှင်းပျောက်, LED "Ready to validate" ပြန်, `/api/validate` request မတိုး, panel ဖွင့်ထားဆဲ/draft+target ကျန်။
+- **Ctrl+Enter / Cmd+Enter editor ထဲ:** API call မတိုး, status Ready ဆဲ, button Validate ဆဲ; toolbar (Bold/Italic) နှိပ်လျှင် draft သာ ပြောင်း, validation/URL change မရှိ။ မူရင်း translated textarea ၏ Ctrl+Enter သည် အရင်အတိုင်း validation စတင်ကြောင်း အတည်ပြုပြီး (button "Validating...", API call +1, ~3.2s နောက် result ပေါ်).
+- **Loading:** `Validating...` စဉ် Load Source/Load Translated disabled, editor textarea disabled, Apply disabled; ထိုစဉ် panel collapse/expand လုပ်နိုင်ဆဲ။
+- လက်ရှိ UI မပျက်ကြောင်း — `MD⇩` label ၂ ခု, placeholders နှစ်ခု, `Upload .md` ၂ ခု, Clear buttons, counters, filename chips အားလုံး ရှိကြောင်း; desktop 1363px တွင် horizontal overflow မရှိကြောင်း; console error 0 ဖြစ်ကြောင်း။
+
+**မစမ်းရသေးတာ:**
+- **Mobile/tablet width** — browser tool တွင် viewport resize/emulate မရှိသဖြင့် 375px ကဲ့သို့ အကျဉ်းချုံ့ layout ကို အမှန်တကယ် မစမ်းရသေးပါ; Tailwind responsive classes (`flex-wrap`, `w-full`, `min-w-0`, `sm:` utilities) အရ hand-trace သာ။
+- Burmese caret/selection ကို pixel-level measurement မလုပ်ရသေးပါ — screenshot နှင့် select/edit test တွင် သိသာမှုမတွေ့ရပါ; editor config ကို မပြောင်းပါ။
+- စမ်းသပ်မှုကို production build (`pnpm start`) ဖြင့်သာ လုပ်ထားပြီး dev mode ဖြင့် ထပ်မစမ်းရပါ။
+
+## Remaining Issues / Uncertainty
+- Blocking issue မရှိပါ။
+- Fullscreen ထွက်ပြီးနောက် library က `body.style.overflow` ကို computed မူလတန်ဖိုး `visible` သတ်မှတ်သွားသည် (empty string မဟုတ်); သို့သော် စာမျက်နှာ scroll ပုံမှန်အလုပ်လုပ်ပြီး lock မဖြစ်ပါ။
+
+---
