@@ -941,3 +941,148 @@ Exact versions + အကြောင်းပြချက်၊ per-block ဇယ�
 
 ---
 
+Approve လုပ်ပေးတာ မှတ်ထားပါပြီ။ Notion ကို ရေးပါမယ်။ Task 2 prompt ကို ပြင်မယ့်အကြောင်းအရာမှာ guide ထဲက d2 block အရေအတွက်နဲ့ package version အတိအကျ လိုတာမို့ ဒါတွေကိုလည်း စစ်ပါမယ်။
+
+Notion Decision Log ကို approve လုပ်ထားတဲ့အတိုင်း update လုပ်ပြီးပါပြီ။ Task 1 status ကို "audit ပြီး" လို့ ပြင်ပြီး audit result block (Finding 1–6 ပယ်ခြင်း အပါအဝင်) ကို ထည့်ထားပါတယ်။
+
+OpenCode ကို **Task 1b ကို အရင် run** ပြီး review လုပ်ပါ။ ပြီးမှ Task 2 ကို run ပါ။ Task 2 က Task 1b ရဲ့ layout ပေါ်မှာ မူတည်လို့ပါ။
+
+**Task 1b prompt (အသစ်)**
+
+````
+ROLE
+QA Studio (d9p9m9h/qa-studio) — Task 1b "Guide takes over workspace"။
+Task 1 (Guide Preview, commit 99a1876) ပြီးပြီ။ ဒီ task က Depar ပြောင်းလိုက်တဲ့ Q6 behavior ကို လိုက်ညှိတာပဲ။
+
+အရင်လုပ်ရန် (ဖိုင်မပြင်ခင်)
+1. AGENTS.md ဖတ်။
+2. ValidatorForm.tsx, MarkdownEditorPanel.tsx, GuidePanel.tsx ဖတ်။
+
+CONFIRMED (Depar)
+- Guide ရွေးတာနဲ့ (loading စတာကတည်းက) guide ပိတ်တဲ့အထိ အောက်ပါတွေကို မပြ၊ guide UI (loading panel → GuidePanel) ပဲ ပြ:
+  Source/Translated textarea ကွက်၊ Validate button row (button နဲ့ အနီးက hint စာတန်းအကုန်)၊ Markdown Draft Editor panel။
+- Status panel နဲ့ validation result list ကို မပြောင်း။
+- Editors ခလုတ် / Escape နဲ့ ပိတ်ရင် အကုန်ပြန်ပေါ်။ Source/Translated တန်ဖိုး၊ filename/counters၊ Draft Editor ရဲ့ Draft / target / isOpen မပျောက်ရ။
+- MarkdownEditorPanel ကို unmount မလုပ်နဲ့။ mounted ထားပြီး `hidden` နဲ့ ဖျောက် (Draft က component ရဲ့ local state ထဲမှာ ရှိလို့)။
+  `hidden` attribute ကို display class (flex/grid စသည်) က override မလုပ်ကြောင်း စစ်ပြီး တကယ်ပျောက်ကြောင်း confirm။
+  MarkdownEditorPanel.tsx မပြင်ဘဲ ValidatorForm ထဲက wrapper element နဲ့ ဖြစ်ရင် ဒါကို ဦးစားပေး။
+- Validate button မမြင်ရတော့လို့ `title="Close the guide to validate"` ကို ဖယ်။ canValidate ထဲက guide guard ကိုတော့ ထားခဲ့။
+- GUIDE_LOADING_MS = 2000 မပြောင်းနဲ့။
+
+မလုပ်ရ
+Responsive / accessibility အလုပ်အသစ် (Depar က နောက်ကျမှ လုပ်မယ်လို့ ရွှေ့ထား)၊ marquee/hover CSS ပြန်ပြင်ခြင်း၊
+validation/API/lib/validate/*၊ content/guides/*၊ new dependency၊ AGENTS.md ပြင်ခြင်း၊ unrelated refactor၊ D2/Mermaid rendering (Task 2)။
+git commit/push မလုပ်နဲ့ (Depar လုပ်မယ်)။
+
+VERIFICATION (တကယ်လုပ်တာပဲ report)
+pnpm lint, tsc --noEmit, pnpm build, git diff --check, diff review။
+pnpm start browser:
+1. Guide ဖွင့် → loading အတွင်းနဲ့ guide ပြနေစဉ် textarea / Validate / Draft Editor မမြင်ရ
+2. Markdown ↔ Diagram tab ပြောင်း
+3. Editors / Escape နဲ့ပိတ် → အကုန်ပြန်ပေါ်
+4. Guide မဖွင့်ခင် Source/Translated ထည့်ပြီး Draft Editor မှာ Load + edit လုပ်ထား → guide ဖွင့်/ပိတ်ပြီးနောက် တန်ဖိုးနဲ့ Draft မပျောက်
+5. Validate flow ပုံမှန်အလုပ်လုပ်; console error 0
+မစစ်နိုင်တာကို "not verified"။
+
+FINAL REPORT
+ပြောင်းတဲ့ဖိုင်၊ ဖျောက်တဲ့နည်းနဲ့ အကြောင်းပြချက်၊ check အတိအကျ၊ ကန့်သတ်ချက်။ Depar ရှင်းပြနိုင်ရမယ် — ရှုပ်ရင် ရိုးရှင်းအောင်လုပ်။
+````
+
+**Task 2 prompt (update လုပ်ပြီး)**
+
+ပြောင်းထားတာတွေ:
+- Task 1b ကို prerequisite အဖြစ် ထည့်ထားပြီး မရှိရင် ရပ်ခိုင်းထားပါတယ်။
+- 375/752px စစ်တာနဲ့ a11y အလုပ်ကို ဖယ်ပြီး (deferred) desktop 1440px ပဲ ထားပါတယ်။
+- Task 1 flow စစ်တာကို layout အသစ်နဲ့ ညှိထားပါတယ်။
+- Guide ကို ကျွန်တော် ရေတွက်ကြည့်တာ d2 block အစစ် **22** ခုပါ။ (`grep` က 23 ထွက်ပေမဲ့ တစ်ခုက ````markdown` block ထဲက နမူနာဖြစ်ပြီး render မလုပ်ရပါ။) mermaid အစစ် 8 ခု + nested 1 ခုပါ။ ဒီ nested ကို မမှားဖို့ ထည့်ထားပါတယ်။
+- `GuidePanel` footnote ("rendering is not enabled yet") ကို D2 render ဖြစ်ပြီးတဲ့အတွက် ပြင်ခိုင်းထားပါတယ်။
+- Mermaid v13 စာသားကို guide-fix စာရင်းမထည့်ဖို့ ထည့်ထားပါတယ်။ (Finding 2 ပယ်ပြီးသားမို့ပါ။)
+
+````
+ROLE
+QA Studio (d9p9m9h/qa-studio) မှာ Task 2 — D2 diagram rendering + shared diagram pipeline။
+Task 1 (Guide Preview) နဲ့ Task 1b (Guide takes over workspace) ပြီးပြီ။
+Mermaid ကို ဒီ task မှာ မထိနဲ့ (mermaid block တွေက ပုံမှန် code block အတိုင်းပဲ)။ Mermaid target 12.4.1 ကို နောက် Task 3 မှာ သုံးမယ်။
+
+PREREQUISITE (ဖိုင်မပြင်ခင်)
+Task 1b ရှိမရှိ စစ်: guide ဖွင့်/loading နေစဉ် textarea ကွက်၊ Validate button row၊ Markdown Draft Editor မပြ၊ guide ပိတ်ရင် ပြန်ပေါ်။
+မရှိရင် ဘာမှမပြင်ဘဲ ရပ်ပြီး report။
+
+အရင်လုပ်ရန်
+1. AGENTS.md ဖတ်။ node_modules/next/dist/docs ထဲက သက်ဆိုင်ရာ (Client Components, lazy loading, Turbopack) ဖတ်။
+2. GuidePanel.tsx, guide-catalog.ts, next.config.ts နဲ့ @uiw/react-markdown-preview ရဲ့ Props .d.ts ကိုဖတ်ပါ။
+   Code block ကို ဘယ်လို intercept မလဲ ရွေး (components override စသည်)။ rehype-prism-plus က code ကို မပြောင်းမီ detect ရမယ်။
+   ရွေးချယ်မှု + အကြောင်းပြချက်ကို ၁၀ line အတွင်း ရေးပြပြီး ဆက်လုပ်။
+
+CONFIRMED (ပြောင်းလို့မရ)
+- Surface: Guide Preview သာ။ Markdown Draft Editor preview မထိနဲ့။
+- D2 target = language v0.11.0 (npm wrapper version နဲ့ မတူနိုင်)။
+- Browser-side only: WASM + Worker။ Server route မရှိ။
+- SVG: DOMPurify sanitize → Blob URL → <img>။ Source နဲ့ generated SVG အားလုံး untrusted။
+- Burmese label: Noto Sans Myanmar bundle၊ license စစ်။
+- Render-only MVP။ Edit / pan-zoom / export / theme မထည့်။
+- Existing validation မထိနဲ့။ content/guides/* မပြင်နဲ့။
+- GUIDE_LOADING_MS = 2000 မပြောင်းနဲ့။ Task 1b ရဲ့ hide behavior မထိနဲ့။
+- Responsiveness / accessibility အလုပ်အသစ်ကို Depar က နောက်ကျမှ လုပ်မယ်လို့ ရွှေ့ထား။ ဒီ task မှာ mobile width စစ်ခြင်း၊ a11y ပြုပြင်ခြင်း မလုပ်နဲ့။
+  (ထိန်းထားရမှာ: wide diagram က container အတွင်း scroll၊ page body မဟုတ် — desktop layout မပျက်ရန်။ <img> alt က lint လိုအပ်တဲ့ အဓိပ္ပာယ်ရှိတဲ့ စာတိုပဲ။)
+- [Q-C — Depar အတည်ပြုပြီး] d2 block ကို rendered diagram တစ်မျိုးတည်းပြ။ success state မှာ source code block မပြ။ error / empty state မှာတော့ D2 error message နဲ့အတူ source ကို ပြ (source မပျောက်ရ)။ source ပြ/ဖျောက် toggle မထည့်နဲ့။
+
+Claude ကိုယ်တိုင်စစ်ထားတာတွေ (မင်းလည်း ပြန်အတည်ပြု)
+- @d2lang/d2@0.4.0 (npm latest၊ 2026-12-09) ရဲ့ dist/wasm/d2.wasm ထဲမှာ "v0.11.0" string ရှိ။ API မှာ version() ရှိ။
+  → exact pin 0.4.0။ Install ပြီး `await d2.version()` ရလဒ်ကို report။ v0.11.0 မဟုတ်ရင် ရပ်ပြီး escalate။
+- dist/browser/index.js ≈ 5.9 MB။ Worker ကို blob URL နဲ့ default ဖန်တီး၊ README က CSP အတွက် workerURL option ပြောတယ်။
+  → d2 block ရှိမှသာ dynamic import လုပ်။ site-wide CSP မထည့်နဲ့ (လက်ရှိ CSP မရှိ)။
+  → Turbopack မှာ မအလုပ်လုပ်ရင် evidence ပြပြီး ရပ်။ Bundler မပြောင်းနဲ့။
+- D2 font options (fontRegular / fontBold / fontItalic / fontSemibold) က .ttf bytes (Uint8Array) ကိုပဲ လက်ခံ။
+  @fontsource/noto-sans-myanmar@5.3.1 က OFL-1.1 ဒါပေမဲ့ woff/woff2 သာပါ → D2 အတွက် မသုံးနိုင်။
+- dompurify 3.5.1 က types ကိုယ်တိုင်ပါ (@types မလို)၊ license MPL-2.0 OR Apache-2.0။
+- Guide ရဲ့ d2 block: grep နဲ့ ရေတွက်တာ ``` d2 opener 23 ခု၊ ဒါပေမဲ့ တစ်ခု (diagram-syntax-guide.md ~line 1043) က
+  ````markdown block ထဲက နမူနာ → render မလုပ်ရ (plain code ပဲ)။ အစစ် 22 ခု။ mermaid က အစစ် 8 + nested 1။
+  → raw text regex မသုံးနဲ့၊ parse လုပ်ပြီးသား code node ရဲ့ language နဲ့ ဆုံးဖြတ်။ ရေတွက်မှုကို AST နဲ့ ပြန်အတည်ပြု။
+
+IMPLEMENTATION
+A. Diagram block component (lang prop generic၊ ဒီ task မှာ d2 ပဲ)
+   - States: loading (block တစ်ခုချင်း), empty source, error (D2 error message ပြ၊ source မပျောက်), success။
+   - D2 instance တစ်ခုပဲ lazy-create၊ render တွေ serialize/limit၊ unmount/stale render cancel၊ Blob URL revoke။ ဘာကြောင့်ရွေးသလဲ ရှင်း။
+   - GuidePanel.tsx ထဲက footnote ("Diagram blocks are shown as plain code... rendering is not enabled yet") ကို
+     "D2 ပြီးပြီ၊ Mermaid က code အဖြစ်ပဲ ပြနေ" လို့ မှန်အောင်ပြင်။ (guide .md ကိုတော့ မထိနဲ့)
+B. sanitizeSvg(svg: string): string (သင့်တော်တဲ့ lib/ folder) — DOMPurify SVG support။
+   Exact options ကို node_modules ထဲ DOMPurify README/types နဲ့ အတည်ပြု (မမှန်းနဲ့)။
+   STOP rule: sanitize က D2 output ကို ပျက်စီးစေရင် (ဥပမာ <style> သို့မဟုတ် foreignObject ပျောက်)
+   config မလျှော့နဲ့။ ဘယ် block၊ ဘာပျောက်လဲ evidence နဲ့ report ပြီး ရပ်။
+C. Font: official Noto Sans Myanmar TTF ကိုရှာ။ Exact file/version/source URL ကို report၊ OFL license text ကို font နားမှာ ထည့်။
+   Glyph coverage (Myanmar + Latin + digits) စစ်။ Latin မပါရင် font တိတ်တိတ်ရောမသုံးနဲ့ — escalate။
+   Same-origin static asset အဖြစ် public/ မှ load၊ D2 render options ကို ပေး။ ဘယ် weight မှာ ဘာဖိုင်သုံးလဲ ရှင်း။
+   စစ်ရန်: D2 က font ကို SVG ထဲ embed လုပ်လား? <img> ထဲက SVG က page ရဲ့ @font-face ကို မသုံးနိုင်ဘူးလို့ Claude နားလည်တယ်၊
+   တကယ်စမ်းပြီး အတည်ပြု/ချေပ။ Burmese label ဖတ်လို့ရလား DOM/SVG နဲ့ စစ်၊ မမြင်ရတဲ့ visual ကို "Depar စစ်ရန်" လို့ ထား။
+D. Tests: runner ကို ကိုယ်ရွေး (pnpm၊ devDependency၊ ပေါ့တာ၊ `pnpm test` script၊ rationale ပါ)။
+   Unit: sanitizeSvg (script, onload, javascript: href, external image/use, foreignObject), code-block lang detection
+   (nested ````markdown ထဲက d2 နမူနာကို မ-render ကြောင်းပါ), Blob URL lifecycle (လက်တွေ့ဖြစ်ရင်)။
+   WASM render ကို jsdom မှာ မစမ်းနိုင်ရင် browser check နဲ့ကာပြီး အကြောင်းပြော။
+E. Compiler-level verification: guide ထဲက d2 block အစစ် 22 ခုလုံးကို render စမ်းပြီး block တစ်ခုချင်း pass/fail + error text ဇယား။
+   Guide ကတမင်ထည့်ထားတဲ့ invalid example နဲ့ တကယ့်ပြဿနာကို ခွဲ။ Guide မပြင်နဲ့ — D2 နဲ့ပတ်သက်တဲ့ ပြင်ရမယ့်စာရင်းပဲပေး။
+   Mermaid v13 စာသားကို စာရင်းမထည့်နဲ့ (Depar က ပယ်ပြီးသား)။
+
+မလုပ်ရ
+Mermaid, edit/pan-zoom/export/theme, Draft Editor preview, lib/validate/*, server route, site CSP, guide .md ပြင်ခြင်း,
+unrelated refactor, AGENTS.md ပြင်ခြင်း, Security ကို မလျှော့, responsive/a11y အလုပ်အသစ်။
+git commit/push မလုပ်နဲ့ (Depar လုပ်မယ်)။
+
+VERIFICATION (တကယ်လုပ်တာပဲ report)
+pnpm lint, tsc --noEmit, pnpm test, pnpm build, git diff --check, diff review။
+pnpm start browser (desktop 1440px):
+- d2 ပါ guide → d2 block အစစ်တွေ render၊ nested ````markdown နမူနာနဲ့ mermaid block တွေ plain code အတိုင်း
+- invalid d2 (local test string၊ commit မလုပ်) → error ပြ + source မပျက်
+- Wide diagram က container အတွင်း scroll၊ page overflow မရှိ; console error 0
+- Guide flow: ဖွင့် → loading 2 စက္ကန့် → guide၊ ဖွင့်စဉ် textarea/Validate/Draft Editor မမြင်ရ၊ tab ပြောင်း၊ Editors/Escape ပိတ် → ပြန်ပေါ်၊ Validate flow ပုံမှန်
+- initial JS before/after bytes (d2 chunk lazy ဖြစ်ကြောင်း); d2.version(); pnpm audit ရလဒ်
+မစစ်နိုင်တာကို "not verified"။
+
+FINAL REPORT
+Exact package/asset versions + အကြောင်းပြချက်၊ font source/license၊ security config၊ ပြောင်းတဲ့ဖိုင်၊ check အတိအကျ၊
+per-block ဇယား (22 ခု)၊ ကန့်သတ်ချက်။ Depar ရှင်းပြနိုင်ရမယ် — ရှုပ်ရင် ရိုးရှင်းအောင်လုပ်။
+````
+
+**Open questions**
+1. **Q-C** ကို Depar မအတည်ပြုသေးပါ။ Prompt ထဲမှာ "source code block အောက်မှာ rendered diagram ပြ" ကို default အဖြစ်ပဲ ထားပါတယ်။ Diagram တစ်ခုတည်း ပြချင်ရင် ပြောပါ၊ prompt မှာ တစ်ကြောင်းပဲ ပြင်ရပါမယ်။
+2. Notion မှာ Q7 က "mobile နဲ့ desktop width မှာ အလုပ်လုပ်ရမယ်" လို့ ရေးထားတာ Depar ရဲ့ deferred decision နဲ့ မကိုက်တော့ပါဘူး။ အဲဒီစာကြောင်း (Decision Log နဲ့ Technical Guardrails နှစ်နေရာ) ကို "mobile deferred by Depar, 2026-12-19; desktop only for now" လို့ ပြင်မလား။ Approve ပေးမှ ရေးပါမယ်။
