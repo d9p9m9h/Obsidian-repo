@@ -591,3 +591,31 @@ Production build ကို `pnpm start` ဖြင့် localhost:3000 တွင
 - Fullscreen ထွက်ပြီးနောက် library က `body.style.overflow` ကို computed မူလတန်ဖိုး `visible` သတ်မှတ်သွားသည် (empty string မဟုတ်); သို့သော် စာမျက်နှာ scroll ပုံမှန်အလုပ်လုပ်ပြီး lock မဖြစ်ပါ။
 
 ---
+
+ရွေးချယ်မှုအတိုင်း အောက်ပါအတိုင်း သေချာလုပ်မည်။
+
+## အတည်ပြုပြီး Plan
+
+1. **`app/components/ValidationLoading.tsx` (ဖိုင်အသစ်)**
+   - Validation loading အတွင်း textareas cards ၂ ခုနေရာတွင် ပြမည့် loading panel။
+   - **`d9p` logo** ကို inline SVG lettermark အဖြစ် ကိုယ်တိုင်ရေးမည်; **LED dot-matrix** စတိုင် (dot pattern/mask)၊ လက်ရှိ zinc-950/cyan-teal palette နှင့် glow ကိုက်ညီစေမည်။ External asset/icon package မလိုပါ။
+   - **Animation:** `d` → `9` → `p` တစ်လုံးချင်း လင်းလာပြီး အောက်တွင် blinking cursor/underscore ဖြင့် loop ပြန်မည်။
+   - Logo အောက်တွင် သေးငယ်သော "Validating Markdown..." caption ပြမည်; screen reader အတွက် အဓိက status ကို လက်ရှိ `ValidationStatusPanel` (`role="status" aria-live="polite"`) ကသာ ကြေညာစေမည်။
+   - Panel height ကို လက်ရှိ textarea cards grid နှင့် နီးစပ်အောင် ထိန်းပြီး loading စ/ဆုံးတွင် layout မခုန်သလောက် ဖြစ်စေမည်။
+
+2. **`app/globals.css`**
+   - `.d9p-*` animation keyframes (letter light-up, glow pulse, cursor blink) ထည့်မည်။
+   - `prefers-reduced-motion: reduce` တွင် animation ရပ်ပြီး စာလုံးအားလုံးလင်းနေသော static logo ပြမည်။
+
+3. **`app/components/ValidatorForm.tsx`**
+   - `status.kind === "loading"` ဖြစ်နေစဉ် textarea cards ၂ ခု၏ grid ကို ဖျောက်ပြီး `ValidationLoading` ကို အစားထိုးပြမည်။
+   - `source`, `translated`, filenames, errors စသည့် state များ `ValidatorForm` ထဲတွင် ဆက်ရှိမည်ဖြစ်သောကြောင့် loading ပြီး/error ဖြစ်ပြီးချိန်တွင် textareas ပြန်ပေါ်ပြီး value များ မပျောက်ပါ။
+   - Minimum 3s loading logic၊ validation API၊ status panel၊ Validate button၊ shortcut နှင့် Draft Editor panel (loading အတွင်း disabled အတိုင်း) ကို မပြောင်းပါ။
+
+4. **စစ်ဆေးမှု**
+   - `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm build`, `git diff --check`, `git status --short`
+   - Browser: Validate နှိပ်ပြီးချက် textareas ချက်ချင်းပျောက်/animation ပေါ်၊ 3s နောက် result နှင့်အတူ textareas ပြန်ပေါ်ပြီး value မပျက်၊ error case တွင်လည်း ပြန်ပေါ်၊ Draft Editor နှင့် အခြား UI မပျက်၊ horizontal overflow မရှိ။
+
+လက်ရှိ **Plan mode** ဖြစ်နေသဖြင့် ဖိုင်များ မပြင်ရသေးပါ။ Implement လုပ်ရန် **Build agent** သို့ ပြောင်းပေးပါ။
+
+---
