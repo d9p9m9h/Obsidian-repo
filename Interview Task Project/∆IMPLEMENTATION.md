@@ -647,5 +647,124 @@ List: files created/changed; exact installed versions plus the `pnpm view` and `
 
 OpenCode ပြီးရင် ChatGPT review အတွက် diff နဲ့ command output ကို ပေးပါ။ ပြီးရင် ကျွန်တော် final audit လုပ်မယ်။
 ```
----
 
+---
+## STEP 10
+
+Notion hub, GitHub repo နဲ့ project notes တွေကို အရင်ဖတ်ပါမယ်။
+
+Repository ရဲ့ လက်ရှိ HEAD၊ tree နဲ့ အဓိက source ဖိုင်တွေကို ဖတ်ပါမယ်။
+
+npm registry ကို တိုက်ရိုက်စစ်ပြီး package versions တွေကို ကိုယ်တိုင်အတည်ပြုပါမယ်။
+
+Mermaid 12.4.1 security advisories နဲ့ Noto Sans Myanmar font license ကို စစ်နေပါတယ်၊ ပြီးရင် plan ကို ရေးပေးပါမယ်။
+
+Notion pages ၄ ခု၊ GitHub repo နဲ့ npm packages တွေကို တကယ်စစ်ပြီးပါပြီ။ ဒါက architecture proposal နဲ့ Task 1 prompt ပါ။ Code မရေးသေးပါဘူး။
+
+**ဖတ်ထားတာ**
+- Notion: Hub (Snapshot + Confirmed Decisions), Decision Log & Open Questions, Technical Guardrails & Architecture, Project Charter & Requirements။ AI Roles, OpenCode Workflow, ChatGPT Review, Parked Ideas ကို မဖတ်ရသေးပါ။
+- GitHub: `main` HEAD `2d02c5d` (ဒီနေ့စစ်ပြီး၊ baseline နဲ့တူ)။ ဖတ်တဲ့ဖိုင်တွေက `package.json`, `next.config.ts`, `layout.tsx`, `ValidatorForm.tsx`, `MarkdownEditorPanel.tsx`, `ValidationLoading.tsx`, `AGENTS.md` နဲ့ folder listing ပါ။ `lib/validate/*`, `globals.css`, `page.tsx` ကို မဖတ်ရသေးပါ။
+- npm registry နဲ့ package tarball တွေကို ကိုယ်တိုင်စစ်ထားတယ်။
+- Build, test, browser run မလုပ်ရသေးပါ (not verified)။ Local `node_modules` လည်း မစစ်ရပါ။
+
+## အဖြေအကျဉ်း
+Task ၃ ခုခွဲဖို့ အကြံပြုပါတယ် (Proposal)။
+
+1. **Task 1:** Guide Preview (Q6)၊ diagram မပါသေး။ Diagram ပြဖို့ surface ဖြစ်လာမယ်။
+2. **Task 2:** D2 rendering နဲ့ test runner။ Guide ရဲ့ ၇၅–၈၀% က D2 ဖြစ်ပြီး risk အကြီးဆုံးလည်း ဖြစ်လို့ အရင်လုပ်တာ ကောင်းပါတယ်။
+3. **Task 3:** Mermaid rendering။ Task 2 ရဲ့ sanitize/font pipeline ကို ပြန်သုံးလို့ အသေးဖြစ်မယ်။
+
+Interview က 2026-12-24 ဖြစ်လို့ ၅ ရက်ပဲ ကျန်ပါတယ်။ Task 1 prompt ကို အောက်မှာ ပြင်ထားပါတယ်။ စမယ်ဆိုရင် အောက်က Open question ၂ ခုကို အရင်ဖြေပေးပါ။
+
+## Confirmed facts (ဒီ session မှာ စစ်ပြီး)
+- Stack က Next.js `16.5.3`, React `19.3.1`, pnpm ပါ။ Test runner မရှိသေးဘဲ `lint` script ပဲရှိတယ်။
+- `next.config.ts` မှာ Turbopack, `cacheComponents: true`, `partialPrefetching` ရှိတယ်။ CSP သို့မဟုတ် headers config မရှိသေးပါ။
+- `ValidatorForm` က `status.kind === "loading"` အချိန်မှာ textareas ကို unmount လုပ်တယ်။ Source/Translated state ကတော့ parent မှာရှိလို့ မပျောက်ပါ။
+- `ValidationLoading` ထဲမှာ စာသား ("Validating Markdown… / Checking document structure") ကို hardcode ထားတယ်။ Guide အတွက် ပြန်သုံးရင် prop အသေးလေး လိုမယ်။
+- `@uiw/react-markdown-preview@5.2.1` နဲ့ `rehype-sanitize` က direct dependency အဖြစ် ရှိပြီးသားပါ။ Guide Preview မှာ dependency အသစ် မလိုနိုင်ပါဘူး။
+- **D2:** `@d2lang/d2@0.4.0` (npm `latest`၊ 2026-12-09 ထုတ်) ရဲ့ `dist/wasm/d2.wasm` ထဲမှာ `v0.11.0` string ပါတယ်။ `v0.1x.y` pattern ကနေ တွေ့တာ ဒီတစ်ခုတည်းပါ။ `index.d.ts` ကလည်း `version()` က WASM ထဲက D2 core version ပြန်ပေးတယ်လို့ ဖော်ပြတယ်။ Browser မှာ တကယ် run မစစ်ရသေးလို့ Task 2 မှာ `await d2.version()` ရလဒ်ကို report ခိုင်းပါမယ်။ `0.1.33` / `0.1.34` / `0.2.0` / `0.3.0` ကတော့ D2 core ဘာဗားရှင်း မစစ်ရပါ။
+- **D2 browser build:** `dist/browser/index.js` က ≈5.9 MB ပါ။ Worker ကို blob URL နဲ့ default ဖန်တီးတယ်၊ `import.meta` မသုံးဘူး။ ဒါပေမဲ့ Turbopack အောက်မှာ အလုပ်လုပ်မလုပ် မစစ်ရသေးပါ။ README အရ CSP `worker-src 'self'` သုံးရင် `workerURL` option နဲ့ same-origin worker ဖိုင် လိုတယ်။ WASM compile ကိုလည်း CSP က ခွင့်ပြုရမယ်။
+- **D2 font:** render option `fontRegular` / `fontBold` / `fontItalic` / `fontSemibold` က `.ttf` bytes (`Uint8Array`) ကိုပဲ လက်ခံတယ်လို့ `index.d.ts` မှာရေးထားတယ်။
+- **Mermaid:** `12.4.1` ရှိတယ် (2026-12-01)။ ဒါပေမဲ့ npm `latest` က `13.0.0` (2026-12-16) ဖြစ်နေပြီ။ Engines က Node `>=22.12.0` ပါ။ Mermaid က `dompurify ^3.4.17` ကို ကိုယ်ပိုင် dependency အဖြစ် သုံးတယ်။
+- **DOMPurify:** `3.5.1` က types ကိုယ်တိုင်ပါတယ် (`@types/dompurify` မလို)။
+- **Noto Sans Myanmar:** `@fontsource/noto-sans-myanmar@5.3.1` က OFL-1.1 ပါ။ ဒါပေမဲ့ woff/woff2 ပဲပါပြီး TTF မပါပါ။
+
+## Findings (Depar ဆုံးဖြတ်ချက်အပေါ် သက်ရောက်တာ)
+1. **Font + `<img>` + Mermaid:** SVG ကို `<img>` နဲ့ပြရင် browser က external resource တွေကို မဖတ်ပါဘူး။ Page ရဲ့ `@font-face` ကိုလည်း မသုံးနိုင်ဘူးလို့ ကျွန်တော် နားလည်ထားတယ်။ ဒါက web-platform behavior ဖြစ်ပြီး ဒီ repo မှာ မစမ်းရသေးပါ။ ဒါကြောင့် Mermaid အတွက် font ကို SVG ထဲမှာ `data:` URI နဲ့ embed လုပ်ဖို့ လိုနိုင်တယ်။ `foreignObject` (HTML labels) ကို DOMPurify က ဖယ်နိုင်လို့ `htmlLabels: false` လိုနိုင်တယ်။ D2 က font ကို SVG ထဲ ထည့်ပေးမလားဆိုတာ မစစ်ရသေးပါ။ ဒါတွေကို Task 2/3 မှာ browser test နဲ့ OpenCode ကို သက်သေပြခိုင်းပါမယ်။
+2. **Mermaid advisories:** 2026 မှာ Mermaid advisory တွေ ရှိတယ် (XY chart DoS, Gantt DoS, CSS sibling-selector escape, config prototype pollution)။ `12.4.1` ထိမထိ မစစ်ရသေးပါ (not verified)။ Task 3 မှာ `pnpm audit` run ခိုင်းပါမယ်။ Mermaid က main thread မှာ render လုပ်လို့ DoS type ကို ပိတ်ထားဖို့ကို Depar က Task 3 မတိုင်ခင် ဆုံးဖြတ်ရမယ့် scope မေးခွန်း ဖြစ်လာနိုင်ပါတယ်။
+3. **Vercel Node:** Mermaid `12.4.1` ကို Node `>=22.12` လိုတယ်။ Deployment plan မှာ Node version ကို မ pin ရသေးတာနဲ့ ချိတ်ပြီး build log မှာ စစ်ရပါမယ် (needs verification)။
+4. **Guide files:** `markdown-syntax-guide.md` နဲ့ `diagram-syntax-guide.md` က repo ထဲမှာ မရှိပါ။ Notion ထဲမှာလည်း မတွေ့ပါ။
+
+## Guide ရဲ့ Mermaid version ရည်ညွှန်းချက်
+`diagram-syntax-guide.md` ကို မတွေ့ရလို့ section တိတိကျကျ မထုတ်နိုင်သေးပါ (not verified)။ ဖိုင်ကို chat ထဲ upload လုပ်ပေးပါ။ `v13`, `13.x`, `mermaid@13` ပါတဲ့နေရာတွေနဲ့ 12.4.1 မှာ မရှိတဲ့ feature တွေကို ရှာပြီး အနည်းဆုံး ပြင်ချက်ကို proposal အဖြစ် ပြပါမယ်။ Guide ကို ကိုယ့်ဘာသာ မပြင်ပါ။
+
+## Open questions (Depar ဆုံးဖြတ်ရန်)
+- **Q-A:** Diagram render က ဘယ်မှာပြမလဲ?
+  - (A) Guide Preview ပဲ။
+  - (B) Guide Preview + Markdown Draft Editor ရဲ့ Preview ပါ။
+  - ကျွန်တော့်အကြံက (A) ပါ။ Q7 မှာ "original Markdown source" လို့ ပြောထားလို့ အဓိပ္ပါယ် မရှင်းပါ။ (B) က Draft Editor internals ကို ထိတာမို့ task ကြီးလာမယ်။
+- **Q-B:** Guide ၂ ဖိုင်ကို repo ထဲ ဘယ်လိုထည့်မလဲ? ကျွန်တော့်အကြံက `content/guides/` အောက်မှာ မပြင်ဘဲ ထည့်ဖို့ပါ။ Depar က commit လုပ်ပါ။
+
+## Task 1 အတွက် OpenCode prompt (Proposal)
+Steps 7–9 လိုပဲ Build Mode တစ်ခါတည်းနဲ့ proposal ရေးပြီး ဆက်လုပ်ခိုင်းထားပါတယ်။ OpenCode usage ကန့်သတ်ချက်ကြောင့်ပါ။ ဒါကို သဘောမတူရင် ပြောပါ။
+
+```
+ROLE
+မင်းက d9p9m9h/qa-studio မှာ အလုပ်လုပ်တဲ့ coding agent။ ဒီတစ်ခါ bounded task တစ်ခုတည်း — Guide Preview (Q6)။
+Diagram rendering (D2/Mermaid) မပါသေး။ d2/mermaid code block တွေက ပုံမှန် code block အဖြစ်ပဲ ပြမယ်။
+
+အရင်လုပ်ရမယ့်အရာ (ဖိုင်မပြင်ခင်)
+1. AGENTS.md ကို ဖတ်။
+2. node_modules/next/dist/docs/ ထဲက သက်ဆိုင်ရာ guide တွေကို ဖတ် (Server/Client Components, cacheComponents,
+   static file / content loading)။ Installed Next.js version ကို report ထဲပြော။ မသေချာတာကို မှန်းမရေးနဲ့။
+3. ValidatorForm.tsx, MarkdownEditorPanel.tsx, ValidationLoading.tsx, ValidationStatusPanel.tsx,
+   app/page.tsx, app/globals.css ကိုဖတ်ပြီး လက်ရှိ UI ကို နားလည်ပါ။
+4. Precondition: content/guides/markdown-syntax-guide.md နဲ့ content/guides/diagram-syntax-guide.md ရှိရမယ်
+   (Depar ထည့်ပြီးသား၊ မပြင်ထားဘူး)။ မရှိရင် ရပ်ပြီး ပြော။ ဖိုင်အသစ်မဖန်တီးနဲ့၊ guide content မပြင်နဲ့။
+5. UI proposal ကို ၁၀ line အတွင်း ရေးပြ (selection control နေရာ၊ textarea ကိုပြန်သွားတဲ့ နည်း၊ guide နှစ်ခု ပြောင်းတဲ့နည်း၊
+   layout/scroll/responsive)။ ပြီးရင် Depar ကိုမစောင့်ဘဲ ဆက် implement လုပ်။ Confirmed decision နဲ့ ကွဲလွဲမှသာ ရပ်ပြီးမေး။
+
+CONFIRMED FLOW (Q6)
+- User က guide ကို ရွေးတယ်။
+- လက်ရှိ ValidationLoading animation ပြတယ်။
+- Loading ပြီးရင် ရွေးထားတဲ့ guide ကို Markdown Preview အဖြစ် Source / Translated textareas နေရာ (အပေါ်က area အတူတူ) မှာ ပြတယ်။
+
+OpenCode ဆုံးဖြတ်ခွင့်ရှိတာ
+- Guide selection control နဲ့ နေရာ၊ textarea ပြန်သွားတဲ့ interaction၊ guide switching၊ preview layout/scroll/responsive။
+- Guide ဖိုင်ဖတ်နည်း (build-time/server-side)။ Runtime network fetch မသုံးနဲ့။ Dependency အသစ်မထည့်နဲ့။
+  pnpm build + pnpm start မှာ ဖိုင်တွေ ပါမပါ ပြန်စစ်။
+- Loading ကြာချိန်: ရွေးပြီး report မှာ ဂဏန်းအတိအကျ ပြော။ prefers-reduced-motion ကို မထိခိုက်စေနဲ့။
+- ValidationLoading ရဲ့ hardcode စာသားကို prop (default = လက်ရှိစာသား) နဲ့ ပြောင်းလို့ရတယ်။ Validate flow ရဲ့ ပုံစံမပြောင်းစေနဲ့။
+
+Constraints
+- pnpm only။ New dependency မလိုသင့်ဘူး — လိုတယ်ထင်ရင် ရပ်ပြီး ရှင်းပြ။
+- Guide render မှာ @uiw/react-markdown-preview + rehype-sanitize ကိုသုံး။ dangerouslySetInnerHTML မသုံးနဲ့။
+  CSS ကို layout.tsx မှာ import ပြီးသား — ထပ်မ import နဲ့။
+- Source / Translated state, upload, drag-drop, counter, Validate, Ctrl/Cmd+Enter, MD⇩ label, placeholder,
+  Markdown Draft Editor ကို မပြောင်းနဲ့။ Guide ကြည့်နေတုန်း Validate/draft ကို ဘယ်လိုဆောင်ရွက်မလဲ ရွေးပြီး ရှင်းပြ။
+- lib/validate/*, app/api/validate/route.ts, AGENTS.md, test runner, diagram rendering — မထိနဲ့။
+- Unrelated refactor မလုပ်နဲ့။ ValidatorForm.tsx ကို မလိုအပ်ဘဲ မကြီးစေနဲ့ (component အသေးခွဲပါ)။
+
+VERIFICATION (တကယ်လုပ်တာကိုပဲ report)
+pnpm lint, pnpm exec tsc --noEmit, pnpm build, git diff --check, diff အပြည့်အစုံ review။
+Browser (production build): guide ရွေး → loading → preview; textarea ပြန်သွားရင် Source/Translated ထဲက စာမပျောက်;
+guide နှစ်ခု ပြောင်း; Validate အရင်အတိုင်း အလုပ်လုပ်; Draft Editor မထိခိုက်; 375/752/1440px မှာ horizontal overflow မရှိ;
+reduced-motion; console error 0; keyboard focus; Burmese စာဖတ်လို့ရ။ မစစ်ရတာကို "not verified" လို့ ရေး။
+
+FINAL REPORT
+ရွေးခဲ့တဲ့ UI design + အကြောင်းပြချက်၊ guide ဖတ်နည်း၊ loading ကြာချိန်၊ ပြောင်းတဲ့ဖိုင်စာရင်း၊ လုပ်ခဲ့တဲ့ check အတိအကျ၊
+မသေချာတာ/ကန့်သတ်ချက်။ Depar က code ကို ရှင်းပြနိုင်ရမယ် — ရှုပ်ရင် ရိုးရှင်းအောင်လုပ်။
+```
+
+## Notion
+ဒီအချက်တွေကို Decision Log ထဲ မှတ်ဖို့ အကြံပြုပါတယ် (မရေးသေးပါ၊ Depar ခွင့်ပြုမှ ရေးမယ်):
+
+- `@d2lang/d2@0.4.0` က `v0.11.0` ရှိကြောင်း အထောက်အထား။
+- Mermaid npm `latest` က `13.0.0` ဖြစ်ပြီး target က `12.4.1`။
+- D2 font က TTF လိုတာနဲ့ fontsource မှာ TTF မပါတာ။
+
+Steps 7–9 ရဲ့ final audit ကတော့ ဒီ task နဲ့မရောဘဲ သီးခြားလုပ်ပါမယ်။
+
+Q-A နဲ့ Q-B ကိုဖြေပြီး `diagram-syntax-guide.md` ကို upload လုပ်ပေးပါ။ Task 1 ကို ဆက်သွားလို့ရပါပြီ။
+
+---
