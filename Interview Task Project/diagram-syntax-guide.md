@@ -1,7 +1,7 @@
 # Diagram Syntax Guide — QA Studio လမ်းညွှန် (D2 & Mermaid Flowcharts)
 
 > **ဖိုင်အမည်:** `diagram-syntax-guide.md`  
-> **ရည်ရွယ်ချက်:** Burmese Translation QA Studio အတွက် Text-based Diagram Language များကို လေ့လာရန် (**D2** ကို အဓိက 75–80%၊ **Mermaid Flowcharts** ကို အရန် 20–25% ဖော်ပြထားပါသည်)  
+> **ရည်ရွယ်ချက်:** QA Studio အတွက် Text-based Diagram Language များကို လေ့လာရန် (**D2** ကို အဓိက 75–80%၊ **Mermaid Flowcharts** ကို အရန် 20–25% ဖော်ပြထားပါသည်)  
 > **ဆက်စပ် လမ်းညွှန်:** စံ Markdown နှင့် GFM Syntax အတွက် သီးသန့် **`markdown-syntax-guide.md`** ကို ဖတ်ရှုပါ  
 > **အရေးကြီး အခြေအနေ မှတ်ချက်:** လက်ရှိ QA Studio အက်ပ်တွင် **D2 နှင့် Mermaid Diagram များကို ပုံဖော်ပြသခြင်း (`Rendering`) မလုပ်ဆောင်နိုင်သေးပါ** — နှစ်မျိုးလုံးသည် စီမံကိန်းအဆင့် (`Planned`) ဖြစ်ပါသည်။ ထို့အပြင် QA Studio သည် D2 သို့မဟုတ် Mermaid Source Code ၏ Syntax ကို **အလိုအလျောက် မစစ်ဆေးပါ**။
 > **Document Status:** Depar လက်ခံထားသော `markdown-syntax-guide.md` ကို အခြေခံပြီး ပြုစုနေသော Diagram Guide review draft ဖြစ်သည်။

@@ -1,7 +1,7 @@
 # Markdown Syntax Guide — QA Studio လမ်းညွှန်
 
 > **ဖိုင်အမည်:** `markdown-syntax-guide.md`  
-> **ရည်ရွယ်ချက်:** Burmese Translation QA Studio အတွက် စံ Markdown (CommonMark 0.31.2) နှင့် GitHub Flavored Markdown (GFM 0.29-gfm / `remark-gfm`) အခြေခံ Syntax များကို အသေးစိတ် ရှင်းပြရန်  
+> **ရည်ရွယ်ချက်:** QA Studio အတွက် စံ Markdown (CommonMark 0.31.2) နှင့် GitHub Flavored Markdown (GFM 0.29-gfm / `remark-gfm`) အခြေခံ Syntax များကို အသေးစိတ် ရှင်းပြရန်  
 > **သက်ဆိုင်သည့် အစိတ်အပိုင်း:** စံ Markdown နှင့် GFM သာ (D2 နှင့် Mermaid Diagram များအတွက် သီးသန့် `diagram-syntax-guide.md` ကို ဖတ်ရှုပါ)  
 > **Source Snapshot:** QA Studio Repository ၏ `main` branch ကို `2d02c5d00cf32961b7ade8d8d10b5b64aea448e9` commit အထိ (2026-12-19) ဖတ်ရှုစစ်ဆေးပြီး ဤလမ်းညွှန်ရှိ App behavior ဖော်ပြချက်များကို ပြင်ဆင်ထားပါသည်။ နောက်ပိုင်း Source Code ပြောင်းလဲပါက App Compatibility အချက်များကို ပြန်လည်စစ်ဆေးရန် လိုအပ်နိုင်ပါသည်။
 
