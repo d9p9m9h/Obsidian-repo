@@ -592,6 +592,8 @@ Production build ကို `pnpm start` ဖြင့် localhost:3000 တွင
 
 ---
 
+## STEP 8
+
 ရွေးချယ်မှုအတိုင်း အောက်ပါအတိုင်း သေချာလုပ်မည်။
 
 ## အတည်ပြုပြီး Plan
@@ -619,3 +621,34 @@ Production build ကို `pnpm start` ဖြင့် localhost:3000 တွင
 လက်ရှိ **Plan mode** ဖြစ်နေသဖြင့် ဖိုင်များ မပြင်ရသေးပါ။ Implement လုပ်ရန် **Build agent** သို့ ပြောင်းပေးပါ။
 
 ---
+
+## STEP 8
+
+**`d9p` logo ပြဿနာကို ပြင်ပြီးပါပြီ။**
+
+## ဘာကြောင့် `o9o` ဖြစ်ခဲ့သလဲ
+- `d` နဲ့ `p` တို့ရဲ့ ဒေါင်လိုက် stem များသည် သီးခြား `<path>` ဖြစ်ပြီး bounding box ရဲ့ width က `0` ဖြစ်ပါတယ်။
+- `<linearGradient>` က default `gradientUnits="objectBoundingBox"` ဖြစ်နေတာကြောင့် ဒီ zero-width path နှစ်ခုမှာ gradient resolve မဖြစ်ဘဲ stem များ မပေါ်တော့ပါဘူး။ ဒါကြောင့် စက်ဝိုင်း ၂ ခုသာ ကျန်ပြီး `o9o` လို ဖြစ်နေတာပါ။
+- **Fix:** `ValidationLoading.tsx` ထဲမှာ gradient ကို `gradientUnits="userSpaceOnUse"` (`x1="20" y1="20" x2="260" y2="120"`) ပြောင်းလိုက်ပါတယ်။ အခု stem အားလုံး ပေါ်ပြီး **`d9p`** လို့ ရှင်းရှင်းလင်းလင်း ဖတ်ရပါတယ်။
+
+## ဒီအဆင့်မှာ ပြောင်းထားတာ
+- **`app/components/ValidationLoading.tsx`** (new) — `d9p` LED dot-matrix inline SVG logo၊ `d` → `9` → `p` တစ်လုံးချင်း လင်းလာမယ့် animation နဲ့ အောက်က blinking cursor line၊ caption `Validating Markdown...` / `Checking document structure, please wait.`
+- **`app/globals.css`** — `.d9p-letter`, `.d9p-cursor` keyframes နဲ့ `prefers-reduced-motion: reduce` အတွက် animation ရပ်ပြီး စာလုံးအားလုံး လင်းနေမယ့် static state။
+- **`app/components/ValidatorForm.tsx`** — `status.kind === "loading"` စဉ် textarea cards grid အစား `<ValidationLoading />` ကို ပြပါတယ်။
+
+## စစ်ဆေးမှုရလဒ်
+- **`pnpm lint`** → ✅ error မရှိ
+- **`pnpm exec tsc --noEmit`** → ✅ output မရှိ (exit 0)
+- **`pnpm build`** → ✅ `✓ Compiled successfully in 2.8s`, `Finished TypeScript in 5.9s`, pages 5/5
+- **`git diff --check`** → ✅ whitespace error မရှိ (LF→CRLF warning များသာ)
+- **Browser (production `pnpm start`):**
+  - Validate နှိပ်ပြီးချက် textareas နှစ်ခု ချက်ချင်းပျောက်ပြီး loading panel ပေါ်လာတာ အတည်ပြုပြီး (screenshot နှစ်ခုတွင် `d` → `9` → `p` လင်းလာပုံ မြင်ရ)။
+  - Loading ပြီး ~3s အကြာ result ပေါ်လာပြီး textareas ပြန်ပေါ်၊ source/translated values မပျက်ဘဲ ရှိနေကြောင်း အတည်ပြုပြီး။
+  - Network error simulate လုပ်ပြီးစမ်းရာတွင်လည်း LED တွင် `Validation failed: Network error...` ပြပြီး textareas ပြန်ပေါ်ကာ values မပျက်ပါ။
+  - Horizontal overflow မရှိ၊ console error `0`။
+  - Server ကို စမ်းပြီးနောက် ပိတ်ထားပြီးပါပြီ။
+
+**မစမ်းရသေးတာ:** Mobile width ကို browser tool တွင် viewport resize/emulate မရှိသဖြင့် အမှန်တကယ် မစမ်းရသေးပါ။ `prefers-reduced-motion` ကို CSS ဖြင့်သာ သတ်မှတ်ထားပြီး browser emulation ဖြင့် မစမ်းရသေးပါ။
+
+---
+
