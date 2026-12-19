@@ -652,3 +652,36 @@ Production build ကို `pnpm start` ဖြင့် localhost:3000 တွင
 
 ---
 
+## STEP 9
+
+**App performance optimization ကို လုပ်ဆောင်ပြီးပါပြီ။**
+
+## ပြောင်းလဲမှုများ (files ၂ ခု)
+
+- **`app/components/MarkdownEditorPanel.tsx`**
+  - `rehype-sanitize` ကို initial bundle ကနေ ဖယ်ပြီး `@uiw/react-md-editor` နဲ့အတူ dynamic loader ထဲမှာ `Promise.all` နဲ့ တွဲ load လုပ်တယ်။ Editor မဖွင့်မချင်း sanitizer code မဆွဲပါ။ Preview မှာတော့ sanitize ကို အတိုင်း အသုံးပြုဆဲ။
+  - `EditorSurface` ကို `memo` လုပ်ပြီး `onDraftChange` ကို `useCallback` နဲ့ တည်ငြိမ်အောင် ထားတယ်။ Source/Translated textarea မှာ စာရိုက်တိုင်း ကြီးမားတဲ့ MDEditor ပြန် re-render မဖြစ်တော့ဘူး။
+  - `commandsFilter` ကို module scope ထဲ ရွှေ့ပြီး render တိုင်း function အသစ် မဖန်တီးတော့ပါ။
+- **`app/components/ValidationStatusPanel.tsx`**
+  - `memo` ဖြင့် ခြုံထားတယ်။ Status object မပြောင်းဘဲ စာရိုက်နေစဉ် LED marquee panel ပြန် re-render မလုပ်တော့ပါ။
+
+## စစ်ဆေးမှုရလဒ်
+
+| Command | Result |
+|---|---|
+| `pnpm lint` | ✅ error မရှိ |
+| `pnpm exec tsc --noEmit` | ✅ output မရှိ |
+| `pnpm build` | ✅ Compiled successfully, TypeScript finished, pages 5/5 |
+| `git diff --check` | ✅ whitespace error မရှိ |
+| `git status --short` | `M app/components/MarkdownEditorPanel.tsx`, `M app/components/ValidationStatusPanel.tsx` |
+
+## Browser checks (production `pnpm start`)
+
+- Initial load တွင် MDEditor chunk (`1,037.7 KB`) နဲ့ sanitizer chunk များ မဆွဲသေးဘဲ `/` အတွက် initial JS သည် ~489.6 KB → ~479.5 KB decoded (≈10 KB လျော့) ဖြစ်တယ်။
+- `Load Source` နှိပ်မှ editor/sanitizer chunk များ load ဖြစ်ပြီး draft ပေါ်လာတာ၊ Apply လုပ်တာ ပုံမှန်အလုပ်လုပ်တယ်။
+- XSS check: `<script>` မပေါ်၊ `javascript:` link မပေါ်၊ executable `on*` attribute မရှိ၊ alert မပေါက် (`xssFlag = 0`)။
+- Draft editor ဖွင့်ထားစဉ် source textarea မှာ စာရိုက်လျှင် draft မပျက်၊ indicator မပျက်။
+- Validation loading စဉ် textareas ပျောက်၊ d9p animation ပေါ်၊ editor/Load/Apply disabled ဖြစ်ပြီး loading ပြီးချိန် textareas နှင့် draft ပြန်ပေါ်တာ အတည်ပြုပြီး။
+- Console error `0`၊ horizontal overflow မရှိ၊ server ကို စမ်းပြီးနောက် ပိတ်ထားပါတယ်။
+
+---
