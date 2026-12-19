@@ -768,3 +768,176 @@ Steps 7–9 ရဲ့ final audit ကတော့ ဒီ task နဲ့မရေ
 Q-A နဲ့ Q-B ကိုဖြေပြီး `diagram-syntax-guide.md` ကို upload လုပ်ပေးပါ။ Task 1 ကို ဆက်သွားလို့ရပါပြီ။
 
 ---
+
+## STEP 11
+
+Task 1 ရဲ့ review notes၊ guide ထဲက Mermaid corrections နဲ့ Task 2/3 prompt ၂ ခုပါပါတယ်။
+
+## Task 1 အပေါ် ကျွန်တော့်အနေနဲ့ စစ်နိုင်သေးတာ
+
+Report ကိုပဲ ဖတ်ရသေးပါတယ်။ Code ကို commit/push မလုပ်ရသေးလို့ GitHub မှာ ကိုယ်တိုင်မစစ်နိုင်သေးပါ (not verified)။ ChatGPT ရဲ့ primary review ပြီးမှ final audit လုပ်ပါမယ်။ Review မှာ ဒီ ၄ ချက်ကို အထူးကြည့်စေချင်ပါတယ်။
+
+- Documentation button က hover/focus နဲ့ ပေါ်တာမို့ touch ဖုန်းမှာ hover မရှိပါဘူး။ တကယ့်ဖုန်းမှာ နှိပ်လို့ရလား စစ်ပါ။
+- အရင်ရှိနေတဲ့ `.led-board:hover .led-track` pause rule ကို ဖယ်ထားတယ်။ Existing behavior ပြောင်းတာမို့ Depar လက်ခံ/မခံ ဆုံးဖြတ်ရမယ့်အချက်ပါ။
+- Reduced-motion ကို emulate မလုပ်ရသေးပါ။ Visual inspection လည်း မလုပ်နိုင်ခဲ့ပါ။ Depar ကိုယ်တိုင် ကြည့်ပေးပါ။
+- Loading gate က 2000 ms ဖြစ်ပြီး wall-clock 2.86–3.20 s ရှိတယ်။ Q6 မှာ duration မသတ်ထားလို့ ခွင့်ပြုထားပါတယ်။ Depar သဘောကျရင် ဆက်သုံးပါ။
+
+## `diagram-syntax-guide.md` နဲ့ Mermaid 12.4.1
+
+Mermaid 12.4.1 package ကို ကိုယ်တိုင်ဖွင့်စစ်ထားပါတယ် (config types နဲ့ bundled code)။ Guide ကို မပြင်သေးပါ၊ ပြင်ချက်တွေက proposal ပါ။ Line number တွေက upload လုပ်တဲ့ဖိုင်ပေါ်မှာ ဖြစ်ပါတယ်။
+
+|Line|ပြဿနာ|အနည်းဆုံးပြင်ချက်|
+|---|---|---|
+|840–847|"Mermaid v13.0.0 အပြောင်းအလဲ" block က v13 အကြောင်း (`@mermaid-js/core`, html-labels plugin, `curve` default `rounded`, `maxEdges` 5,000) ပါ။ 12.4.1 bundle မှာ `maxEdges: 500` ကို တွေ့ပါတယ် (verified)။|Heading ကို 12.4.1 မှတ်ချက်အဖြစ် ပြောင်းပါ။ v13 အပြောင်းအလဲတွေကို "QA Studio target မဟုတ်" လို့ တစ်ကြောင်းပဲ ထားပါ။|
+|846|`securityLevel` မှာ `'stricter'` လို့ ရေးထားတယ်။ 12.4.1 types မှာ `'strict' \| 'loose' \| 'antiscript' \| 'sandbox'` ပဲရှိပြီး `strict` က default ပါ (verified)။|`stricter` ကိုဖယ်ပြီး 12.4.1 option များနဲ့ ညှိပါ။ `strict` မှာ ခွင့်ပြုတဲ့ link အမျိုးအစား စာသားကိုတော့ မစစ်ရသေးပါ။|
+|847, 958, 1128|mermaid.live က v13 ကို run နေတာမို့ အဲဒီမှာ စမ်းတာက 12.4.1 ကို မသက်သေပြပါ။|"live editor က 12.4.1 မဟုတ်နိုင်" လို့ မှတ်ချက်ထည့်ပါ။ Task 3 ရဲ့ per-block ရလဒ်ကို အစားထိုးသက်သေအဖြစ်သုံးပါ။|
+|1129, 1141|v12→v13 migration link နဲ့ review note ပါ။|Background reference အဖြစ်ပဲ ထားပြီး target မဟုတ်ကြောင်း ရေးပါ။|
+|1135, 1136|"v12 လား v13 လား မသေချာ" နဲ့ "Mermaid v13 SVG" လို့ရေးထားတယ်။|"Mermaid 12.4.1 (Depar confirmed)" လို့ ပြောင်းပါ။|
+
+အဆင်ပြေတာတွေက ဒီလိုပါ။ `v11.17.0+` collapsed subgraph (`view: collapsed`) ကို 12.4.1 bundle ထဲမှာ တွေ့ပါတယ်။ `v11.3.0+` named shapes နဲ့ edge IDs ကို 12.4.1 မှာ တွေ့မတွေ့ မစစ်ရသေးပါ။ Task 3 မှာ စစ်ခိုင်းပါမယ်။ Line 6, 643, 655, 818, 1074 က "Planned" status ပါ။ Version ပြဿနာမဟုတ်ပါဘူး။ Task 2/3 ပြီးမှ ပြင်ရင် မှန်ပါမယ်။ ဒါကြောင့် guide ပြင်တာကို implementation ပြီးမှ တစ်ခါတည်း လုပ်ဖို့ အကြံပြုပါတယ်။
+
+## ဆုံးဖြတ်ချက် ၂ ခု
+
+- **Q-C (Task 2 မတိုင်ခင်):** Diagram block ပြပုံကို ဆုံးဖြတ်ပါ။
+    - Proposal: source code block ကို မဖယ်ဘဲ rendered diagram ကို အောက်မှာ ထပ်ပြမယ်။
+    - Syntax guide မို့ source ကိုလည်း လေ့လာရပါမယ်။ Error ဖြစ်ရင်လည်း source မပျောက်ပါဘူး။ Q7 ရဲ့ "source မပြောင်းရ" နဲ့ ကိုက်ပါတယ်။
+    - Diagram တစ်ခုတည်းပြတဲ့ ရွေးချယ်စရာလည်း ရှိပါတယ်။ အောက်က Task 2 prompt မှာ proposal ကို default အဖြစ် ထည့်ထားပါတယ်။ သဘောမတူရင် ပြောပါ။
+- **Q-D (Task 3 မတိုင်ခင်):** Mermaid renderer ကို `flowchart`/`graph` ပဲ ခွင့်ပြုမလား။
+    - Proposal: ခွင့်ပြုပါ။ Guide scope နဲ့ ကိုက်ပြီး ရှင်းပြရလွယ်ပါတယ်။ 2026 Mermaid advisory ထဲက XY chart / Gantt DoS လို့ ကြားထားတဲ့ အမျိုးအစားတွေလည်း ဘေးဖယ်နိုင်ပါတယ်။
+    - Advisory တွေက 12.4.1 ကို ထိတယ်ဆိုတာ မစစ်ရသေးပါ (not verified)။
+
+## Task 2 prompt — D2 + shared pipeline
+
+Task 1 ကို ChatGPT review ပြီး commit/push လုပ်ပြီးမှ run ပါ။
+
+```
+ROLE
+QA Studio (d9p9m9h/qa-studio) မှာ Task 2/3 — D2 diagram rendering + shared diagram pipeline။
+Task 1 (Guide Preview) ပြီးပြီ။ Mermaid ကို ဒီ task မှာ မထိနဲ့ (mermaid block တွေက ပုံမှန် code block အတိုင်းပဲ)။
+
+အရင်လုပ်ရန် (ဖိုင်မပြင်ခင်)
+1. AGENTS.md ဖတ်။ node_modules/next/dist/docs ထဲက သက်ဆိုင်ရာ (Client Components, lazy loading, Turbopack) ဖတ်။
+2. GuidePanel.tsx, guide-catalog.ts, next.config.ts နဲ့ @uiw/react-markdown-preview ရဲ့ Props .d.ts ကိုဖတ်ပါ။
+   Code block ကို ဘယ်လို intercept မလဲ ရွေး (components override စသည်)။ rehype-prism-plus က code ကို မပြောင်းမီ detect ရမယ်။
+   ရွေးချယ်မှု + အကြောင်းပြချက်ကို ၁၀ line အတွင်း ရေးပြပြီး ဆက်လုပ်။
+
+CONFIRMED (ပြောင်းလို့မရ)
+- Surface: Guide Preview သာ။ Markdown Draft Editor preview မထိနဲ့။
+- D2 target = language v0.11.0 (npm wrapper version နဲ့ မတူနိုင်)။
+- Browser-side only: WASM + Worker။ Server route မရှိ။
+- SVG: DOMPurify sanitize → Blob URL → <img>။ Source နဲ့ generated SVG အားလုံး untrusted။
+- Burmese label: Noto Sans Myanmar bundle၊ license စစ်။
+- Render-only MVP။ Edit / pan-zoom / export / theme မထည့်။
+- Existing validation မထိနဲ့။ content/guides/* မပြင်နဲ့။
+- [Q-C default] source code block ကို မဖယ်ဘဲ အောက်မှာ rendered diagram ပြ။
+
+Claude ကိုယ်တိုင်စစ်ထားတာတွေ (မင်းလည်း ပြန်အတည်ပြု)
+- @d2lang/d2@0.4.0 (npm latest၊ 2026-12-09) ရဲ့ dist/wasm/d2.wasm ထဲမှာ "v0.11.0" string ရှိ။ API မှာ version() ရှိ။
+  → exact pin 0.4.0။ Install ပြီး `await d2.version()` ရလဒ်ကို report။ v0.11.0 မဟုတ်ရင် ရပ်ပြီး escalate။
+- dist/browser/index.js ≈ 5.9 MB။ Worker ကို blob URL နဲ့ default ဖန်တီး၊ README က CSP အတွက် workerURL option ပြောတယ်။
+  → d2 block ရှိမှသာ dynamic import လုပ်။ site-wide CSP မထည့်နဲ့ (လက်ရှိ CSP မရှိ)။
+  → Turbopack မှာ မအလုပ်လုပ်ရင် evidence ပြပြီး ရပ်။ Bundler မပြောင်းနဲ့။
+- D2 font options (fontRegular / fontBold / fontItalic / fontSemibold) က .ttf bytes (Uint8Array) ကိုပဲ လက်ခံ။
+  @fontsource/noto-sans-myanmar@5.3.1 က OFL-1.1 ဒါပေမဲ့ woff/woff2 သာပါ → D2 အတွက် မသုံးနိုင်။
+- dompurify 3.5.1 က types ကိုယ်တိုင်ပါ (@types မလို)၊ license MPL-2.0 OR Apache-2.0။
+
+IMPLEMENTATION
+A. Diagram block component (lang prop generic၊ ဒီ task မှာ d2 ပဲ)
+   - States: loading (block တစ်ခုချင်း), empty source, error (D2 error message ပြ၊ source မပျောက်), success။
+   - Guide မှာ d2 block ~22 ခုရှိ (guide ကိုယ်တိုင်ပြောတာ၊ ရေတွက်ပြန်စစ်)။ D2 instance တစ်ခုပဲ lazy-create၊
+     render တွေ serialize/limit၊ unmount/stale render cancel၊ Blob URL revoke။ ဘာကြောင့်ရွေးသလဲ ရှင်း။
+   - <img> မှာ အဓိပ္ပာယ်ရှိတဲ့ alt။ Wide diagram က container အတွင်း scroll (body မဟုတ်)။
+B. sanitizeSvg(svg: string): string (သင့်တော်တဲ့ lib/ folder) — DOMPurify SVG support။
+   Exact options ကို node_modules ထဲ DOMPurify README/types နဲ့ အတည်ပြု (မမှန်းနဲ့)။
+   STOP rule: sanitize က D2 output ကို ပျက်စီးစေရင် (ဥပမာ <style> သို့မဟုတ် foreignObject ပျောက်)
+   config မလျှော့နဲ့။ ဘယ် block၊ ဘာပျောက်လဲ evidence နဲ့ report ပြီး ရပ်။
+C. Font: official Noto Sans Myanmar TTF ကိုရှာ။ Exact file/version/source URL ကို report၊ OFL license text ကို font နားမှာ ထည့်။
+   Glyph coverage (Myanmar + Latin + digits) စစ်။ Latin မပါရင် font တိတ်တိတ်ရောမသုံးနဲ့ — escalate။
+   Same-origin static asset အဖြစ် public/ မှ load၊ D2 render options ကို ပေး။ ဘယ် weight မှာ ဘာဖိုင်သုံးလဲ ရှင်း။
+   စစ်ရန်: D2 က font ကို SVG ထဲ embed လုပ်လား? <img> ထဲက SVG က page ရဲ့ @font-face ကို မသုံးနိုင်ဘူးလို့ Claude နားလည်တယ်၊
+   တကယ်စမ်းပြီး အတည်ပြု/ချေပ။ Burmese label ဖတ်လို့ရလား DOM/SVG နဲ့ စစ်၊ မမြင်ရတဲ့ visual ကို "Depar စစ်ရန်" လို့ ထား။
+D. Tests: runner ကို ကိုယ်ရွေး (pnpm၊ devDependency၊ ပေါ့တာ၊ `pnpm test` script၊ rationale ပါ)။
+   Unit: sanitizeSvg (script, onload, javascript: href, external image/use, foreignObject), code-block lang detection,
+   Blob URL lifecycle (လက်တွေ့ဖြစ်ရင်)။ WASM render ကို jsdom မှာ မစမ်းနိုင်ရင် browser check နဲ့ကာပြီး အကြောင်းပြော။
+E. Compiler-level verification: guide ထဲက d2 block အားလုံးကို render စမ်းပြီး block တစ်ခုချင်း pass/fail + error text ဇယား။
+   Guide ကတမင်ထည့်ထားတဲ့ invalid example နဲ့ တကယ့်ပြဿနာကို ခွဲ။ Guide မပြင်နဲ့ — ပြင်ရမယ့်စာရင်းပဲပေး။
+
+မလုပ်ရ
+Mermaid, edit/pan-zoom/export/theme, Draft Editor preview, lib/validate/*, server route, site CSP, guide ပြင်ခြင်း,
+unrelated refactor, AGENTS.md၊ Security ကို မလျှော့။
+
+VERIFICATION (တကယ်လုပ်တာပဲ report)
+pnpm lint, tsc --noEmit, pnpm test, pnpm build, git diff --check, diff review။
+pnpm start browser: d2 ပါ guide → render; invalid d2 (local test string၊ commit မလုပ်) → error ပြ + source မပျက်;
+375/752/1440px overflow မရှိ; console error 0; Task 1 flow (guide ဖွင့်/ပြောင်း/Editors/Validate) မပျက်;
+initial JS before/after bytes (d2 chunk lazy ဖြစ်ကြောင်း); d2.version(); pnpm audit ရလဒ်။ မစစ်နိုင်တာကို "not verified"။
+
+FINAL REPORT
+Exact package/asset versions + အကြောင်းပြချက်၊ font source/license၊ security config၊ ပြောင်းတဲ့ဖိုင်၊ check အတိအကျ၊
+per-block ဇယား၊ ကန့်သတ်ချက်။ Depar ရှင်းပြနိုင်ရမယ် — ရှုပ်ရင် ရိုးရှင်းအောင်လုပ်။
+```
+
+## Task 3 prompt — Mermaid
+
+Task 2 ကို review ပြီး commit လုပ်ပြီးနောက်၊ Q-D ဖြေပြီးမှ run ပါ။
+
+```
+ROLE
+QA Studio Task 3/3 — Mermaid 12.4.1 rendering (Guide Preview only)။ Task 2 ရဲ့ code (diagram block component, sanitizeSvg,
+font asset, test setup) ကို ပြန်သုံး။ အရင်ဖတ်: AGENTS.md, Task 2 ပြောင်းထားတဲ့ဖိုင်အားလုံး, node_modules/next/dist/docs (သက်ဆိုင်ရာ)။
+Task 2 ရဲ့ sanitize/font ဆုံးဖြတ်ချက်ကို ပြောင်းဖို့ လိုတယ်ဆိုရင် ရပ်ပြီး escalate။
+
+CONFIRMED
+- Mermaid exact `12.4.1` (npm latest က 13.0.0 ဖြစ်နေပေမဲ့ Depar က 12.4.1 ကို confirm လုပ်ထား၊ မတင်နဲ့)။
+- Browser-side render။ securityLevel: "strict" (explicit ရေး)။ startOnLoad: false။
+- SVG: DOMPurify sanitize → Blob URL → <img>။ Source/SVG untrusted။ Noto Sans Myanmar သုံး။
+- Render-only MVP။ Guide Preview သာ။ Existing validation / Task 1–2 behavior မပျက်စေနဲ့။
+- Q-C default အတိုင်း source block ကို ထားပြီး အောက်မှာ diagram။
+- [Q-D: Depar ဖြေရမည်] Mermaid ကို flowchart/graph သာ render၊ တခြားအမျိုးအစားက "Unsupported diagram type" error ပြ။ (Claude proposal)
+
+Claude ကိုယ်တိုင်စစ်ထားတာ (ပြန်အတည်ပြု)
+- mermaid@12.4.1: engines node >=22.12.0၊ dependencies ထဲ dompurify ^3.4.17 ပါ။ Local Node နဲ့ Vercel Node ကို စစ်ပြီး report (Node pin မရှိသေးပါ)။
+- 12.4.1 config types: securityLevel = 'strict' | 'loose' | 'antiscript' | 'sandbox'၊ root-level `htmlLabels` ရှိ
+  (flowchart-level htmlLabels က deprecated)။ Bundle ထဲ securityLevel default "strict"။
+- Mermaid က main thread မှာ render လုပ်တယ်။
+
+IMPLEMENTATION
+A. Lazy import (mermaid block ရှိမှ)။ mermaid.initialize ကို တစ်ကြိမ်ပဲ။ Block တစ်ခုချင်း unique id။ Render တွေ serialize။
+   Parse/render error ကို block အောက်မှာ message ပြ၊ source မပျက်။ Mermaid က error အချိန် body ထဲ ချန်ထားတတ်တဲ့ DOM node ရှိမရှိ စစ်ပြီး ရှင်းလင်း။
+B. Config: root-level htmlLabels: false (foreignObject ကို DOMPurify က ဖယ်နိုင်လို့ text ကို SVG <text> အဖြစ်ထုတ်)၊
+   fontFamily ကို Noto Sans Myanmar ထား။ Sanitize ကို Task 2 ရဲ့ sanitizeSvg နဲ့။ Config မလျှော့နဲ့။
+C. Font in <img>: <img> ထဲက SVG က page ရဲ့ @font-face မသုံးနိုင်ဘူးလို့ Claude နားလည်တယ်။
+   Font ကို SVG ထဲ @font-face data: URI နဲ့ embed ပေးရမလား တကယ်စမ်းပြီး အတည်ပြု။ Embed လုပ်ရင် sanitize ပြီးနောက်မှ
+   ကိုယ့် asset (trusted string) ကို ထည့်ရမလား ဆုံးဖြတ်ပြီး အကြောင်းပြချက်ရေး။ Task 2 ရဲ့ font ပြန်သုံးတာ အရိုးရှင်းဆုံး — size impact ကို report။
+   Render မတိုင်ခင် font load ပြီးကြောင်း သေချာစေ (text measurement မှန်ဖို့)။
+D. Tests: Task 2 setup ကို extend။ Mermaid-specific unit (type guard၊ error mapping)၊ sanitize regression။
+E. Compiler-level verification: guide ထဲက mermaid block (~8 ခု) အားလုံးကို 12.4.1 နဲ့ render၊ block တစ်ခုချင်း pass/fail + error text ဇယား။
+   Guide ပြောတဲ့ v11.3.0+ named shapes (`A@{ shape: ... }`), edge IDs (`e1@-->`), `v11.17.0+` collapsed subgraph တွေကို 12.4.1 မှာ တကယ်အလုပ်လုပ်လား စစ်။
+   Guide မပြင်နဲ့ — ပြင်ရမယ့်စာရင်းပဲပေး။
+F. Security note: pnpm audit ရလဒ်၊ 2026 Mermaid advisories (XY chart DoS, Gantt DoS, CSS sibling selector, prototype pollution)
+   ကို official advisory page တွေနဲ့ 12.4.1 ထိ/မထိ စစ်ပြီး report။ မှန်းမရေးနဲ့။
+
+မလုပ်ရ
+D2 ကိုပြောင်းခြင်း၊ edit/pan-zoom/export/theme, Draft Editor preview, lib/validate/*, server route, site CSP,
+guide ပြင်ခြင်း, unrelated refactor, Mermaid 13 သို့ တင်ခြင်း၊ security လျှော့ခြင်း။
+
+VERIFICATION / FINAL REPORT
+Task 2 နဲ့ အတူတူ (lint, tsc, test, build, diff review, pnpm start browser checks: valid/invalid/multiple blocks, 375/752/1440,
+console error 0, Task 1–2 flow မပျက်, initial JS before/after, Burmese label DOM/SVG check)။
+Exact versions + အကြောင်းပြချက်၊ per-block ဇယား၊ Node/engines ရလဒ်၊ advisory ရလဒ်၊ မစစ်ရတာကို "not verified"။
+```
+
+## Notion
+
+ဒီအချက်တွေကို Decision Log ထဲ ရေးဖို့ အကြံပြုပါတယ် (Depar ခွင့်ပြုမှ ရေးမယ်)။
+
+- Q-A (A) နဲ့ Q-B accepted။
+- D2 evidence: `@d2lang/d2@0.4.0` ≙ `v0.11.0`။
+- D2 font က TTF လိုပြီး fontsource မှာ TTF မပါတာ။
+- Mermaid: npm latest 13.0.0၊ target 12.4.1၊ guide correction list။
+- Q-C / Q-D ရလဒ်။
+
+နောက်တစ်ဆင့်က Task 1 ကို ChatGPT review ပြီး commit လုပ်ပါ။ ပြီးရင် Q-C ကို အတည်ပြုပြီး Task 2 ကို run ပါ။ Task 2 ပြီးတဲ့အခါ Q-D ကို ဖြေပြီး Task 3 ကို run ပါ။
+
+---
+
