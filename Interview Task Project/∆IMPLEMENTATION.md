@@ -1086,3 +1086,6 @@ per-block ဇယား (22 ခု)၊ ကန့်သတ်ချက်။ Depar
 **Open questions**
 1. **Q-C** ကို Depar မအတည်ပြုသေးပါ။ Prompt ထဲမှာ "source code block အောက်မှာ rendered diagram ပြ" ကို default အဖြစ်ပဲ ထားပါတယ်။ Diagram တစ်ခုတည်း ပြချင်ရင် ပြောပါ၊ prompt မှာ တစ်ကြောင်းပဲ ပြင်ရပါမယ်။
 2. Notion မှာ Q7 က "mobile နဲ့ desktop width မှာ အလုပ်လုပ်ရမယ်" လို့ ရေးထားတာ Depar ရဲ့ deferred decision နဲ့ မကိုက်တော့ပါဘူး။ အဲဒီစာကြောင်း (Decision Log နဲ့ Technical Guardrails နှစ်နေရာ) ကို "mobile deferred by Depar, 2026-12-19; desktop only for now" လို့ ပြင်မလား။ Approve ပေးမှ ရေးပါမယ်။
+
+---
+
