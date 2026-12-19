@@ -1091,3 +1091,56 @@ per-block ဇယား (22 ခု)၊ ကန့်သတ်ချက်။ Depar
 
 ---
 
+## STEP 12
+
+Notion Decision Log ကို ပြင်ပြီးပါပြီ (Q-D Confirmed နဲ့ "Diagram on-demand render" task ကို "approved, not implemented" အဖြစ် မှတ်ထားတယ်)။ အောက်က prompt ကို OpenCode **Build Mode** မှာ တစ်ခါတည်း paste လုပ်ပါ။
+
+```
+TASK: "Diagram on-demand render" (QA Studio). Build Mode.
+
+READ FIRST
+- AGENTS.md (follow it; do NOT edit it).
+- app/components/D2DiagramBlock.tsx, MermaidDiagramBlock.tsx, GuidePanel.tsx, their tests, lib/diagrams/useDeferredDiagram.ts.
+- Only read node_modules/next/dist/docs if you touch a Next.js-specific API (not expected; all changes are plain client React).
+
+GOAL
+Replace viewport-triggered diagram rendering with on-demand rendering. Every fenced d2 / mermaid block in the Guide Preview shows its plain-text source by default. The user renders ONE block by clicking that block's button, and can close it again. No "render all".
+
+PART 1 - On-demand rendering (D2DiagramBlock.tsx, MermaidDiagramBlock.tsx)
+1. Each block has local state: mode "source" (default) | "rendered".
+2. Source mode: a small header row (label "D2" or "Mermaid" + a native <button type="button"> "Render diagram"), and below it the source as plain text in <pre><code>{source}</code></pre>, using the same pre/code classes as the existing error view. NO syntax highlighting, no new dependency.
+3. Clicking "Render diagram" sets mode "rendered". Only then does the render effect run (keep the existing lazy dynamic imports inside the effect, so the D2 wasm / Mermaid chunk / fonts are NOT loaded before the first click).
+4. Rendered mode keeps the existing states: loading ("Rendering ... diagram..."), success (sanitized SVG via Blob URL in <img>, rendered diagram only, no source beneath - Q-C), error, empty. In EVERY rendered-mode state show a button "Show source" that returns to source mode. Error/empty/unsupported-Mermaid-type still show the message and the source, as today.
+5. Closing (Show source, or unmount) must: cancel the in-flight render (existing `cancelled` flag), revoke the Blob URL, and DISCARD the result. Clicking Render again re-renders from scratch (engines are cached singletons, that is fine).
+6. Keep the result keyed by `source` as today. Keep data-d2-block / data-mermaid-block and data-*-state attributes (add "source" as a state value). Keep role="alert" on errors.
+7. Delete lib/diagrams/useDeferredDiagram.ts and remove every use. No IntersectionObserver anywhere. This also removes the current `pnpm lint` error (react-hooks/set-state-in-effect).
+8. Do not add a shared abstraction/hook for the two blocks; a little duplication is acceptable.
+
+PART 2 - Fullscreen cleanup (GuidePanel.tsx only)
+1. The fullscreen button shows a DIFFERENT icon for enter vs exit (small inline SVG, aria-hidden, same style as BackIcon). Currently both branches render the same "⛶".
+2. aria-label in plain English: "Enter fullscreen" / "Exit fullscreen" (replace the romanized Burmese). Remove aria-pressed since the label already changes.
+3. Border: normal mode keeps "rounded-2xl border border-zinc-800/80" (as before commit 28525df). Fullscreen uses "fixed inset-0 z-50 rounded-none border-0 bg-zinc-900/95". Never combine `border` and `border-none` in one class list.
+4. Layout: in fullscreen the <section> is `flex flex-col` with the scroll body `min-h-0 flex-1 overflow-y-auto` (no max-h-[85vh]); in normal mode the body keeps `max-h-[70vh]`. The footer note stays visible.
+5. Update the diagram guide footer text to match the new behavior, e.g. "D2 and Mermaid blocks show their source. Use Render diagram on a block to draw it in your browser. Other code blocks stay as plain code."
+6. Keep the GuideContent memo so rendered diagrams survive fullscreen toggling.
+7. Do NOT add body scroll lock, focus trap, dialog semantics or other accessibility work (deferred by Depar).
+
+TESTS (vitest, existing style)
+- Update D2DiagramBlock.test.tsx and MermaidDiagramBlock.test.tsx: the old tests assume auto-render.
+- Cover for both blocks: default shows source and the engine mock is NOT called; click renders and shows the image; clicking Show source returns to source and calls URL.revokeObjectURL, and a second Render calls the engine again; rendering one block does not call the engine for another block in the same tree; engine error shows message + source + Show source; Mermaid unsupported type shows the unsupported message after click.
+- rehype plugin tests stay unchanged.
+
+DO NOT CHANGE
+sanitizeSvg.ts, d2-engine.ts, mermaid-engine.ts, diagram-fonts.ts, rehypeD2Blocks.ts, rehypeMermaidBlocks.ts, mermaidDiagramType.ts, lib/validate/*, app/api/*, AGENTS.md, package.json / lockfile (no new or removed dependency). pnpm only. No unrelated refactors. Do not commit or push.
+
+VERIFY (run and report ONLY what you actually ran)
+1. pnpm lint (must pass), pnpm exec tsc --noEmit, pnpm test, pnpm build, git diff --check.
+2. Browser (production build) on the Diagram guide: all blocks show source at first; before the first click the Network tab shows no D2 wasm and no Mermaid chunk; render one D2 block and one Mermaid block independently; Show source closes them; rendering one does not render the others; Burmese labels still render; fullscreen toggle keeps a rendered diagram; switching guides resets blocks to source; fullscreen icon/label change; normal-mode border is visible; fullscreen fills the screen without a blank band.
+
+REPORT
+Changed files, commands with real results, browser checks done vs NOT done, and anything that deviates from this prompt.
+```
+
+**မှတ်ချက်:** Plan Mode မသုံးဘဲ prompt တစ်ခုတည်းပေးထားတာပါ။ Plan Mode အရင်လုပ်ချင်ရင် ပြောပါ။ OpenCode report ပြန်ရရင် ChatGPT review ပြီးမှ ကျွန်တော် final audit လုပ်ပါမယ်။
+
+---
