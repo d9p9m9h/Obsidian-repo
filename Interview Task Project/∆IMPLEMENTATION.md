@@ -941,6 +941,8 @@ Exact versions + အကြောင်းပြချက်၊ per-block ဇယ�
 
 ---
 
+## STEP 11
+
 Approve လုပ်ပေးတာ မှတ်ထားပါပြီ။ Notion ကို ရေးပါမယ်။ Task 2 prompt ကို ပြင်မယ့်အကြောင်းအရာမှာ guide ထဲက d2 block အရေအတွက်နဲ့ package version အတိအကျ လိုတာမို့ ဒါတွေကိုလည်း စစ်ပါမယ်။
 
 Notion Decision Log ကို approve လုပ်ထားတဲ့အတိုင်း update လုပ်ပြီးပါပြီ။ Task 1 status ကို "audit ပြီး" လို့ ပြင်ပြီး audit result block (Finding 1–6 ပယ်ခြင်း အပါအဝင်) ကို ထည့်ထားပါတယ်။
