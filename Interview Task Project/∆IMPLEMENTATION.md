@@ -490,3 +490,477 @@ Separate clearly: executed / hand-traced / not done.
 OpenCode report ပြန်ရရင် ChatGPT review ကို အရင်လုပ်ပြီးမှ ကျွန်တော့်ဆီ final audit ပို့ပါ။
 
 ---
+
+## STEP 7
+
+Worked for 3m 16s
+
+ဒီတစ်ခါတော့ OpenCode ရဲ့ Plan Mode ကို ထပ်မသုံးဘဲ Build Mode တစ်ကြိမ်တည်းနဲ့ အကောင်အထည်ဖော်နိုင်ဖို့ Plan ကို အပြီးသတ် စိစစ်ထားတယ်။ Repository source နဲ့ လက်ရှိ library/Next.js documentation ကိုပါ တိုက်စစ်ပြီးပြီ။
+
+Notion မှာ ဖတ်ခဲ့တဲ့ Page ၆ ခုက `Project Snapshot & Confirmed Decisions`, `Decision Log & Open Questions`, `Project Charter & Requirements`, `Technical Guardrails & Architecture`, `OpenCode Workflow & Tooling`, `AI Roles & Handoff Protocol` တို့ပါ။
+
+### Confirmed facts
+
+လက်ရှိ Repository အခြေအနေ
+
+* Repository: `d9p9m9h/qa-studio`
+
+* လက်ရှိ `main` HEAD: [`73789c8`](https://github.com/d9p9m9h/qa-studio/commit/73789c853cc0dc0efe9d6fa981ea9e56d69c7847?utm_source=chatgpt.com)
+
+* `Next.js 16.5.3`, `React 19.3.1`, `Tailwind CSS 4.3.3`
+
+* `pnpm@12.28.0` ကိုသာ အသုံးပြုရမယ်။
+
+* `ValidatorForm.tsx` က `source`, `translated` state တွေကို ပိုင်ဆိုင်ထားပြီး၊ Result တွေကိုရှင်းပေးတဲ့ `resetResult()` လည်း ရှိပြီးသား။
+
+* `Validate` Button နဲ့ Shortcut စာသားပြီးတဲ့နေရာမှာ Editor Panel ထည့်ရင် Page Footer မတိုင်ခင် အောက်ဆုံးမှာ ပေါ်လာမယ်။
+
+* `app/layout.tsx` က package CSS တွေ import လုပ်ဖို့ သင့်တော်တဲ့နေရာဖြစ်တယ်။
+
+* `package.json` မှာ `lint`, `build` script ရှိတယ်။ `test` script မရှိသေးဘူး။
+
+Editor အတွက် အတည်ပြုပြီးသား လိုအပ်ချက်များ
+
+* `@uiw/react-md-editor` ကို သုံးမယ်။
+
+* VS Code Terminal လို အောက်ခြေမှာရှိပြီး စဖွင့်ချိန်မှာ `Collapsed` ဖြစ်မယ်။
+
+* Draft state က လက်ရှိ Textarea state နဲ့ သီးခြားဖြစ်မယ်။
+
+* Workflow က `Load → Draft Edit → Apply` ဖြစ်မယ်။
+
+* `Load Source` နဲ့ `Load Translated` က ရွေးထားတဲ့ Textarea ရဲ့ လက်ရှိတန်ဖိုးကို Draft ထဲ ကူးမယ်။
+
+* `Apply` က သက်ဆိုင်ရာ Textarea ကိုသာ ပြောင်းမယ်။ Validation ကို အလိုအလျောက် မစရဘူး။
+
+* မူလ Textarea နှစ်ခု၊ Upload လုပ်ဆောင်ချက်၊ Placeholder နဲ့ `MD⇩` Label တွေကို မပြင်ရဘူး။
+
+* Preview အတွက် `rehype-sanitize` သုံးမယ်။
+
+### Proposals — အကြံပြုထားတဲ့ Implementation Design
+
+### 1\. Component Structure
+
+`ValidatorForm.tsx` ကို ထပ်မကြီးစေဖို့ Component အသစ်တစ်ခု ဖန်တီးမယ်။
+
+`app/components/MarkdownEditorPanel.tsx`
+
+ဒီ Component က အောက်ပါ Props လေးခုပဲ လက်ခံမယ်။
+
+```ts
+type MarkdownEditorPanelProps = {
+  source: string;
+  translated: string;
+  isDisabled: boolean;
+  onApply: (
+    target: "source" | "translated",
+    value: string
+  ) => void;
+};
+```
+
+Component အတွင်းမှာ လိုအပ်တဲ့ State သုံးခုပဲ ထားမယ်။
+
+| State       | ရည်ရွယ်ချက်                                |
+| ----------- | ------------------------------------------ |
+| isOpen      | Panel ဖွင့်/ပိတ်၊ မူလ false                |
+| draft       | ယာယီ Markdown စာသား                        |
+| draftTarget | လက်ရှိ Source/Translated ဘယ်ဟာကို ပြင်နေလဲ |
+
+အရေးကြီးတာက Panel ကို `ValidatorForm` ထဲမှာ အမြဲ Mount လုပ်ထားမယ်။ Panel ကို ပိတ်လိုက်တဲ့အခါ Editor UI ကိုပဲ ဖျောက်မယ်။ ဒါကြောင့် ပိတ်ပြီးပြန်ဖွင့်လည်း Draft စာသား မပျောက်ဘူး။
+
+### 2\. Dependency ဆုံးဖြတ်ချက်
+
+လက်ရှိ upstream release နဲ့ package compatibility ကို စစ်ပြီး အောက်ပါ version တွေကို အသုံးပြုဖို့ အကြံပြုတယ်။
+
+| Package                     | Version | ဘာကြောင့်လိုသလဲ                                           |
+| --------------------------- | ------- | --------------------------------------------------------- |
+| @uiw/react-md-editor        | 4.2.7   | Markdown Editor                                           |
+| @uiw/react-markdown-preview | 5.2.1   | Editor နဲ့ Preview ရဲ့ CSS ကို တိုက်ရိုက် Import လုပ်ရန်  |
+| rehype-sanitize             | 6.0.0   | User ထည့်သွင်းလာတဲ့ Markdown Preview ကို Sanitize လုပ်ရန် |
+
+`@uiw/react-md-editor` နဲ့ Preview package နှစ်ခုစလုံးရဲ့ `peerDependencies` မှာ React `>=16.8.0` ကို လက်ခံထားလို့ လက်ရှိ React 19 version နဲ့ ကိုက်ညီတယ်။ npm +2
+
+UIW ရဲ့ Next.js ဥပမာမှာလည်း Editor နဲ့ Preview package နှစ်ခုစလုံးကို Install လုပ်ပြီး `app/layout.tsx` မှာ CSS Import လုပ်ဖို့ ဖော်ပြထားတယ်။ GitHub
+
+### 3\. Editor Loading နဲ့ Preview
+
+* `MarkdownEditorPanel.tsx` ကို Client Component အဖြစ်ထားမယ်။
+
+* `next/dynamic` နဲ့ `ssr: false` သုံးမယ်။
+
+* Panel ဖွင့်ပြီး Source သို့မဟုတ် Translated ကို Load လုပ်မှ Editor ကို Render လုပ်မယ်။
+
+* ဒါကြောင့် Editor JavaScript ကို စာမျက်နှာစဖွင့်ချိန်မှာ မလိုအပ်ဘဲ Download လုပ်စရာမရှိဘူး။ Next.js မှာ `ssr: false` ကို Client Component အတွင်းမှာသာ သုံးနိုင်တယ်။ nextjs.org +1
+
+Editor ကို Dark Theme သုံးမယ်။ `preview="edit"` နဲ့ စဖွင့်မယ်။ UIW ရဲ့ built-in Edit နဲ့ Preview Mode တွေကိုပဲ အသုံးပြုမယ်။
+
+တစ်ချက် သတိထားဖို့က UIW ရဲ့ မူလ Toolbar မှာ `Live` Mode ပါသေးတယ်။ မင်းလိုချင်တဲ့ Write/Edit နဲ့ Preview နှစ်မျိုးတည်း ဖြစ်ဖို့ `commandsFilter` နဲ့ `live` command ကိုသာ ဖယ်မယ်။ Custom Toolbar တစ်ခု ထပ်မရေးဘူး။ ဒါဟာ Library ရဲ့ လက်ရှိ API နဲ့ ကိုက်ညီတယ်။
+
+Markdown Preview အတွက်—
+
+```tsx
+previewOptions={{
+  rehypePlugins: [[rehypeSanitize]],
+}}
+```
+
+ဒီပုံစံကို UIW ရဲ့ Official README ကိုယ်တိုင် အကြံပြုထားတယ်။ GitHub +1
+
+### 4\. Data Flow
+
+ValidatorForm State
+
+source / translated
+
+MarkdownEditorPanel
+
+Load Source
+
+Source → Draft
+
+Load Translated
+
+Translated → Draft
+
+Draft Edit
+
+Write / Preview
+
+Apply to Source / Translated
+
+ValidatorForm State Updated
+
+သက်ဆိုင်ရာ Textarea တစ်ခုတည်း ပြောင်းမယ်
+
+Apply ပြီးရင် Result ဟောင်းကို ရှင်းမယ်။ Validate ကို User ကိုယ်တိုင်နှိပ်မှသာ စမယ်။
+
+`Apply` လုပ်တဲ့အခါ Parent Component က သက်ဆိုင်ရာ `setSource()` သို့မဟုတ် `setTranslated()` ကို ခေါ်ပြီး `resetResult()` ကို အသုံးပြုမယ်။ Validation API ကို မခေါ်ဘူး။
+
+Validation လုပ်နေချိန်မှာ Editor ရဲ့ Load, Edit, Apply ကို Disable လုပ်ထားမယ်။ ဒါက Editor ကနေ validation လုပ်နေစဉ် Input ကို မတော်တဆ ပြောင်းမိတာကို ကာကွယ်ဖို့ပါ။ မူလ Textarea တွေမှာ ရှိနေတဲ့ Validation အတွင်း ပြင်ဆင်နိုင်မှုဆိုင်ရာ stale-result ပြဿနာကတော့ သီးခြားအလုပ်ဖြစ်ပြီး ဒီ Feature မှာ မပြင်ဘူး။
+
+### 5\. ပြင်ဆင်မယ့် File များ
+
+| File                                   | အလုပ်                        |
+| -------------------------------------- | ---------------------------- |
+| package.json                           | Dependency ထည့်ရန်           |
+| pnpm-lock.yaml                         | Lockfile Update              |
+| app/layout.tsx                         | UIW CSS နှစ်ခု Import        |
+| app/components/MarkdownEditorPanel.tsx | Component အသစ်               |
+| app/components/ValidatorForm.tsx       | Parent State နဲ့ ချိတ်ဆက်ရန် |
+
+`AGENTS.md`, `app/page.tsx`, API Route, Validation Logic, Upload Logic တွေကို မပြင်ရဘူး။
+
+### 6\. Verification Plan
+
+OpenCode က Implementation ပြီးတာနဲ့ အောက်ပါအတိုင်း စစ်ဆေးမယ်။
+
+Code Checks
+
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+```
+
+Browser Manual Checks
+
+* App ဖွင့်ချိန် Editor Panel ပိတ်ထားရမယ်။
+
+* Panel ဖွင့်ပြီး `Load Source` လုပ်တာနဲ့ Source စာသား Draft ထဲ အတိအကျ ရောက်ရမယ်။
+
+* `Load Translated` လုပ်ရင် Draft က Translated စာသားနဲ့ အစားထိုးရမယ်။
+
+* Markdown ရေးပြီး Write/Edit နဲ့ Preview အကြား ပြောင်းနိုင်ရမယ်။
+
+* Burmese Text, Headings, Tables, Links, Fenced Code တွေ Preview မှာ မှန်ရမယ်။
+
+* Panel ပိတ်ပြီး ပြန်ဖွင့်ရင် Draft မပျောက်ရဘူး။
+
+* `Apply to Source` လုပ်ရင် Source သာ ပြောင်းရမယ်။ Translated မပြောင်းရဘူး။ ပြောင်းပြန်လည်း အတူတူပဲ။
+
+* Apply လုပ်ပြီး Result အဟောင်း ပျောက်ရမယ်။ Network မှာ Validation request မထွက်ရဘူး။
+
+* User က မူလ `Validate` ကို ကိုယ်တိုင်နှိပ်မှသာ Validation စရမယ်။
+
+* Validation Loading အတွင်း Editor Action တွေ Disable ဖြစ်ရမယ်။
+
+* HTML/XSS ဆန်တဲ့ Markdown Input တွေ Preview မှာ Sanitize ဖြစ်ရမယ်။
+
+* Mobile နဲ့ Desktop နှစ်မျိုးမှာ Layout မပျက်ရဘူး။
+
+Automated Test Framework အသစ် မထည့်ရဘူး။ CLI Parity နဲ့ Request Body Size ကိုလည်း ဒီအလုပ်ထဲ မထည့်ရဘူး။
+
+### Open questions / မသေချာသေးသောအချက်များ
+
+ဒီ Feature အတွက် Implementation ကို တားဆီးနေတဲ့ Product Requirement မရှိတော့ဘူး။
+
+တစ်ခုသာ မှတ်ထားရမယ် — GitHub ကနေ Remote Source ကို စစ်ထားပေမယ့် မင်းရဲ့ Local `node_modules` ကို ဒီဘက်က မမြင်နိုင်ဘူး။ ဒါကြောင့် `AGENTS.md` က သတ်မှတ်ထားတဲ့အတိုင်း OpenCode က Local `node_modules/next/dist/docs/` ထဲက လက်ရှိ Next.js Documentation ကို မဖြစ်မနေဖတ်ပြီးမှ Code ရေးရမယ်။ ဒီအချက်ကို Prompt ထဲမှာ တိတိကျကျ ထည့်ထားတယ်။
+
+Notion ထဲမှာ Editor Feature အတွက် Decision Record အသစ်ကို မရေးရသေးဘူး။ ဒီအဖြေမှာလည်း Notion ကို မပြင်ထားဘူး။
+
+### OpenCode အတွက် တစ်ကြိမ်တည်း အသုံးပြုမည့် Build Mode Prompt
+
+Build Mode Ready
+
+အောက်က Prompt ကို OpenCode မှာ တစ်ခါတည်းအသုံးပြုနိုင်တယ်။ Plan Mode ကို ထပ်မသုံးဖို့နဲ့ အလုပ်အတွင်း Routine Clarification တွေ မမေးဘဲ စစ်ဆေးပြီး အကောင်အထည်ဖော်ဖို့ ရေးထားတယ်။
+
+# Task: Implement the Bottom-Collapsible Markdown Draft Editor
+
+You are implementing one bounded feature in the existing Burmese Translation QA Studio repository.
+
+**Mode: Build Mode.** Do not perform another separate planning round. Read the repository context and the required local documentation, then implement the feature directly.
+
+## 1. Project Rules
+
+- Read `AGENTS.md` completely before editing.
+- This project uses Next.js App Router, React, TypeScript, Tailwind CSS, and **pnpm only**.
+- Before writing Next.js code, read the relevant installed documentation under `node_modules/next/dist/docs/`, especially the guides for Client Components, lazy loading / `next/dynamic`, and CSS imports. Follow the installed version's documentation rather than relying on outdated assumptions.
+- The owner must be able to understand and explain every part of the implementation. Prefer the smallest understandable solution.
+- Do not modify `AGENTS.md`. Preserve its existing content and all Next.js-generated blocks.
+- Do not modify the intentionally chosen `MD⇩` labels or existing textarea placeholders.
+- Do not create a branch, commit, push, or perform other Git operations that change repository history.
+
+## 2. Goal
+
+Add a collapsible Markdown Draft Editor at the bottom of the existing `ValidatorForm`, after the Validate button and keyboard-shortcut hint, before the page footer.
+
+The panel should feel like a VS Code integrated Terminal panel:
+
+- Collapsed by default.
+- Opens and closes through an accessible panel-header button.
+- Uses normal document flow; do not make it a fixed overlay or modal.
+- Uses the existing dark visual style and responsive layout.
+
+The workflow must be exactly:
+
+**Load → Draft Edit → Apply**
+
+## 3. Required Dependencies
+
+Use pnpm to install these versions, unless an identical compatible version is already present:
+
+```bash
+pnpm add @uiw/react-md-editor@4.2.7 @uiw/react-markdown-preview@5.2.1 rehype-sanitize@6.0.0
+```
+
+Rationale:
+
+- `@uiw/react-md-editor`: the approved Markdown editor.
+- `@uiw/react-markdown-preview`: direct dependency so its published CSS can be imported from the app root under pnpm's dependency resolution.
+- `rehype-sanitize`: sanitize user-controlled Markdown preview content.
+
+Do not add any other dependency. Do not change React, React DOM, Next.js, or unrelated package versions to solve a compatibility issue. Investigate and report any unexpected peer-dependency conflict instead of forcing an install.
+
+Preserve and update `pnpm-lock.yaml`.
+
+## 4. Component Architecture
+
+Create exactly one new component:
+
+`app/components/MarkdownEditorPanel.tsx`
+
+Make it a Client Component.
+
+Use this small prop contract:
+
+```ts
+type MarkdownEditorPanelProps = {
+  source: string;
+  translated: string;
+  isDisabled: boolean;
+  onApply: (
+    target: "source" | "translated",
+    value: string
+  ) => void;
+};
+```
+
+Keep the editor's own temporary state inside this component:
+
+- `isOpen`, initially `false`.
+- `draft`, initially an empty string.
+- `draftTarget`, initially `null`, with the type `"source" | "translated" | null`.
+
+Do not create a custom hook, Context, global store, reducer, or state library.
+
+Keep this component mounted in `ValidatorForm` at all times. Collapse its content without unmounting the state-owning panel component so the Draft and selected target survive closing and reopening.
+
+## 5. Load Behaviour
+
+Provide two separate buttons:
+
+- `Load Source`
+- `Load Translated`
+
+When `Load Source` is clicked:
+
+- Copy the current `source` prop into `draft`.
+- Set `draftTarget` to `"source"`.
+
+When `Load Translated` is clicked:
+
+- Copy the current `translated` prop into `draft`.
+- Set `draftTarget` to `"translated"`.
+
+These are explicit snapshots. Do not synchronize Draft automatically with either textarea.
+
+Loading the other target replaces the current Draft and updates the selected target. Display a clear indicator such as `Editing Source Markdown` or `Editing Translated Markdown`.
+
+Before a target is loaded, show a simple instruction instead of the editor. Disable Apply until a target has been loaded.
+
+## 6. Editor Integration
+
+Follow the installed Next.js documentation and the official UIW integration pattern.
+
+Load the editor through `next/dynamic` with `ssr: false` from inside this Client Component. Declare the dynamic import at module scope, not inside the React component.
+
+Only render the dynamic editor after the panel is open and a target has been loaded, so the editor bundle is deferred until the user needs it.
+
+Use the approved editor package with these behaviours:
+
+- Controlled value from `draft`.
+- Update Draft only through the editor's `onChange`.
+- Use a safe fallback for an optional `onChange` value, e.g. `value ?? ""`.
+- Start in Edit/Write mode using `preview="edit"`.
+- Use the editor's built-in Edit and Preview commands.
+- The default editor also exposes a Live mode. Hide only the built-in command whose `name` is `"live"` using `commandsFilter`. Do not create a custom toolbar.
+- Use a reasonable editor height around 360px.
+- Apply `data-color-mode="dark"` to the editor wrapper.
+- Pass `disabled={isDisabled}` to the editor.
+
+For preview security, import `rehype-sanitize` and configure:
+
+```tsx
+previewOptions={{
+  rehypePlugins: [[rehypeSanitize]],
+}}
+```
+
+Do not render Markdown through `dangerouslySetInnerHTML` or implement a separate unsanitized preview.
+
+## 7. Panel Accessibility and Interaction
+
+- Use a native `<button type="button">` for the collapse/expand control.
+- Provide `aria-expanded` and `aria-controls`.
+- Keep the controlled panel-content element present with a stable ID; hide its contents when collapsed.
+- Provide keyboard-visible focus styles.
+- Use clear labels for the selected editing target.
+- Keep the design consistent with the existing zinc/cyan dark interface.
+- Do not add another icon package.
+- Keep the panel responsive and prevent horizontal overflow on mobile.
+
+The Draft text and selected target must survive collapsing and reopening the panel.
+
+After Apply, keep the panel open and retain the Draft state. Do not automatically close or clear the Draft.
+
+## 8. Parent Integration
+
+Modify only the required parts of `app/components/ValidatorForm.tsx`.
+
+The existing `ValidatorForm` remains the source of truth for `source` and `translated`. Keep both existing textareas unchanged.
+
+Add a small parent handler:
+
+- If the target is `"source"`, update only `source` through the existing `setSource`.
+- If the target is `"translated"`, update only `translated` through the existing `setTranslated`.
+- Call the existing `resetResult()` after applying so a stale completed/error result is cleared.
+
+Pass the current `source`, `translated`, and `status.kind === "loading"` to `MarkdownEditorPanel`.
+
+When validation is loading:
+
+- Disable both Load buttons and Apply.
+- Disable the Markdown editor itself through its supported `disabled` prop.
+- The panel may still be opened or collapsed.
+
+Do not change the existing original textareas' loading behaviour as part of this task.
+
+**Apply is the endpoint of this workflow.** It must not:
+
+- Call `handleValidate`.
+- Send a request to `/api/validate`.
+- Automatically trigger validation.
+- Submit a form.
+- Change the other textarea.
+- Clear or replace the existing upload filename metadata.
+- Add persistence or autosave.
+
+After Apply, the user will manually press the existing Validate button when ready.
+
+## 9. CSS Imports
+
+In `app/layout.tsx`, import these package styles once:
+
+```tsx
+import "@uiw/react-md-editor/markdown-editor.css";
+import "@uiw/react-markdown-preview/markdown.css";
+```
+
+Keep the existing `globals.css`, font setup, metadata, and root layout behaviour. Do not move the CSS imports into repeated child components.
+
+## 10. Strictly Out of Scope
+
+Do not modify:
+
+- Validation API or `app/api/validate/route.ts`.
+- `lib/validate/` logic or issue types.
+- Original textarea labels, placeholders, upload controls, drag-and-drop, counters, or keyboard shortcuts.
+- Validation result rendering or the status panel.
+- CLI parity.
+- Request-body size handling.
+- Automated test framework setup or new automated test files.
+- Database, browser storage, autosave, external APIs, or persistence.
+- Existing stale-validation-response behaviour. That is a separately tracked issue.
+
+Do not reformat or refactor unrelated code.
+
+## 11. Verification
+
+After implementation:
+
+1. Run `pnpm lint`.
+2. Run `pnpm exec tsc --noEmit`.
+3. Run `pnpm build`.
+4. Inspect `git diff --check` and `git status --short`.
+5. Review the complete diff and ensure only the intended files changed. Check that `AGENTS.md` and all intentional labels/placeholders remain unchanged.
+
+Do not invent or assume a `test` script. Do not install a test runner.
+
+If local browser access is available, manually verify:
+
+- Panel starts collapsed.
+- Both Load buttons copy the exact current textarea value.
+- Loading the other target replaces the Draft and changes the target indicator.
+- Edit and Preview modes work, including Burmese characters, GFM tables, links, headings, and fenced code.
+- Draft and target survive closing/reopening.
+- Applying to Source changes Source only; applying to Translated changes Translated only.
+- Apply clears stale completed/error results but does not send a validation request.
+- Only the existing Validate button starts validation.
+- Load/Edit/Apply controls are disabled during validation loading.
+- User-provided HTML/script-like content is sanitized in Preview.
+- Existing file names, original controls, counters, and placeholders remain intact.
+- The panel works at mobile and desktop widths without horizontal overflow.
+
+If a command fails, investigate and fix only issues within this feature's scope. Never bypass TypeScript errors, remove sanitization, or install unrelated packages just to make the build pass.
+
+If browser verification is unavailable, state that it was not verified.
+
+## 12. Final Report
+
+At completion, report:
+
+- Files created and changed.
+- Exact dependency versions installed.
+- Brief explanation of the component/data flow.
+- Results of each command, based on actual output.
+- Manual browser checks performed and not performed.
+- Any remaining issues or uncertainty.
+
+Do not claim success for any command or browser check that was not actually run.
+
+ဒီ Plan မှာ Dependency သုံးခုထက်ပိုမထည့်ထားဘူး။ Component တစ်ခုပဲ အသစ်ထည့်မယ်။ မူလ Validation နဲ့ Input Flow ကိုလည်း မထိဘူး။
+
+ဒီ Plan ကို အတည်ပြုလိုက်ရင် OpenCode မှာ Plan Mode မသုံးဘဲ အပေါ်က Prompt ကို Build Mode မှာ တစ်ကြိမ်တည်း ပေးပြီး အကောင်အထည်ဖော်နိုင်တယ်။ ပြီးသွားတဲ့အခါ OpenCode ရဲ့ Diff နဲ့ Command Output ကို ဒီ Plan နဲ့ တိုက်စစ်ပြီး Primary Code Review လုပ်မယ်။
+
+---
