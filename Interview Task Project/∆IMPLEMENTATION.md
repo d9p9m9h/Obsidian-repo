@@ -1042,7 +1042,7 @@ Claude ကိုယ်တိုင်စစ်ထားတာတွေ (မင�
 
 IMPLEMENTATION
 A. Diagram block component (lang prop generic၊ ဒီ task မှာ d2 ပဲ)
-   - States: loading (block တစ်ခုချင်း), empty source, error (D2 error message ပြ၊ source မပျောက်), success။
+   - States: loading (block တစ်ခုချင်း), empty source, error (D2 error message ပြ၊ source မပျောက်), success (diagram ပဲပြ၊ source မပြ)။
    - D2 instance တစ်ခုပဲ lazy-create၊ render တွေ serialize/limit၊ unmount/stale render cancel၊ Blob URL revoke။ ဘာကြောင့်ရွေးသလဲ ရှင်း။
    - GuidePanel.tsx ထဲက footnote ("Diagram blocks are shown as plain code... rendering is not enabled yet") ကို
      "D2 ပြီးပြီ၊ Mermaid က code အဖြစ်ပဲ ပြနေ" လို့ မှန်အောင်ပြင်။ (guide .md ကိုတော့ မထိနဲ့)
@@ -1071,8 +1071,8 @@ git commit/push မလုပ်နဲ့ (Depar လုပ်မယ်)။
 VERIFICATION (တကယ်လုပ်တာပဲ report)
 pnpm lint, tsc --noEmit, pnpm test, pnpm build, git diff --check, diff review။
 pnpm start browser (desktop 1440px):
-- d2 ပါ guide → d2 block အစစ်တွေ render၊ nested ````markdown နမူနာနဲ့ mermaid block တွေ plain code အတိုင်း
-- invalid d2 (local test string၊ commit မလုပ်) → error ပြ + source မပျက်
+- d2 ပါ guide → d2 block အစစ်တွေ render၊success မှာ source code block မမြင်ရ nested ````markdown နမူနာနဲ့ mermaid block တွေ plain code အတိုင်း
+- invalid d2 → error message နဲ့ source နှစ်ခုလုံးမြင်ရ
 - Wide diagram က container အတွင်း scroll၊ page overflow မရှိ; console error 0
 - Guide flow: ဖွင့် → loading 2 စက္ကန့် → guide၊ ဖွင့်စဉ် textarea/Validate/Draft Editor မမြင်ရ၊ tab ပြောင်း၊ Editors/Escape ပိတ် → ပြန်ပေါ်၊ Validate flow ပုံမှန်
 - initial JS before/after bytes (d2 chunk lazy ဖြစ်ကြောင်း); d2.version(); pnpm audit ရလဒ်
