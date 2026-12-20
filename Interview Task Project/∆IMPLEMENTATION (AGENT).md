@@ -1361,3 +1361,42 @@ Plan mode ဖြစ်လို့ ဖိုင်များ မပြင်�
 ဘယ်နည်းလမ်းကို ရွေးမလဲ ပြောပေးပါ။ ဒီ session က **Plan mode** ဖြစ်နေတာမို့ ဖိုင်ပြင်ပြီး implement လုပ်ဖို့ **Build mode** ကို ပြောင်းပေးဖို့ လိုပါတယ်။
 
 ---
+
+## STEP 15
+
+လုပ်ပြီးပါပြီ။ Commit/push မလုပ်ထားပါ။
+
+## ပြောင်းလဲမှုများ
+
+### `app/components/MarkdownEditorPanel.tsx`
+- **Unload** — draft ရှိနေချိန် ပြမည်။
+  - Edit မရှိရင် ချက်ချင်း draft ဖယ်ရှားပြီး editor ပိတ်မည်၊ placeholder ပြန်ပေါ်မည်။
+  - Edit ရှိရင် `Unload this draft? Unsaved edits will be lost.` နဲ့ အတည်ပြုမည် (`Discard & Unload` / `Cancel`)။
+- **Reload** — လက်ရှိ target ရဲ့ စာသားကို draft ထဲ ပြန်ယူမည်။
+  - Dirty ဖြစ်နေရင် `Discard & Reload` / `Cancel` confirm ပြမည်။
+  - Clean ဖြစ်ပြီး stale မဟုတ်ရင် disabled ထားမည်။
+- **Target switch confirm** — Dirty draft ရှိထားတုန်း `Load Source` / `Load Translated` နှိပ်ရင်လည်း confirm ပြမည်။
+- **Stale warning** — Draft ဖွင့်ထားချိန် Source/Translated textarea ကို အပြင်ကနေ ပြင်လိုက်ရင် သတိပေးမည်။
+  - `Reload` နဲ့ နောက်ဆုံးစာသားကို ယူနိုင်တယ်။
+  - `Apply` နှိပ်ရင် textarea ကို draft နဲ့ အစားထိုးမယ်ဆိုတာ warning ထဲမှာ ရှင်းပြထားတယ်။
+- **Apply** လုပ်ပြီးရင် baseline အသစ်ဖြစ်သွားလို့ dirty/stale warning ပျောက်မယ်။
+
+### `app/components/MarkdownEditorPanel.test.tsx` (အသစ်)
+- Clean unload
+- Dirty unload + confirm/cancel
+- Dirty reload + stale warning + reload latest
+- Dirty target switch confirm
+- Stale warning နဲ့ Apply ပြီးနောက် warning ပျောက်တာ
+- စုစုပေါင်း test ၅ ခု
+
+## စစ်ဆေးမှု
+- `pnpm lint` — pass
+- `pnpm exec tsc --noEmit` — pass
+- `pnpm test` — **9 files, 59/59 passed**
+- `pnpm build` — pass
+- Production browser check:
+  - Unload/Reload/Confirm/Cancel/Stale warning/Apply အားလုံး အလုပ်လုပ်တယ်။
+  - Console errors — 0
+- `git diff --check` — whitespace error မရှိ (LF/CRLF warning သာ)
+
+---
