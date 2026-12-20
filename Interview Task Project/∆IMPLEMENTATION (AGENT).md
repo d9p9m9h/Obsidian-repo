@@ -1161,3 +1161,46 @@ Optimization 1-4 အားလုံး `pnpm build` အောင်မြင်�
 - D2/Mermaid queue များ offscreen မလုပ်တော့အောင် deferral ပိုကောင်းသည်။
 - `pnpm lint` pass၊ `pnpm exec tsc --noEmit` pass၊ `pnpm test` 46/46 pass၊ `pnpm build` pass။
 - Git diff clean; LF/CRLF warning များသာရှိသည်။
+
+---
+
+## STEP 13
+
+**Diagram on-demand render** လုပ်ငန်းပြီးစီးပါပြီ။ Commit/push မလုပ်ထားပါ။
+
+## Changed files
+- `app/components/D2DiagramBlock.tsx` — default `source` mode၊ `Render diagram` / `Show source`၊ rendered mode မှသာ lazy engine ခေါ်ခြင်း၊ cancellation/Blob revoke/discard ထိန်းသိမ်းထားသည်။
+- `app/components/MermaidDiagramBlock.tsx` — အထက်ပါအတိုင်း၊ unsupported diagram type ကို click ပြီးမှ error + source ပြသည်။
+- `app/components/GuidePanel.tsx` — enter/exit fullscreen အတွက် မတူသော inline SVG icon၊ `Enter fullscreen` / `Exit fullscreen` label၊ `aria-pressed` ဖယ်ခြင်း၊ normal border ပြန်ထည့်ခြင်း၊ fullscreen `flex flex-col` + `min-h-0 flex-1` scroll body၊ footer text အသစ်၊ `GuideContent` memo ထိန်းသားထားသည်။
+- `app/components/D2DiagramBlock.test.tsx`, `app/components/MermaidDiagramBlock.test.tsx` — on-demand behavior tests များ rewrite လုပ်ထားသည်။
+- `lib/diagrams/useDeferredDiagram.ts` — ဖျက်ထားသည်။ `IntersectionObserver` / `useDeferredDiagram` reference မရှိတော့ပါ။
+
+Prompt ရဲ့ DO NOT CHANGE files များနှင့် `package.json`/lockfile ကို မပြောင်းထားပါ။
+
+## Commands actually run
+- `pnpm lint` — pass (0 errors, 0 warnings)
+- `pnpm exec tsc --noEmit` — exit code 0
+- `pnpm test` — 8 files, **54/54 tests passed**
+- `pnpm build` — pass, 5/5 static pages generated
+- `git diff --check` — whitespace error မရှိ (LF/CRLF warning သာ)
+
+## Browser checks (production build, `localhost:3000`, 1375×896)
+**Done**
+- Diagram guide ဖွင့်ပြီးချင်း D2 22 + Mermaid 8 = **30/30 blocks `source`**၊ image 0၊ `Render diagram` 30 ခု။
+- First click မတိုင်မီ Network တွင် `.wasm` request မရှိ၊ Mermaid ပထမ render လုပ်မှ load ဖြစ်လာသော JS chunks 18 ခု မရှိသေးပါ။
+- D2 block တစ်ခုနှင့် Mermaid block တစ်ခုကို သီးခြား render လုပ်ကြည့်ပြီး တစ်ခုစီ `success` ဖြစ်ကာ ကျန် 28 blocks `source` အတိုင်းရှိနေသည်။
+- `Show source` နှစ်ခုစလုံးတွင် ပြန် `source` ဖြစ်ပြီး image ပျောက်ကာ `Render diagram` ပြန်ပေါ်သည်။ `URL.revokeObjectURL` ကို browser မှာ instrument လုပ်စစ်ပြီး rendered Blob URL revoke ဖြစ်သည်ကို တွေ့သည်။
+- မြန်မာ label ပါ diagram များကို render စစ်ကြည့်ရာ D2 SVG တွင် မြန်မာ char 81 ခု၊ Mermaid SVG တွင် 11 ခု ပါဝင်သည်။
+- Fullscreen toggle လုပ်ပြီးနောက် rendered D2/Mermaid diagram နှစ်ခုလုံး `success` နှင့် Blob URL မပြောင်းဘဲ ဆက်ရှိသည်။
+- Fullscreen icon path ပြောင်း၊ button label `Enter fullscreen` → `Exit fullscreen` ဖြစ်သည်။ `aria-pressed` မရှိ။
+- Normal mode တွင် `border` 1px solid မြင်ရသည်။ Fullscreen တွင် `fixed inset-0 z-50 flex flex-col rounded-none border-0` ဖြစ်ပြီး section က viewport 1375×896 ကို အနှံ့ဖုံး၊ body က `min-h-0 flex-1` ဖြင့် footer အထိဆွဲထားသဖြင့် blank band မရှိပါ။ Footer note မြင်ရသည်။
+- Guide ကို Markdown သို့ပြောင်းပြီး Diagram ပြန်ဖွင့်ရာ blocks အားလုံး `source` state သို့ reset ဖြစ်သည် (30/30၊ image 0)။
+- Browser console errors — 0
+
+**NOT done**
+- None for the requested browser checks။
+
+## Deviations
+- မရှိပါ။ (`GuidePanel` ၏ section `aria-label` ကို ယခင်က ပြောင်းထားသည့် `Guide preview (fullscreen)` အတိုင်း ထားရှိပြီး prompt တွင် မတောင်းထားသော အခြား accessibility work မထည့်ထားပါ။)
+
+---
