@@ -1204,3 +1204,62 @@ Prompt ရဲ့ DO NOT CHANGE files များနှင့် `package.json`/
 - မရှိပါ။ (`GuidePanel` ၏ section `aria-label` ကို ယခင်က ပြောင်းထားသည့် `Guide preview (fullscreen)` အတိုင်း ထားရှိပြီး prompt တွင် မတောင်းထားသော အခြား accessibility work မထည့်ထားပါ။)
 
 ---
+
+## STEP 14
+
+Plan mode ဖြစ်လို့ ဖိုင်များ မပြင်ရသေးပါ။ လက်ရှိ `ValidationStatusPanel.tsx`, `GuidePanel.tsx`, `ValidatorForm.tsx` နဲ့ guide content အရွယ်အစားကို ဖတ်စစ်ပြီး အောက်ပါအတိုင်း လုပ်ဖို့ အကြံပြုပါတယ်။
+
+## 1. Docs nav UI ပြောင်းခြင်း
+
+**ဖိုင်:** `app/components/ValidationStatusPanel.tsx`
+
+- Hover overlay ထဲက `DOCUMENTATION` စာသား `<span>` ကို ဖျက်မယ်။
+- Button ရဲ့ ပြသနေတဲ့ စာသားကို အမြဲ `Documents` ဖြစ်စေမယ်။
+- လက်ရှိ `Markdown Syntax Guide` / `Open guide` နဲ့ `Markdown · Diagram` suffix ကို ဖျက်မယ်။ Button မှာ **book icon + “Documents”** ပဲ ကျန်မယ်။
+- `aria-label` ကို `Open documents` လုပ်မယ်။
+- Hover/focus လုပ်ချိန် ticker ပျောက်ပြီး button တစ်ခုပဲ ပေါ်နေတဲ့ လက်ရှိ behavior ကို ဆက်ထားမယ်။
+- Status monitor ကို nav bar အဖြစ် သုံးနိုင်အောင် overlay layout/gap ကို သန့်ရှင်းအောင် ညှိမယ်။
+
+**မေးခွန်း:** Guide တစ်ခု ဖွင့်ထားချိန် `Documents` ကို click လုပ်ရင် ဘယ်လိုဖြစ်စေချင်လဲ?
+- လက်ရှိအတိုင်း no-op ထားမလား?
+- Guide ကို ပိတ်မလား?
+- Docs ကို ပြန်ဖွင့်မလား?
+
+## 2. Diagram guide usage မြင့်တာနဲ့ ပတ်သက်ပြီး
+
+**အတိုချုပ်:** Diagram guide ဖွင့်ချိန် တစ်ချိန်တည်း usage spike ဖြစ်တာက ပုံမှန်ပါ။ ဒါပေမယ့် idle ဖြစ်နေတုန်းလည်း ဆက်မြင့်နေရင် မပုံမှန်ပါ။
+
+အကြောင်းရင်း:
+- On-demand ပြောင်းပြီးသားဖြစ်လို့ D2 wasm / Mermaid chunk / fonts တွေကို `Render diagram` နှိပ်မှ load လုပ်တယ်။
+- ဒါပေမယ့် guide ဖွင့်တာနဲ့ **~82KB Markdown** တစ်ခုလုံးကို parse လုပ်ပြီး 30 ခုသော D2/Mermaid source blocks အပါအဝင် DOM တွေ တစ်ခါတည်း render လုပ်တယ်။ ဒါက one-time spike ဖြစ်တယ်။
+- CPU profile မတိုင်းထားပါ၊ ဒါပေမယ့် code အနေအထားအရ engine load မဟုတ်ဘဲ Markdown parse/render က အဓိကဖြစ်နိုင်တယ်။
+
+### အကြံပြုတဲ့ optimization အစီအစဉ်
+
+**အဆင့် ၁ — Low risk (အကြံပြုချက်)**
+- `app/globals.css` မှာ guide ထဲက code blocks နဲ့ D2/Mermaid blocks အတွက် `content-visibility: auto` + `contain-intrinsic-size` ထည့်မယ်။
+- မြင်ကွင်းပြင်ပ block တွေရဲ့ layout/paint ကို browser က ကျော်သွားနိုင်လို့ scroll/render ပိုပေါ့သွားမယ်။
+- Diagram blocks တွေမှာ `decoding="async"` ထည့်နိုင်တယ် (rendered image decode ကို main thread မပိတ်အောင်)။
+
+**အဆင့် ၂ — Guide ကို ပြန်ဖွင့်တဲ့အခါ မြန်အောင်**
+- ပထမတစ်ခါ ဖွင့်ပြီးနောက် GuidePanel ကို unmount မလုပ်ဘဲ hidden အနေနဲ့ ထားမယ်။ ဒါဆို ပြန်ဖွင့်တိုင်း 82KB ကို ပြန် parse/render မလုပ်ရတော့ဘူး။
+- ဒါပေမယ့် fullscreen state နဲ့ close behavior ကို သေချာအောင် ပြင်ရမယ်။ နည်းနည်း ပိုရှုပ်တယ်။
+
+**အဆင့် ၃ — လိုအပ်မှသာ**
+- Guide ကို section တွေခွဲပြီး မြင်ကွင်းနားက section တွေကိုပဲ render/mount လုပ်တဲ့ lazy-section နည်း။
+- ဒါက အကြီးမားဆုံး အကျိုးရှိနိုင်ပေမယ့် guide structure၊ anchor link နဲ့ scroll behavior တွေ ထိခိုက်နိုင်တာမို့ နောက်ဆုံးမှ လုပ်သင့်တယ်။
+
+**မလုပ်သင့်တာ**
+- Diagram guide အတွက် syntax highlighting ကို ပိတ်တာ။ D2/Mermaid blocks တွေက Prism မတိုင်မီ rehype plugin နဲ့ အစားထိုးပြီးသားဖြစ်လို့ အကျိုးနည်းပြီး Markdown guide ရဲ့ code အရောင်တွေ ပျက်သွားနိုင်တယ်။
+- `GUIDE_LOADING_MS` 2 စက္ကန့်ကို လျှော့တာ — ဒါက usage မလျှော့ဘူး၊ ခံစားမှုပဲ မြန်စေတယ်။
+
+## ကျွန်တော် အကြံပြုတဲ့ တစ်ခါတည်း implementation
+1. `ValidationStatusPanel.tsx` — Documents nav UI
+2. `app/globals.css` — content-visibility optimization
+3. `D2DiagramBlock.tsx` / `MermaidDiagramBlock.tsx` — rendered image `decoding="async"` (လိုအပ်ရင်)
+4. Guide ပြန်ဖွင့်မြန်အောင် keep-alive ကို လုပ်နိုင်မလား ဆိုတာ စစ်ပြီး လုပ်မယ်
+5. `pnpm lint`, `tsc --noEmit`, `pnpm test`, `pnpm build`, browser စစ်ဆေးမှုများ
+
+ဒီ plan အတိုင်း လုပ်မယ်ဆိုရင် **Build mode** ကို ပြောင်းပေးပါ။ Plan mode မှာနေရင် ဖိုင်ပြင်ခွင့်မရှိလို့ implement မလုပ်နိုင်ပါ။
+
+---
