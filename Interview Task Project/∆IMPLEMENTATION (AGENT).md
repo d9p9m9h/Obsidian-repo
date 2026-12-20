@@ -1263,3 +1263,57 @@ Plan mode ဖြစ်လို့ ဖိုင်များ မပြင်�
 ဒီ plan အတိုင်း လုပ်မယ်ဆိုရင် **Build mode** ကို ပြောင်းပေးပါ။ Plan mode မှာနေရင် ဖိုင်ပြင်ခွင့်မရှိလို့ implement မလုပ်နိုင်ပါ။
 
 ---
+
+## STEP 14
+
+လုပ်ပြီးပါပြီ။ Commit/push မလုပ်ထားပါ။
+
+## ပြောင်းလဲမှုများ
+
+### Documents nav button
+- `app/components/ValidationStatusPanel.tsx`
+  - `DOCUMENTATION` စာသား ဖျက်ထားသည်။
+  - Button စာသားကို **Documents** ပြောင်းထားသည်။
+  - `Markdown · Diagram` suffix ဖျက်ထားသည်။
+  - Hover/focus လုပ်ချိန် ticker ပျောက်ပြီး **Documents button တစ်ခုပဲ** ပေါ်သည်။
+  - `aria-label="Open documents"` ဖြစ်သည်။
+
+**Documents click behavior ဆုံးဖြတ်ချက်**
+- Guide မဖွင့်ထားရင် — နောက်ဆုံးဖွင့်ခဲ့တဲ့ guide ကို ဖွင့်မည်။
+- အဲ့ဒီ guide ဖွင့်ထားပြီးသားဖြစ်ရင် — no-op ဖြစ်မည်။
+- Guide ပိတ်ချင်ရင် အတွင်းက `Editors` button ကို သုံးနိုင်သည်။
+
+### Performance optimization
+- `app/globals.css`
+  - Guide ထဲက `pre`, D2 block, Mermaid block များအတွက် `content-visibility: auto` နဲ့ `contain-intrinsic-size: auto 160px` ထည့်ထားသည်။ မြင်ကွင်းပြင်ပ block များ layout/paint ကို browser က ကျော်နိုင်မည်။
+- `app/components/GuidePanel.tsx`
+  - Guide ကို close/reopen လုပ်ချိန် ပြန် parse/render မလုပ်ရအောင် keep-alive လုပ်ထားသည်။
+  - Document tab တစ်ခုကနေ တစ်ခုကို switch လုပ်ရင် scroll position reset ဖြစ်ပြီး blocks အားလုံး `source` ပြန်ဖြစ်သည်။
+  - Same guide ကို close/reopen လုပ်ရင် rendered diagram နဲ့ scroll position ဆက်ထိန်းထားသည်။
+  - Fullscreen ထဲက `Editors` နဲ့ ပိတ်ရင် fullscreen state reset ဖြစ်သည်။
+- `app/components/ValidatorForm.tsx`
+  - GuidePanel ကို hidden အနေနဲ့ ဆက်တည်ထားပြီး cached guide ကို loading panel မပြဘဲ ချက်ချင်းပြန်ဖွင့်သည်။
+  - Guide switch လုပ်ရင် scroll container ကို key ပြောင်းပြီး scroll reset + block state reset လုပ်သည်။
+- `app/components/D2DiagramBlock.tsx`, `app/components/MermaidDiagramBlock.tsx`
+  - Rendered `<img>` တွင် `decoding="async"` ထည့်ထားသည်။
+
+**အဆင့် ၃ — guide ကို lazy sections ခွဲခြင်း** ကို မလုပ်ထားပါ။ Guide structure၊ anchor link နဲ့ scroll behavior မထိခိုက်စေရန် ချန်ထားသည်။
+
+## Verification
+- `pnpm lint` — pass
+- `pnpm exec tsc --noEmit` — exit code 0
+- `pnpm test` — 8 files, **54/54 passed**
+- `pnpm build` — pass (5/5 static pages)
+- `git diff --check` — whitespace error မရှိ (LF/CRLF warning သာ)
+- Browser (production build):
+  - Hover လုပ်ရင် `DOCUMENTATION` မရှိဘဲ `Documents` button တစ်ခုပဲ ပေါ်သည်။
+  - Guide ပထမအကြိမ်ဖွင့်စဉ် ~4.8s ကြာပြီး cached guide ပြန်ဖွင့်စဉ် ~0.25s ကြာသည်။
+  - Guide close/reopen လုပ်ရင် rendered D2 diagram နဲ့ scroll position ပြန်ရသည်။
+  - Markdown ↔ Diagram switch လုပ်ရင် scrollTop=0 ဖြစ်ပြီး Diagram blocks 30/30 `source` ပြန်ဖြစ်သည်။
+  - Fullscreen ထဲက `Editors` နဲ့ ပိတ်ပြီး ပြန်ဖွင့်ရင် normal mode (1px border၊ `Enter fullscreen`) ပြန်ဖြစ်သည်။
+  - `pre`, D2 block, Mermaid block တွင် `content-visibility: auto` အလုပ်လုပ်နေသည်။
+  - Rendered image တွင် `decoding="async"` ရှိသည်။
+  - Console errors — 0
+- CPU measurement မလုပ်ထားပါ။
+
+---
