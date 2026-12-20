@@ -1317,3 +1317,47 @@ Plan mode ဖြစ်လို့ ဖိုင်များ မပြင်�
 - CPU measurement မလုပ်ထားပါ။
 
 ---
+
+## STEP 15
+
+လက်ရှိ `MarkdownEditorPanel.tsx` မှာ **Load Source / Load Translated** နှိပ်ရင် draft ထဲကို ဝင်လာပြီး `draftTarget` နဲ့ `draft` ကို panel ကိုယ်တိုင် သိမ်းထားပါတယ်။ အဲ့ဒါကို ပြန်ဖယ်ရှားတဲ့ control မရှိသေးပါ။ (Main textarea နှစ်ခုမှာတော့ `Clear` button ရှိပြီးသားပါ။)
+
+## အကြံပြုနည်းလမ်းများ
+
+### 1. **Unload Draft button** (အကြံပြုချက်)
+- Draft တစ်ခုခု load ထားချိန် (`draftTarget !== null`) Load buttons ဘေးမှာ **Unload** button ပြမယ်။
+- နှိပ်ရင် `setDraftTarget(null)` + `setDraft("")` လုပ်မယ်။
+- Editor unmount ဖြစ်ပြီး “Load Source or Load Translated to start a draft…” စာသားပြန်ပေါ်မယ်။
+- Source/Translated textarea ကို မထိဘူး၊ Apply မလုပ်ရသေးလို့ ဘာမှမပျက်ဘူး။
+- ပြန်လိုချင်ရင် Load Source/Translated နှိပ်ပြီး ပြန်ယူနိုင်တယ်။ Editor chunk က dynamic cache ဖြစ်နေပြီးသားမို့ ပြန် download မလုပ်ရဘူး။
+
+### 2. **Reload / Reset Draft**
+- Draft ကို edit လုပ်ပြီးမှ မူလ textarea စာသားပြန်လိုချင်တဲ့အခါ သုံးဖို့ **Reset** button။
+- `handleLoad(draftTarget)` ကို ပြန်ခေါ်ရုံပဲ၊ လက်ရှိ `Load Source/Translated` ကိုပဲ ထပ်နှိပ်လည်း ရတယ်။ ဒါပေမယ့် explicit button ဆိုတော့ သိသာတယ်။
+- Unload နဲ့ မတူတာက target ဆက်ရွေးထားပြီး စာသားပဲ initial value ပြန်ဖြစ်တယ်။
+
+### 3. **Clear Draft Content (target ကိုတော့ ဆက်ထား)**
+- Editor ထဲက စာသားကို ရှင်းလိုက်ပြီး `Editing Source Markdown` badge ဆက်ပြထားမယ်။
+- Apply နှိပ်ရင် Source/Translated ကို empty string နဲ့ အစားထိုးမယ်။
+- Unload နဲ့ ရောနစ်နိုင်လို့ label သေချာခွဲရမယ် (ဥပမာ “Clear text” vs “Unload”). Risk ပိုများတယ်။
+
+### 4. **Main textarea ကိုပါ panel ထဲကနေ Clear လုပ်ခြင်း**
+- Panel ထဲမှာ “Clear Source” / “Clear Translated” ထည့်ပြီး parent ရဲ့ `handleClear` ကို ခေါ်မယ်။
+- Filename နဲ့ content ပါ ရှင်းမယ်။ ဒါပေမယ့် လက်ရှိ textarea card တွေမှာ Clear ရှိပြီးသားမို့ နေရာထပ်နေမယ်။
+- Draft ကိုပဲ ရှင်းတာနဲ့ Apply မလုပ်ရသေးတာကို အသုံးပြုသူ ရောနိုင်တယ်။
+
+### 5. **Panel ပိတ်ရင် draft ကို auto-unload**
+- လက်ရှိ panel ပိတ်လည်း `draft`/`draftTarget` ကျန်နေတယ်။
+- ပိတ်တာနဲ့ unload လုပ်မယ်ဆိုရင် state ရိုးရှင်းတယ်၊ ဒါပေမယ့် မတော်တဆ ပိတ်မိရင် ရေးထားတဲ့ draft ပျက်မယ်။ Default အဖြစ် မလုပ်သင့်ပါ။
+
+## ကျွန်တော်အကြံပြုတဲ့ ပေါင်းစပ်မှု
+**နည်း ၁ + ၂** ကို ယူပြီး —
+- Target badge ဘေးမှာ **Unload** (draft ဖယ်ရှား၊ editor ပိတ်)
+- **Reload** (edit တွေဖျက်ပြီး လက်ရှိ target စာသားပြန်ယူ)
+- Draft ကို ပြင်ထားပြီး (`draft !== loaded value`) **Unload** နှိပ်ရင် “Unsaved draft will be lost” confirm ပြမလား ဆိုတာ ရွေးနိုင်တယ်။
+
+နောက်ထပ် စဉ်းစားသင့်တဲ့ edge case: Draft load ထားချိန် parent က Source/Translated ကို Clear လုပ်လိုက်ရင် draft က စာသားဟောင်း ဖြစ်နေနိုင်တယ်။ အဲ့ဒါကို Unload လုပ်မလား၊ ဒါမှမဟုတ် stale warning ပြမလား ဆိုတာလည်း ဆုံးဖြတ်ရပါမယ်။
+
+ဘယ်နည်းလမ်းကို ရွေးမလဲ ပြောပေးပါ။ ဒီ session က **Plan mode** ဖြစ်နေတာမို့ ဖိုင်ပြင်ပြီး implement လုပ်ဖို့ **Build mode** ကို ပြောင်းပေးဖို့ လိုပါတယ်။
+
+---
