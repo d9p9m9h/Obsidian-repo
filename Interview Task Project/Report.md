@@ -1,203 +1,147 @@
-Task 3 implementation ساختمانပြplicant candidate အသုံးစွဲချက်နှင့် စစ်ဆေးမှု�%BC?? OK. အရthyl.
+STEP 12
 
-**Status:** Task 3 코드 실현/tests/build/server browser verification အဓမ်းပೂರ್ಣ checked. Commit/push မလုပ်မည်.
+Optimization 1-4 အားလုံး `pnpm build` အောင်မြင်သွားပါပြီ။
 
----
-
-### 1. တင်သစ်ခရီး / Objective
-- `qa-studio` (Next.js 16.5.3, pnpm 12.28.0, Node v26.13.1): **Task 3 — Mermaid 12.4.1 rendering in Guide Preview only**.
-- Depar Q-D **Option A** approved: רק Mermaid `flowchart` / `graph` தான் renderhaw. Mungkin lainnya `Unsupported diagram type ...` + source.
-- `git diff --check`, `pnpm lint`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build` passed.
-- No commit/push.
-
----
-
-### 2. Requirements အ�chaient.eclipse (Option A)
-- Supported: `flowchart` / `graph` only.
-- Unsupported: error message + original source.
-- Empty: empty state + source.
-- Valid: rendered diagram only, no source below.
-- Error: `Mermaid render error: <msg>` + source.
-- Config: `securityLevel: "strict"`, `startOnLoad: false`, `htmlLabels: false`, `fontFamily: "Noto Sans Myanmar", sans-serif`, `flowchart: { htmlLabels: false, useMaxWidth: false }`.
-- SVG pipeline: Task 2 `sanitizeSvg` unchanged → Blob URL → ``; no inline SVG; no remote resources; sanitizer not weakened.
-- Fonts: `public/fonts/NotoSansMyanmar-{Regular,SemiBold,Bold}.ttf` + OFL; embedded `@font-face` in SVG.
-- Lazy mermaid import; init once; unique render IDs; serialized render queue; orphan DOM cleanup on error; source preserved on error.
+- Visible D2/Mermaid blocks ပဲ render မည်။
+- Inactive guide/source မ mount မည်။
+- Offscreen block များ unmount/cancel/resource revoke မည်။
+- Guide preview ကို memoize ပြုထားသည်။
+- D2/Mermaid queue များ offscreen မလုပ်တော့အောင် deferral ပိုကောင်းသည်။
+- `pnpm lint` pass၊ `pnpm exec tsc --noEmit` pass၊ `pnpm test` 46/46 pass၊ `pnpm build` pass။
+- Git diff clean; LF/CRLF warning များသာရှိသည်။
 
 ---
 
-### 3. Files changed / added
-**Modified:**
-- `app/components/GuidePanel.tsx` — added `rehypeMermaidBlocks`, `MERMAID_BLOCK_CLASS`, `MermaidDiagramBlock`, `data-mermaid-title`, updated footnote.
-- `package.json` — `"mermaid": "12.4.1"` exact at line 17.
-- `pnpm-lock.yaml` — mermaid 12.4.1 lockfile update.
+## STEP 13
 
-**New:**
-- `lib/diagrams/mermaidDiagramType.ts`
-- `lib/diagrams/diagram-fonts.ts`
-- `lib/diagrams/mermaid-engine.ts`
-- `lib/diagrams/rehypeMermaidBlocks.ts`
-- `app/components/MermaidDiagramBlock.tsx`
-- Tests: `mermaidDiagramType.test.ts`, `diagram-fonts.test.ts`, `mermaid-engine.test.ts`, `rehypeMermaidBlocks.test.ts`, `MermaidDiagramBlock.test.tsx`.
+**Diagram on-demand render** လုပ်ငန်းပြီးစီးပါပြီ။ Commit/push မလုပ်ထားပါ။
 
-**Not touched:** guide content, `lib/validate/*`, D2 files, Draft Editor, server routes, site CSP.
+## Changed files
+- `app/components/D2DiagramBlock.tsx` — default `source` mode၊ `Render diagram` / `Show source`၊ rendered mode မှသာ lazy engine ခေါ်ခြင်း၊ cancellation/Blob revoke/discard ထိန်းသိမ်းထားသည်။
+- `app/components/MermaidDiagramBlock.tsx` — အထက်ပါအတိုင်း၊ unsupported diagram type ကို click ပြီးမှ error + source ပြသည်။
+- `app/components/GuidePanel.tsx` — enter/exit fullscreen အတွက် မတူသော inline SVG icon၊ `Enter fullscreen` / `Exit fullscreen` label၊ `aria-pressed` ဖယ်ခြင်း၊ normal border ပြန်ထည့်ခြင်း၊ fullscreen `flex flex-col` + `min-h-0 flex-1` scroll body၊ footer text အသစ်၊ `GuideContent` memo ထိန်းသားထားသည်။
+- `app/components/D2DiagramBlock.test.tsx`, `app/components/MermaidDiagramBlock.test.tsx` — on-demand behavior tests များ rewrite လုပ်ထားသည်။
+- `lib/diagrams/useDeferredDiagram.ts` — ဖျက်ထားသည်။ `IntersectionObserver` / `useDeferredDiagram` reference မရှိတော့ပါ။
 
----
+Prompt ရဲ့ DO NOT CHANGE files များနှင့် `package.json`/lockfile ကို မပြောင်းထားပါ။
 
-### 4. Dependency / engine verification
-- `mermaid@12.4.1` installed; `package.json` exact version confirmed.
-- Node v26.13.1 satisfies `mermaid@12.4.1` engines `>=22.12.0`; `package.json` has no `engines` field.
-- `dompurify@3.5.1` already present; used by mermaid 12.4.1.
-- `pnpm peers check`: 2 pre-existing warnings only (`@types/node` for vitest, `eslint` for eslint plugins) — pre-existing, not caused by Task 3.
-- `pnpm audit --json`: **0 vulnerabilities**, 776 dependencies.
+## Commands actually run
+- `pnpm lint` — pass (0 errors, 0 warnings)
+- `pnpm exec tsc --noEmit` — exit code 0
+- `pnpm test` — 8 files, **54/54 tests passed**
+- `pnpm build` — pass, 5/5 static pages generated
+- `git diff --check` — whitespace error မရှိ (LF/CRLF warning သာ)
 
----
+## Browser checks (production build, `localhost:3000`, 1375×896)
+**Done**
+- Diagram guide ဖွင့်ပြီးချင်း D2 22 + Mermaid 8 = **30/30 blocks `source`**၊ image 0၊ `Render diagram` 30 ခု။
+- First click မတိုင်မီ Network တွင် `.wasm` request မရှိ၊ Mermaid ပထမ render လုပ်မှ load ဖြစ်လာသော JS chunks 18 ခု မရှိသေးပါ။
+- D2 block တစ်ခုနှင့် Mermaid block တစ်ခုကို သီးခြား render လုပ်ကြည့်ပြီး တစ်ခုစီ `success` ဖြစ်ကာ ကျန် 28 blocks `source` အတိုင်းရှိနေသည်။
+- `Show source` နှစ်ခုစလုံးတွင် ပြန် `source` ဖြစ်ပြီး image ပျောက်ကာ `Render diagram` ပြန်ပေါ်သည်။ `URL.revokeObjectURL` ကို browser မှာ instrument လုပ်စစ်ပြီး rendered Blob URL revoke ဖြစ်သည်ကို တွေ့သည်။
+- မြန်မာ label ပါ diagram များကို render စစ်ကြည့်ရာ D2 SVG တွင် မြန်မာ char 81 ခု၊ Mermaid SVG တွင် 11 ခု ပါဝင်သည်။
+- Fullscreen toggle လုပ်ပြီးနောက် rendered D2/Mermaid diagram နှစ်ခုလုံး `success` နှင့် Blob URL မပြောင်းဘဲ ဆက်ရှိသည်။
+- Fullscreen icon path ပြောင်း၊ button label `Enter fullscreen` → `Exit fullscreen` ဖြစ်သည်။ `aria-pressed` မရှိ။
+- Normal mode တွင် `border` 1px solid မြင်ရသည်။ Fullscreen တွင် `fixed inset-0 z-50 flex flex-col rounded-none border-0` ဖြစ်ပြီး section က viewport 1375×896 ကို အနှံ့ဖုံး၊ body က `min-h-0 flex-1` ဖြင့် footer အထိဆွဲထားသဖြင့် blank band မရှိပါ။ Footer note မြင်ရသည်။
+- Guide ကို Markdown သို့ပြောင်းပြီး Diagram ပြန်ဖွင့်ရာ blocks အားလုံး `source` state သို့ reset ဖြစ်သည် (30/30၊ image 0)။
+- Browser console errors — 0
 
-### 5. Lint / TypeScript / Test / Build results
-| Command | Result |
-|---|---|
-| `pnpm lint` | Pass — eslint no errors |
-| `pnpm exec tsc --noEmit` | Exit code 0 |
-| `pnpm test` | 8 files, 46 passed, 0 failed |
-| `pnpm build` | Next.js 16.5.3 Turbopack build passed; 5/5 static pages generated |
-| `git diff --check` | Warnings only about LF/CRLF line endings; no forbidden diff content |
+**NOT done**
+- None for the requested browser checks။
 
-D2 tests remained green; no regression.
-
----
-
-### 6. Mermaid engine design
-- `lib/diagrams/mermaid-engine.ts`:
-  - `MAX_MERMAID_SOURCE_LENGTH = 20000`
-  - `MERMAID_CONFIG = { startOnLoad: false, securityLevel: "strict", htmlLabels: false, theme: "dark", fontFamily: '"Noto Sans Myanmar", sans-serif', flowchart: { htmlLabels: false, useMaxWidth: false } }`
-  - `getMermaid()` dynamic `import("mermaid")` → `.default`, cached with retry.
-  - `getInitializedMermaid()` initializes once after fonts.
-  - Serialized `renderQueue` surviving failures.
-  - IDs `qa-mermaid-diagram-${counter}`.
-  - `removeLeftoverNodes(id)` removes `id`, `d${id}`, `i${id}`.
-- `lib/diagrams/mermaidDiagramType.ts`: `SUPPORTED_TYPES = flowchart|graph`; `stripLeadingNoise`; `getMermaidDiagramType`; `isSupportedMermaidDiagram`; unsupported messages.
-- `app/components/MermaidDiagramBlock.tsx`: `data-mermaid-state` = `loading|empty|error|success`; Blob URL lifecycle; `role="alert"` for errors; source preserved.
+## Deviations
+- မရှိပါ။ (`GuidePanel` ၏ section `aria-label` ကို ယခင်က ပြောင်းထားသည့် `Guide preview (fullscreen)` အတိုင်း ထားရှိပြီး prompt တွင် မတောင်းထားသော အခြား accessibility work မထည့်ထားပါ။)
 
 ---
 
-### 7. Fonts
-- `DIAGRAM_FONT_FAMILY = "Noto Sans Myanmar"`.
-- Fetches Regular(400) + Bold(700) TTFs from `/fonts/...`, registers `FontFace`, caches base64.
-- `buildFontFaceCss()` emits `@font-face{...src:url(data:font/ttf;base64,...) format("truetype");}`.
-- `embedFontFaceCss()` inserts `<style>` after opening `<svg>`.
-- Measured production blob SVGs: **489.5 KB – 576.5 KB** per SVG; font base64 pair approx **477.2 KB**.
-- Font embedding survives DOMPurify (`<style>` + data URI kept); confirmed in browser.
+## STEP 14
+
+လုပ်ပြီးပါပြီ။ Commit/push မလုပ်ထားပါ။
+
+## ပြောင်းလဲမှုများ
+
+### Documents nav button
+- `app/components/ValidationStatusPanel.tsx`
+  - `DOCUMENTATION` စာသား ဖျက်ထားသည်။
+  - Button စာသားကို **Documents** ပြောင်းထားသည်။
+  - `Markdown · Diagram` suffix ဖျက်ထားသည်။
+  - Hover/focus လုပ်ချိန် ticker ပျောက်ပြီး **Documents button တစ်ခုပဲ** ပေါ်သည်။
+  - `aria-label="Open documents"` ဖြစ်သည်။
+
+**Documents click behavior ဆုံးဖြတ်ချက်**
+- Guide မဖွင့်ထားရင် — နောက်ဆုံးဖွင့်ခဲ့တဲ့ guide ကို ဖွင့်မည်။
+- အဲ့ဒီ guide ဖွင့်ထားပြီးသားဖြစ်ရင် — no-op ဖြစ်မည်။
+- Guide ပိတ်ချင်ရင် အတွင်းက `Editors` button ကို သုံးနိုင်သည်။
+
+### Performance optimization
+- `app/globals.css`
+  - Guide ထဲက `pre`, D2 block, Mermaid block များအတွက် `content-visibility: auto` နဲ့ `contain-intrinsic-size: auto 160px` ထည့်ထားသည်။ မြင်ကွင်းပြင်ပ block များ layout/paint ကို browser က ကျော်နိုင်မည်။
+- `app/components/GuidePanel.tsx`
+  - Guide ကို close/reopen လုပ်ချိန် ပြန် parse/render မလုပ်ရအောင် keep-alive လုပ်ထားသည်။
+  - Document tab တစ်ခုကနေ တစ်ခုကို switch လုပ်ရင် scroll position reset ဖြစ်ပြီး blocks အားလုံး `source` ပြန်ဖြစ်သည်။
+  - Same guide ကို close/reopen လုပ်ရင် rendered diagram နဲ့ scroll position ဆက်ထိန်းထားသည်။
+  - Fullscreen ထဲက `Editors` နဲ့ ပိတ်ရင် fullscreen state reset ဖြစ်သည်။
+- `app/components/ValidatorForm.tsx`
+  - GuidePanel ကို hidden အနေနဲ့ ဆက်တည်ထားပြီး cached guide ကို loading panel မပြဘဲ ချက်ချင်းပြန်ဖွင့်သည်။
+  - Guide switch လုပ်ရင် scroll container ကို key ပြောင်းပြီး scroll reset + block state reset လုပ်သည်။
+- `app/components/D2DiagramBlock.tsx`, `app/components/MermaidDiagramBlock.tsx`
+  - Rendered `<img>` တွင် `decoding="async"` ထည့်ထားသည်။
+
+**အဆင့် ၃ — guide ကို lazy sections ခွဲခြင်း** ကို မလုပ်ထားပါ။ Guide structure၊ anchor link နဲ့ scroll behavior မထိခိုက်စေရန် ချန်ထားသည်။
+
+## Verification
+- `pnpm lint` — pass
+- `pnpm exec tsc --noEmit` — exit code 0
+- `pnpm test` — 8 files, **54/54 passed**
+- `pnpm build` — pass (5/5 static pages)
+- `git diff --check` — whitespace error မရှိ (LF/CRLF warning သာ)
+- Browser (production build):
+  - Hover လုပ်ရင် `DOCUMENTATION` မရှိဘဲ `Documents` button တစ်ခုပဲ ပေါ်သည်။
+  - Guide ပထမအကြိမ်ဖွင့်စဉ် ~4.8s ကြာပြီး cached guide ပြန်ဖွင့်စဉ် ~0.25s ကြာသည်။
+  - Guide close/reopen လုပ်ရင် rendered D2 diagram နဲ့ scroll position ပြန်ရသည်။
+  - Markdown ↔ Diagram switch လုပ်ရင် scrollTop=0 ဖြစ်ပြီး Diagram blocks 30/30 `source` ပြန်ဖြစ်သည်။
+  - Fullscreen ထဲက `Editors` နဲ့ ပိတ်ပြီး ပြန်ဖွင့်ရင် normal mode (1px border၊ `Enter fullscreen`) ပြန်ဖြစ်သည်။
+  - `pre`, D2 block, Mermaid block တွင် `content-visibility: auto` အလုပ်လုပ်နေသည်။
+  - Rendered image တွင် `decoding="async"` ရှိသည်။
+  - Console errors — 0
+- CPU measurement မလုပ်ထားပါ။
 
 ---
 
-### 8. Guide Panel integration
-- `REHYPE_PLUGINS = [[rehypeSanitize], [rehypeD2Blocks], [rehypeMermaidBlocks]]`
-- `GuidePre` handles `D2_BLOCK_CLASS` and `MERMAID_BLOCK_CLASS`.
-- Footnote: `"D2 and Mermaid blocks render as diagrams in your browser. Other code blocks stay as plain code."`
+## STEP 15
+
+လုပ်ပြီးပါပြီ။ Commit/push မလုပ်ထားပါ။
+
+## ပြောင်းလဲမှုများ
+
+### `app/components/MarkdownEditorPanel.tsx`
+- **Unload** — draft ရှိနေချိန် ပြမည်။
+  - Edit မရှိရင် ချက်ချင်း draft ဖယ်ရှားပြီး editor ပိတ်မည်၊ placeholder ပြန်ပေါ်မည်။
+  - Edit ရှိရင် `Unload this draft? Unsaved edits will be lost.` နဲ့ အတည်ပြုမည် (`Discard & Unload` / `Cancel`)။
+- **Reload** — လက်ရှိ target ရဲ့ စာသားကို draft ထဲ ပြန်ယူမည်။
+  - Dirty ဖြစ်နေရင် `Discard & Reload` / `Cancel` confirm ပြမည်။
+  - Clean ဖြစ်ပြီး stale မဟုတ်ရင် disabled ထားမည်။
+- **Target switch confirm** — Dirty draft ရှိထားတုန်း `Load Source` / `Load Translated` နှိပ်ရင်လည်း confirm ပြမည်။
+- **Stale warning** — Draft ဖွင့်ထားချိန် Source/Translated textarea ကို အပြင်ကနေ ပြင်လိုက်ရင် သတိပေးမည်။
+  - `Reload` နဲ့ နောက်ဆုံးစာသားကို ယူနိုင်တယ်။
+  - `Apply` နှိပ်ရင် textarea ကို draft နဲ့ အစားထိုးမယ်ဆိုတာ warning ထဲမှာ ရှင်းပြထားတယ်။
+- **Apply** လုပ်ပြီးရင် baseline အသစ်ဖြစ်သွားလို့ dirty/stale warning ပျောက်မယ်။
+
+### `app/components/MarkdownEditorPanel.test.tsx` (အသစ်)
+- Clean unload
+- Dirty unload + confirm/cancel
+- Dirty reload + stale warning + reload latest
+- Dirty target switch confirm
+- Stale warning နဲ့ Apply ပြီးနောက် warning ပျောက်တာ
+- စုစုပေါင်း test ၅ ခု
+
+## စစ်ဆေးမှု
+- `pnpm lint` — pass
+- `pnpm exec tsc --noEmit` — pass
+- `pnpm test` — **9 files, 59/59 passed**
+- `pnpm build` — pass
+- Production browser check:
+  - Unload/Reload/Confirm/Cancel/Stale warning/Apply အားလုံး အလုပ်လုပ်တယ်။
+  - Console errors — 0
+- `git diff --check` — whitespace error မရှိ (LF/CRLF warning သာ)
 
 ---
-
-### 9. Tests
-- 8 test files, 46 tests passed.
-- `rehypeMermaidBlocks.test.ts`: real guide has 8 mermaid markers, 22 d2 markers, 0 remaining mermaid/d2 code, 9 raw mermaid fences.
-- `mermaid-engine.test.ts`: init once, unique IDs, embedded CSS, orphan `#d<id>`/`#i<id>` cleanup, serialization, unsupported rejection, size limit, error propagation.
-- `MermaidDiagramBlock.test.tsx`: success blob/alt/revoke, unmount-before-resolve, unsupported type no engine call, render error + source, empty + source.
-
----
-
-### 10. Compiler-level verification
-Real guide Mermaid blocks parsed with `mermaid@12.4.1`:
-
-| Block | Line | Type | Supported | Parse diagramType | Error |
-|---|---|---|---|---|---|
-| 1 | 836 | flowchart | true | flowchart-v2 | — |
-| 2 | 878 | flowchart | true | flowchart-v2 | — |
-| 3 | 891 | flowchart | true | flowchart-v2 | — |
-| 4 | 916 | flowchart | true | flowchart-v2 | — |
-| 5 | 928 | flowchart | true | flowchart-v2 | — |
-| 6 | 965 | flowchart | true | flowchart-v2 | — |
-| 7 | 980 | flowchart | true | flowchart-v2 | — |
-| 8 | 998 | flowchart | true | flowchart-v2 | — |
-
-All 8 real blocks **PASS**. Nested sample at line ~1054 inside ````markdown` must not render. Unsupported types (`sequenceDiagram`, `xychart`, `gantt`, `architecture-beta`) rejected by guard before engine import. Guide correction list only: stale docs around lines ~840, ~958, ~1067; no guide edit.
-
----
-
-### 11. Build metrics
-- Initial JS after build: **607,185 bytes / 8 scripts**.
-- Task 2 baseline before: **494,591 bytes / 7 scripts**.
-- Mermaid is lazily loaded; not in initial HTML scripts.
-- Largest chunk containing mermaid/flowchart/d3-select: `23gbqpsibaih-.js` **979,630 bytes** (not exclusively Mermaid; isolated Mermaid chunk size not separately exposed by Next.js/Turbopack).
-- Font embedding impact: **≈489–577 KB per SVG blob**.
-
----
-
-### 12. Browser verification
-Server `http://localhost:3000` HTTP 200. Verified at **1440px live** (`innerWidth 1442`, `docWidth 1440`, no horizontal overflow):
-- 8/8 Mermaid blocks `success` with `blob:http://localhost:3000/...` `` URLs.
-- D2 unchanged: 20 success / 2 error.
-- Console errors: **0**.
-- No `<script>`, no `<foreignObject>`, no external `http(s)` resources in SVG except SVG namespace.
-- SVG contains embedded `@font-face` `Noto Sans Myanmar`.
-- Burmese labels present in 3 of 8 SVGs (`hasMyanmar: true`).
-- Wide diagram scrolls inside container.
-- `pre code.language-mermaid` = 0; `mermaid-diagram-block` markers = 8.
-- `375px / 752px`: true device viewport **not verified** because browser tool has no viewport-resize API; only CSS width/layout simulation performed, no overflow introduced by Mermaid containers.
-
----
-
-### 13. Source / Translated / Validate flow
-- Source/Translated/Validate flow intact.
-- Guide Preview flow works (Task 1/1b).
-- Escape/Editors restores workspace.
-- Validate button behavior unchanged.
-
----
-
-### 14. Error handling & Blob lifecycle
-- Empty source: `This Mermaid block is empty.` + source.
-- Unsupported type: `Unsupported diagram type "<type>". Only Mermaid flowchart/graph diagrams are rendered.` + source; engine not called.
-- Render error: `Mermaid render error: <msg>` (fallback `Could not render this Mermaid diagram.`) with `role="alert"` + source.
-- Valid render: image only, no source below.
-- Blob URL created via `createObjectURL`, revoked on cleanup/unmount/error.
-- Orphan nodes cleaned: `#id`, `#d${id}`, `#i${id}`.
-
----
-
-### 15. Security advisory assessment (2026 Mermaid)
-Official OSV/GitHub evidence assessed. `npm audit` = 0 vulnerabilities.
-
-| Advisory | CVE | Summary | Affected range | Fixed | 12.4.1 affected | Evidence | QA Studio mitigation |
-|---|---|---|---|---|---|---|---|
-| GHSA-2v8p-3f2j-5mp7 | CVE-2026-71436 | Mermaid XY Charts infinite loop DoS | 10.6.0–10.9.8; 11.0.0-alpha.1–11.16.1 | 10.9.8; 11.16.1 | No | OSV + GitHub advisory | Guard rejects `xychart` |
-| GHSA-6m6c-36f7-fhxh | CVE-2026-41150 | Mermaid Gantt Charts infinite loop DoS | ≤11.14.0 (11); ≤10.9.5 (10) | 11.15.0; 10.9.6 | No | OSV + GitHub advisory | Guard rejects `gantt` |
-| GHSA-6x64-9x62-f2gx | CVE-2026-50159 | CSS injection to sibling elements | 11.0.0-alpha.1–11.16.1; ≤10.9.8 | 11.16.1; 10.9.8 | No | OSV + GitHub advisory | `securityLevel: strict`, `` isolation, DOMPurify sanitized SVG |
-| GHSA-3rrr-jr9j-h3q3 | CVE-2026-71437 | Architecture diagrams prototype pollution | 11.5.0–11.16.1 | 11.16.1 | No | OSV + GitHub advisory | Guard rejects `architecture-beta` |
-| GHSA-c4c3-pg64-4m4v | CVE-2026-71438 | Config APIs prototype pollution (LOW) | 11 branch fixed 11.16.1; ≤10.9.8 fixed 10.9.8 | 11.16.1; 10.9.8 | No | OSV + GitHub advisory | Config is app-trusted; rendered types limited to flowchart/graph |
-| GHSA-m4gq-x24j-jpmf | — | Bundled DOMPurify prototype pollution (HIGH) | ≤10.9.2 | fixed 10.9.3 | No | OSV + GitHub advisory | Using mermaid core ESM and separate `dompurify@3.5.1` |
-
-All four required 2026 categories: **not affected by mermaid@12.4.1** based on official affected ranges. Items without official evidence: recorded as `not verified`; no guessing.
-
----
-
-### 16. Regression / scope check
-- D2 implementation unchanged: `lib/diagrams/d2-engine.ts`, `D2DiagramBlock.tsx`, `rehypeD2Blocks.ts` untouched.
-- `lib/validate/*`, server routes, site CSP, Markdown Draft Editor preview untouched.
-- Guide content not edited.
-- Diff review: only intended files modified/added; no stray temp files.
-
----
-
-### 17. Not verified / limitations
-- Vercel project Node setting: **not verified** (cannot check locally); no Node/deployment config changed without Depar approval.
-- True 375px / 752px device viewport: **not verified** (no browser viewport-resize tool).
-- Isolated Mermaid chunk size: **not separately exposed** by build output.
-- OSV full 16-advisory parse: only required four 2026 categories assessed with official evidence.
-
----
-
-### 18. Conclusion
-Task 3 Mermaid 12.4.1 rendering in Guide Preview only is implemented and verified:
-- `pnpm lint`, `tsc --noEmit`, `pnpm test` 46/46, `pnpm build` passed.
-- Browser: 8/8 Mermaid success, D2 20/2 unchanged, console errors 0, Burmese labels in SVG, Blob URL lifecycle OK, no remote resources/scripts/foreignObject.
-- Server stopped; browser tabs closed.
-- **No commit/push.** Ready for Depar review.
