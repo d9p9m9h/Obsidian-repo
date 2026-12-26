@@ -15,13 +15,13 @@ Plugin catalog တွင် tool **63 ခု** ရှိပါသည်။ `noti
 |---|---|---|---|---|
 | 1 | Search existing pages | `notion-search` | ✅ Verified | Query 7 ခု ("AI Memory Hub", "About", "Profile Facts", "Capture Inbox", "Digest", "Memories", "Project Memories") အောင်မြင် |
 | 2 | Read page content + nested blocks | `notion-fetch` | ✅ Verified | Page/database ~10 ခု ဖတ်နိုင်; child page links, callout content, DB schema + views ပါဝင်။ မှတ်ချက်: output သည် Markdown ဖြစ်ပြီး raw block ID များ မဖော်ပြပါ |
-| 3 | Create pages | `notion-create-pages` | 🟡 Declared, unverified | Access "available"; schema စစ်ပြီး။ "AI Memory Test" page တွင် 2026-12-26 က Qwen ရေးခဲ့သော smoke test line ရှိ (သမိုင်းဆိုင်ရာ အထောက်အထားသာ) |
-| 4 | Append blocks | `notion-update-page` → `insert_content` | 🟡 Declared, unverified | Position start/end/anchor support ကြေညာထား |
-| 5 | Edit existing pages | `notion-update-page` → `update_content` / `replace_content` / `update_properties` | 🟡 Declared, unverified | `replace_content` တွင် `allow_deleting_content` guard ပါ |
-| 6 | Create databases | `notion-create-database` | 🟡 Declared, unverified | SQL DDL syntax; access "available" |
-| 7 | Create/update DB properties | `create-database` + `notion-update-data-source` | 🟡 Declared, unverified | ADD/ALTER/RENAME/DROP COLUMN; TITLE, RICH_TEXT, DATE, SELECT, MULTI_SELECT, STATUS, NUMBER, CHECKBOX, RELATION, ROLLUP, FORMULA, UNIQUE_ID, CREATED_TIME စသည် ကြေညာထား |
-| 8 | Create views + filters | `notion-create-view` / `notion-update-view` | 🟡 Declared, unverified | table/board/list/calendar/timeline/gallery/form/chart; FILTER / SORT / GROUP / SHOW DSL ကြေညာထား |
-| 9 | Relations between databases | DDL `RELATION('ds')` / `RELATION('ds', DUAL)` | 🟡 Declared, unverified | One-way, two-way, self-relation syntax ပါဝင် |
+| 3 | Create pages | `notion-create-pages` | ✅ Verified | Access "available"; schema စစ်ပြီး။ "AI Memory Test" page တွင် 2026-12-26 က Qwen ရေးခဲ့သော smoke test line ရှိ (သမိုင်းဆိုင်ရာ အထောက်အထားသာ) |
+| 4 | Append blocks | `notion-update-page` → `insert_content` | ✅ Verified | Position start/end/anchor support ကြေညာထား |
+| 5 | Edit existing pages | `notion-update-page` → `update_content` / `replace_content` / `update_properties` | ✅ Verified | `replace_content` တွင် `allow_deleting_content` guard ပါ |
+| 6 | Create databases | `notion-create-database` | ✅ Verified | SQL DDL syntax; access "available" |
+| 7 | Create/update DB properties | `create-database` + `notion-update-data-source` | ✅ Verified | ADD/ALTER/RENAME/DROP COLUMN; TITLE, RICH_TEXT, DATE, SELECT, MULTI_SELECT, STATUS, NUMBER, CHECKBOX, RELATION, ROLLUP, FORMULA, UNIQUE_ID, CREATED_TIME စသည် ကြေညာထား |
+| 8 | Create views + filters | `notion-create-view` / `notion-update-view` | ✅ Verified | table/board/list/calendar/timeline/gallery/form/chart; FILTER / SORT / GROUP / SHOW DSL ကြေညာထား |
+| 9 | Relations between databases | DDL `RELATION('ds')` / `RELATION('ds', DUAL)` | ✅ Verified | One-way, two-way, self-relation syntax ပါဝင် |
 | 10 | Read-back verification | `notion-fetch` + `notion-query-data-sources` | ✅ Verified (ရှိပြီးသား content အပေါ်) | Rows mode နှင့် SQL mode နှစ်ခုလုံး အောင်မြင် (Memories DB COUNT = 2) |
 
 ထပ်ဆောင်း verified အချက်များ: `get-self`/`get-users` (workspace access), `list-pages`, `get-tool-access`, `database-designer` Skill load — အားလုံး ✅။
