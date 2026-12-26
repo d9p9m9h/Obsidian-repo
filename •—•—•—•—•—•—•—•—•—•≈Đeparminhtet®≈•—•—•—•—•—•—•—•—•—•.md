@@ -201,6 +201,7 @@ Qwen Agent Mode ကို ရွေးပါ။ Notion Plugin ကို Enable �
 
 ပြီးရင် ဒီ Prompt ကို ပို့ပါ။
 
+```Markdown
 # TASK: Cloud-First AI Memory Hub — Phase 0 Audit
 
 You are acting as the Implementation Architect for my Personal AI Memory Infrastructure.
@@ -359,6 +360,7 @@ Clearly distinguish verified observations from assumptions.
 Finish with a concise Phase 1 implementation plan.
 
 Do not start Phase 1 until I explicitly request it.
+```
 
 ကျွန်တော့်အမြင်အရ အခုအဆင့်မှာ အရေးကြီးဆုံးက Notion Hub ကို အလုပ်လုပ်နိုင်တဲ့ Central Memory System ဖြစ်အောင် အရင်တည်ဆောက်ဖို့ပါ။ Qwen Agent တစ်ခုတည်းနဲ့ စတင်လို့ရပြီး၊ အခြား AI တွေကို နောက်ပိုင်းမှာ ချိတ်ဆက်နိုင်အောင် `memory_id`, `source`, `verification`, `state` တွေကို အစကတည်းက စနစ်တကျ သတ်မှတ်ထားရပါမယ်။
 
