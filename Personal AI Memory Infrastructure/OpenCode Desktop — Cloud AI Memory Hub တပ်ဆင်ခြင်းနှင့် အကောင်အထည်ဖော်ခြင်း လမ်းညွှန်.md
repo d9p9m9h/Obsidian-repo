@@ -211,7 +211,7 @@ OpenCode ပရောဂျက် configuration သည် ပရောဂျက�
 4. ဖိုင်ကို Notepad၊ VS Code သို့မဟုတ် အခြား text editor ဖြင့် ဖွင့်ပါ။
 5. အောက်ပါ configuration ကို ကူးထည့်၍ UTF-8 ဖြင့် သိမ်းပါ။
 
-```jsonc
+```json
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
